@@ -5,6 +5,12 @@ export type Pose={x:number,z:number,y:number,a:number}
 // The footprint is retained on the survey map. Three street views show open
 // grass at the site. Keep the source geometry available for a future recheck.
 export const disputed='w48673226'
+// The 2019 canopy estimates overlap the young street planting at 5k1 and
+// the open foreground of the playground at 7k2. Keep the raw source intact.
+const replacedCanopies=new Set(['CHM-171-1575','CHM-157-1586','CHM-55-1613'])
+export function streetTrees(trees:any[]){
+ return [...trees.filter(t=>!replacedCanopies.has(t.id)),...roadside2026]
+}
 export const roadside2026=[
  ...observedTrees,
  {id:'aviation-1',p:[-1036.6,-4004.2] as P,height:6.1,radius:.12,crown:2.64,estimated:true},
@@ -115,7 +121,7 @@ export class World {
    const a=at(p,-1.36),c=at(p,1.36)
    this.walls.add([a,c],{a,c,rad:.91,id:car.id,layer:0,parked:true})
   }
-  for(const tree of [...(data.trees||[]),...roadside2026]){
+  for(const tree of streetTrees(data.trees||[])){
    const a=tree.p
    this.walls.add([a],{a,c:a,rad:tree.radius||.16,id:tree.id,layer:0})
   }

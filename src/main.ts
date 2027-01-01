@@ -1,7 +1,7 @@
 import {streetRender} from './street-render.ts'
 import {option,storeOption,readEdits,onPC} from './preferences.ts'
 import * as T from 'three'
-import {terrainSampler,World,at,dist,clamp,inside,disputed,streetEdges,roadside2026} from './world.ts'
+import {terrainSampler,World,at,dist,clamp,inside,disputed,streetEdges,streetTrees} from './world.ts'
 import type {Pose,P} from './world.ts'
 import {Car,step,startPose,walk} from './car.ts'
 import {vehicle,positionCamera} from './vehicle.ts'
@@ -45,7 +45,7 @@ async function main(){
  const draw=photo(renderer,scene,cam)
  const canvas=renderer.domElement;$('stage').append(canvas)
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
- const visible={...data,buildings:data.buildings.filter((b:any)=>b.id!==disputed),barriers:streetEdges(data.barriers),trees:[...data.trees,...roadside2026]}
+ const visible={...data,buildings:data.buildings.filter((b:any)=>b.id!==disputed),barriers:streetEdges(data.barriers),trees:streetTrees(data.trees)}
  const land=landscape(scene,data,bin,skies),updateRoads=buildRoads(scene,visible,ground),updateBuildings=buildBuildings(scene,visible,ground),updateGreen=buildGreen(scene,visible,ground),updateParked=buildParked(scene,data,ground),updateCar=vehicle(scene,renderer)
  const updateShopfronts=streetRender(scene,visible,ground)
  data.retail=visible.retail
