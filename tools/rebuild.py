@@ -14,6 +14,7 @@ if '--client' in sys.argv or not (root/'data/raw/osm.json').exists():
 if '--cells' not in sys.argv:
     for script in ['district','extension','osm_validate','terrain','buildings','roads','north_audit','yards','facade_audit','green','parked','green_test','footprints','survey']:
         run(sys.executable,'tools/'+script+'.py')
+    run('node','tools/survey-atlas.mjs')
     run('node','tools/car-asset.mjs')
     run('node','tools/trials.mjs')
     run('node','tools/access.mjs')

@@ -65,10 +65,16 @@ try{
  await p.keyboard.press('h')
  await p.waitForTimeout(600)
  const meta=await p.evaluate(()=>({fov:drive.cam.fov,version:[...document.scripts].map(s=>s.src),fast:drive.fast}))
- const old=existsSync(dir+'frames.json')?load(dir+'frames.json').shots:[]
+ const prior=existsSync(dir+'frames.json')?load(dir+'frames.json'):{shots:[]}
+ const old=prior.shots
  const select=process.argv.slice(2)
  for(const shot of shots){
-  if(select.length&&!select.includes(shot.id)&&old.find(f=>f.id===shot.id)){Object.assign(shot,old.find(f=>f.id===shot.id));continue}
+  const previous=old.find(f=>f.id===shot.id)
+  if(select.length&&!select.includes(shot.id)&&previous){
+   Object.assign(shot,previous);shot.build=previous.build||prior.version
+   continue
+  }
+  shot.build=meta.version
   const pose=await p.evaluate(async s=>{
    const d=window.drive
    d.cam.fov=s.fov??65;d.cam.updateProjectionMatrix()

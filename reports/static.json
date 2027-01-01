@@ -4,20 +4,24 @@
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 6465,
+  "readyMs": 11809,
   "drivenMetres": 5.004838537861787,
   "build": [
-    "/vsem-drive-moscow/assets/index-ZeHl_jRi.js"
+    "/vsem-drive-moscow/assets/index-k27JGyqC.js"
   ],
   "render": [
-    643,
-    25569,
+    1100,
+    40867,
     0
   ],
   "places": [
     "b",
     "g",
-    "k"
+    "k",
+    "khodynka",
+    "begovaya",
+    "arcade"
   ],
+  "survey": 26,
   "editUndo": true
 }

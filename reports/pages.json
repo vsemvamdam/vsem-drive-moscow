@@ -1,25 +1,29 @@
 {
   "host": "https://vsemvamdam.github.io/vsem-drive-moscow/",
-  "test": "https://github.com/vsemvamdam/vsem-drive-moscow/actions/runs/53065146935",
-  "commit": "0d6fcfd6ec45df2965888cacd8b31a6a8ec83431",
+  "test": "https://github.com/vsemvamdam/vsem-drive-moscow/actions/runs/53073597347",
+  "commit": "4bdf2a3928794db1e600afc9abb27a9bb498d786",
   "browser": "Chrome, Linux, SwiftShader, PAGES_SOFTWARE=1",
   "pass": true,
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 24479,
+  "readyMs": 26183,
   "drivenMetres": 5.004838537861787,
   "build": [
-    "/vsem-drive-moscow/assets/index-ZeHl_jRi.js"
+    "/vsem-drive-moscow/assets/index-k27JGyqC.js"
   ],
   "render": [
-    643,
-    25569,
+    1100,
+    40867,
     0
   ],
   "places": [
     "b",
     "g",
-    "k"
-  ]
+    "k",
+    "khodynka",
+    "begovaya",
+    "arcade"
+  ],
+  "survey": 26
 }

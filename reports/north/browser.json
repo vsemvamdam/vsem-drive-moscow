@@ -1,18 +1,18 @@
 {
   "browser": "159.0.4402.78",
   "data": {
-    "init": 6019.800000011921,
+    "init": 11007.5,
     "version": [
-      "http://127.0.0.1:47831/assets/index-ZeHl_jRi.js"
+      "http://127.0.0.1:47831/assets/index-k27JGyqC.js"
     ],
-    "points": 209,
-    "houses": 4168,
-    "yards": 643,
-    "trees": 25569,
+    "points": 357,
+    "houses": 7610,
+    "yards": 1100,
+    "trees": 40867,
     "environment": {
-      "interpolated": 2930,
-      "canopies": 3496,
-      "osm": 117
+      "interpolated": 5310,
+      "canopies": 5376,
+      "osm": 798
     }
   },
   "checks": [

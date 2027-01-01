@@ -20,6 +20,8 @@ reports/*
 !reports/extension.json
 !reports/survey.json
 !reports/survey.csv
+!reports/survey-atlas.html
+!reports/survey-atlas.jpg
 !reports/district/
 reports/district/*
 !reports/district/*.jpg
