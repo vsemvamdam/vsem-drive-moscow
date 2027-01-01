@@ -1,3 +1,13 @@
+import {griz} from '../src/griz.ts'
+import {khExtra} from '../src/khExtra.ts'
+import {lenExtra} from '../src/lenExtra.ts'
+import {zorge} from '../src/zorge.ts'
+import {grizWest} from '../src/grizWest.ts'
+import {grizEast} from '../src/grizEast.ts'
+import {corners} from '../src/corners.ts'
+import {malinovsky} from '../src/malinovsky.ts'
+import {nov16} from '../src/nov16.ts'
+import {zhiv12} from '../src/zhiv12.ts'
 import {readFileSync} from 'node:fs'
 import {boch} from '../src/boch.ts'
 import {alab} from '../src/alab.ts'
@@ -13,7 +23,7 @@ import assert from 'node:assert/strict'
 const all=JSON.parse(readFileSync('public/data/buildings.json')).buildings
 const byId=new Map(all.map(b=>[b.id,b]))
 const views=JSON.parse(readFileSync('public/data/survey.json')).views
-function verify(group,prefix,viewCount,objectCount,labelCount){
+function verify(group,prefix,viewCount,objectCount,labelCount,shared=[]){
  const added=views.filter(v=>prefix.test(v.id))
  assert.equal(added.length,viewCount)
  assert.equal(new Set(added.map(v=>[v.lon,v.lat,v.yaw,v.pitch,v.fov,v.year].join('/'))).size,viewCount)
@@ -21,7 +31,7 @@ function verify(group,prefix,viewCount,objectCount,labelCount){
  const prev=new Set(views.filter(v=>!added.includes(v)).flatMap(v=>Object.keys(v.houses)))
  const ids=new Set(added.flatMap(v=>Object.keys(v.houses)))
  assert.equal(ids.size,objectCount)
- assert.equal(prev.intersection(ids).size,0)
+ assert.deepEqual([...prev.intersection(ids)].sort(),shared)
  const rendered=new Set()
  let count=0
  const labels=[],overlap=[]
@@ -54,9 +64,12 @@ verify([boch,alab,kuMore,zhMore],/^(?:alab|panf|boch|kumore|zhmore)-/,130,109,17
 const current=[glag,khPlus,lenPlus,mne]
 verify(current,/^(?:glag|khplus|lplus|mne)-/,60,57,87)
 
-const plants=current.flatMap(street=>street.trees||[])
+const additions=[griz,khExtra,lenExtra,zorge,grizWest,grizEast,corners,malinovsky,nov16,zhiv12]
+verify(additions,/^(?:griz|lex|khex|zorge|nov|avx|mal|zhivx|mer|mnx)-/,46,48,52,['r3008050'])
+
+const plants=[...current,...additions].flatMap(street=>street.trees||[])
 const ground=all.filter(b=>b.base<1)
-assert.equal(plants.length,193)
+assert.equal(plants.length,564)
 for(const [x,z] of plants){
  for(const b of ground){
   if(!inside(x,z,b.ring)||b.holes?.some(r=>inside(x,z,r)))continue

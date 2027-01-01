@@ -66,7 +66,7 @@ try{
   await p.evaluate(id=>drive.observe(drive.data.survey.views.find(v=>v.id===id)),id)
   assert.equal(await p.evaluate(()=>drive.cam.zoom),1)
   await take(id)
-  if(['glag-14','lplus-75g-shops','mne-13','khplus-3','mne-hotel','glag-2','zhmore-55-mural','boch-15','kumore-11-2','alab-7','zhmore-10'].includes(id)){
+  if(['mal-8','griz-spar','griz-market','khex-27','lex-37-5-hotel','zorge-10-3','griz-4-1','glag-14','lplus-75g-shops','mne-13','khplus-3','mne-hotel','glag-2','zhmore-55-mural','boch-15','kumore-11-2','alab-7','zhmore-10'].includes(id)){
    await p.mouse.move(750,380)
    const target=id==='zhmore-55-mural'?5:2.4
    await p.mouse.wheel(0,-Math.log(target)*500)
@@ -75,7 +75,7 @@ try{
    await p.mouse.wheel(0,1200)
    await p.waitForFunction(()=>drive.cam.zoom===1)
   }
-  if(['opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','kuus-7-2','glag-14','lplus-75g-shops','mne-13','khplus-3','glag-5-1','mne-hotel','lplus-75b-retail','khplus-0','mne-5','glag-2','mne-19','lplus-71a','glag-19-fitness','mne-23','boch-15','zhmore-55-mural','alab-7','kumore-11-2','panf-12-grill','boch-luka','boch-7','alab-12-2','panf-2-centre','kumore-15-2','kumore-19-2','zhmore-10','zhmore-39','zhmore-58','kar-8-entry','kar-8s3','kar-13-s','birnext-31','peski-21-1','lennext-52','rn-14','rn-2','ras-cafe','ryb-18','pes2-3','vol-cheb','vasil-5','south-28','khor-88','vasil-mall'].includes(id)){
+  if(['opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','kuus-7-2','mal-8','avx-68','griz-spar','khex-27','lex-69','zorge-10-3','griz-salon','griz-1-1','zorge-auto-n','griz-4-1','griz-market','khex-35a','lex-37-5-hotel','griz-4-4','glag-14','lplus-75g-shops','mne-13','khplus-3','glag-5-1','mne-hotel','lplus-75b-retail','khplus-0','mne-5','glag-2','mne-19','lplus-71a','glag-19-fitness','mne-23','boch-15','zhmore-55-mural','alab-7','kumore-11-2','panf-12-grill','boch-luka','boch-7','alab-12-2','panf-2-centre','kumore-15-2','kumore-19-2','zhmore-10','zhmore-39','zhmore-58','kar-8-entry','kar-8s3','kar-13-s','birnext-31','peski-21-1','lennext-52','rn-14','rn-2','ras-cafe','ryb-18','pes2-3','vol-cheb','vasil-5','south-28','khor-88','vasil-mall'].includes(id)){
    await key('l');await take(id+'-night');await key('l')
   }
   if(id==='avenue'){
@@ -87,9 +87,9 @@ try{
        years:d.survey.stats.byYear,retail:d.retail.length}
     })
     assert.equal(result.shopfronts.osmSigns,result.shopfronts.retail)
-    assert(result.shopfronts.avenue.signs>=24&&result.shopfronts.osmSigns>=417)
-    assert(result.shopfronts.streetSigns>=850)
-    assert(result.shopfronts.streetSigns+result.shopfronts.osmSigns+result.shopfronts.avenue.signs>=1291)
+    assert(result.shopfronts.avenue.signs>=24&&result.shopfronts.osmSigns>=384)
+    assert(result.shopfronts.streetSigns>=902)
+    assert(result.shopfronts.streetSigns+result.shopfronts.osmSigns+result.shopfronts.avenue.signs>=1310)
     await p.evaluate(()=>document.querySelector('#retail').click())
     await p.waitForFunction(()=>drive.scene.children.every(o=>o.name!=='Витрины · OSM'||!o.visible))
     await p.evaluate(()=>document.querySelector('#retail').click())

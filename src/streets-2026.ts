@@ -1,3 +1,13 @@
+import {nov16} from './nov16.ts'
+import {zhiv12} from './zhiv12.ts'
+import {malinovsky} from './malinovsky.ts'
+import {grizEast} from './grizEast.ts'
+import {corners} from './corners.ts'
+import {grizWest} from './grizWest.ts'
+import {griz} from './griz.ts'
+import {khExtra} from './khExtra.ts'
+import {lenExtra} from './lenExtra.ts'
+import {zorge} from './zorge.ts'
 import {mne} from './mne.ts'
 import {khPlus} from './khPlus.ts'
 import {lenPlus} from './lenPlus.ts'
@@ -35,7 +45,7 @@ import {bir} from './bir.ts'
 import type {Street} from './street-kit.ts'
 
 export const mallId='w27811019'
-export const streets:Street[]=[avi,ber,bir,archive,field16,field19,square,khpark,zhukova,opolcheniya,tukh,zhiv,leningrad,kuus,khor,vasil,opolSouth,volok,peski,birNext,lenNext,kar,ras,ryb,pes2,rn,boch,alab,kuMore,zhMore,glag,khPlus,lenPlus,mne]
+export const streets:Street[]=[avi,ber,bir,archive,field16,field19,square,khpark,zhukova,opolcheniya,tukh,zhiv,leningrad,kuus,khor,vasil,opolSouth,volok,peski,birNext,lenNext,kar,ras,ryb,pes2,rn,boch,alab,kuMore,zhMore,glag,khPlus,lenPlus,mne,griz,khExtra,lenExtra,zorge,grizWest,grizEast,corners,malinovsky,nov16,zhiv12]
 export const observedFacades=Object.fromEntries(streets.flatMap(s=>Object.entries(s.facades??{})))
 export const observedTrees=streets.flatMap(s=>(s.trees||[]).map(([x,z,height,crown])=>({
  id:'survey-'+x+'_'+z,p:[x,z] as [number,number],height,crown,radius:Math.min(.23,.015*height),estimated:true

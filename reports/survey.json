@@ -6,19 +6,19 @@
   ],
   "byYear": {
     "2026": {
-      "views": 344,
-      "partial": 295
+      "views": 350,
+      "partial": 304
     },
     "2025": {
-      "views": 228,
-      "partial": 200
+      "views": 268,
+      "partial": 238
     }
   },
   "buildings": 5143,
-  "views": 572,
-  "partial": 492,
+  "views": 618,
+  "partial": 539,
   "full": 0,
-  "unchecked": 4651,
+  "unchecked": 4604,
   "withoutPathView": 1057,
   "segments": 54993,
   "withLineOfSight": 31918,

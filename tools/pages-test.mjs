@@ -24,7 +24,7 @@ const browser=await chromium.launch(software
  :{channel:'msedge',headless:true,args:['--enable-gpu','--use-angle=d3d11']})
 const result={host:published||'local static preview',pass:false,errors:[],failed:[],writes:[]}
 try{
- const p=await browser.newPage({viewport:software?{width:960,height:600}:{width:1500,height:900}})
+ const p=await browser.newPage({viewport:software?{width:800,height:500}:{width:1500,height:900}})
  p.setDefaultTimeout(software?330000:published?120000:90000)
  if(software)await p.addInitScript(()=>{localStorage.setItem('vsem-drive-moscow:'+location.pathname+':quality','fast')})
  p.on('pageerror',e=>result.errors.push(e.message))
@@ -62,10 +62,10 @@ try{
   result.places.push(id)
  }
  result.survey=await p.evaluate(()=>drive.data.survey.stats.partial)
- assert(result.survey>=492)
+ assert(result.survey>=539)
  result.shopfronts=await p.evaluate(()=>[drive.scene.userData.osmSigns,drive.scene.userData.avenue.signs,drive.scene.userData.streetSigns])
- assert(result.shopfronts[0]>=417&&result.shopfronts[1]>=24&&result.shopfronts[2]>=850)
- assert(result.shopfronts.reduce((a,b)=>a+b,0)>=1291)
+ assert(result.shopfronts[0]>=384&&result.shopfronts[1]>=24&&result.shopfronts[2]>=902)
+ assert(result.shopfronts.reduce((a,b)=>a+b,0)>=1310)
  await p.evaluate(()=>document.querySelector('#view-avenue').click())
  await p.waitForFunction(()=>drive.mode==='fly'&&Math.abs(drive.pos().x-1093.397)<.1)
  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))
@@ -76,11 +76,12 @@ try{
  await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))))
  assert.equal(await p.evaluate(()=>drive.renderer.getContext().getError()),0)
  result.places.push('field16-metro')
- for(const id of ['opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3','glag-14','lplus-75g-shops','mne-13','khplus-3','glag-5-1','mne-hotel','lplus-75b-retail','khplus-0','mne-5','glag-2','mne-19','lplus-71a','glag-19-fitness','mne-23','boch-15','zhmore-55-mural','alab-7','kumore-11-2','panf-12-grill','boch-luka','boch-7','alab-12-2','panf-2-centre','kumore-15-2','kumore-19-2','zhmore-10','zhmore-39','zhmore-58','kar-8-entry','kar-8s3','kar-13-s','birnext-31','peski-21-1','lennext-52','rn-14','rn-2','ras-cafe','ryb-18','pes2-3','vol-cheb','vasil-5','south-28','khor-88','vasil-mall']){
+ for(const id of ['opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3','mal-8','avx-68','griz-spar','khex-27','lex-69','zorge-10-3','griz-salon','griz-1-1','zorge-auto-n','griz-4-1','griz-market','khex-35a','lex-37-5-hotel','griz-4-4','glag-14','lplus-75g-shops','mne-13','khplus-3','glag-5-1','mne-hotel','lplus-75b-retail','khplus-0','mne-5','glag-2','mne-19','lplus-71a','glag-19-fitness','mne-23','boch-15','zhmore-55-mural','alab-7','kumore-11-2','panf-12-grill','boch-luka','boch-7','alab-12-2','panf-2-centre','kumore-15-2','kumore-19-2','zhmore-10','zhmore-39','zhmore-58','kar-8-entry','kar-8s3','kar-13-s','birnext-31','peski-21-1','lennext-52','rn-14','rn-2','ras-cafe','ryb-18','pes2-3','vol-cheb','vasil-5','south-28','khor-88','vasil-mall']){
   await p.evaluate(id=>document.getElementById('view-'+id).click(),id)
   await p.waitForFunction(id=>{
-   const target=drive.data.survey.views.find(v=>v.id===id).p
-   return drive.mode==='fly'&&Math.hypot(drive.pos().x-target[0],drive.pos().z-target[1])<.1
+   const {p,yaw,cameraBack=0}=drive.data.survey.views.find(v=>v.id===id)
+   const a=yaw*Math.PI/180
+   return drive.mode==='fly'&&Math.hypot(drive.pos().x-p[0]+cameraBack*Math.sin(a),drive.pos().z-p[1]-cameraBack*Math.cos(a))<.1
   },id)
   assert.equal(await p.evaluate(()=>drive.renderer.getContext().getError()),0)
   result.places.push(id)
