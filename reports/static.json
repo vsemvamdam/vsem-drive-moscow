@@ -4,10 +4,10 @@
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 9280,
+  "readyMs": 16824,
   "drivenMetres": 5.004838537861787,
   "build": [
-    "/vsem-drive-moscow/assets/index-BpNwebc3.js"
+    "/vsem-drive-moscow/assets/index-L0R47TLq.js"
   ],
   "render": [
     1100,
@@ -31,6 +31,20 @@
     "kuus-7-2",
     "zhiv-medical",
     "len-77-3",
+    "glag-14",
+    "lplus-75g-shops",
+    "mne-13",
+    "khplus-3",
+    "glag-5-1",
+    "mne-hotel",
+    "lplus-75b-retail",
+    "khplus-0",
+    "mne-5",
+    "glag-2",
+    "mne-19",
+    "lplus-71a",
+    "glag-19-fitness",
+    "mne-23",
     "boch-15",
     "zhmore-55-mural",
     "alab-7",
@@ -63,11 +77,11 @@
     "vasil-mall",
     "arcade"
   ],
-  "survey": 435,
+  "survey": 492,
   "shopfronts": [
-    455,
+    417,
     24,
-    763
+    850
   ],
   "editUndo": true
 }

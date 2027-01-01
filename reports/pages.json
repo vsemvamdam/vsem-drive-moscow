@@ -1,16 +1,16 @@
 {
   "host": "https://vsemvamdam.github.io/vsem-drive-moscow/",
-  "test": "https://github.com/vsemvamdam/vsem-drive-moscow/actions/runs/53141230681",
-  "commit": "d63dd734921ae1989bf72f8e61ec9b7eb69a50df",
+  "test": "https://github.com/vsemvamdam/vsem-drive-moscow/actions/runs/53152728966",
+  "commit": "cbcecaf21c82863280f5f88e3b5c88996fe8a83d",
   "browser": "Chrome, Linux, SwiftShader, PAGES_SOFTWARE=1",
   "pass": true,
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 26871,
-  "drivenMetres": 5.004838537861787,
+  "readyMs": 28874,
+  "drivenMetres": 5.038654561402456,
   "build": [
-    "/vsem-drive-moscow/assets/index-BpNwebc3.js"
+    "/vsem-drive-moscow/assets/index-L0R47TLq.js"
   ],
   "render": [
     1100,
@@ -34,6 +34,20 @@
     "kuus-7-2",
     "zhiv-medical",
     "len-77-3",
+    "glag-14",
+    "lplus-75g-shops",
+    "mne-13",
+    "khplus-3",
+    "glag-5-1",
+    "mne-hotel",
+    "lplus-75b-retail",
+    "khplus-0",
+    "mne-5",
+    "glag-2",
+    "mne-19",
+    "lplus-71a",
+    "glag-19-fitness",
+    "mne-23",
     "boch-15",
     "zhmore-55-mural",
     "alab-7",
@@ -66,10 +80,10 @@
     "vasil-mall",
     "arcade"
   ],
-  "survey": 435,
+  "survey": 492,
   "shopfronts": [
-    455,
+    417,
     24,
-    763
+    850
   ]
 }

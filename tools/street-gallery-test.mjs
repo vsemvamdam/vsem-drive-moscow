@@ -25,6 +25,7 @@ try{
  assert.match(await p.locator('article .start').nth(15).getAttribute('href'),/survey=zhmore-55-mural&zoom=5/)
  await closeup.nth(15).click()
  await images.evaluateAll(els=>Promise.all(els.map(e=>e.decode())))
+ await p.locator('header').scrollIntoViewIfNeeded()
  await p.screenshot({path:'reports/streets.jpg',quality:92})
  await p.click('#recent')
  assert.equal(await images.count(),60)
