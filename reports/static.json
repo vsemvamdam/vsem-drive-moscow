@@ -4,10 +4,10 @@
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 13523,
+  "readyMs": 9280,
   "drivenMetres": 5.004838537861787,
   "build": [
-    "/vsem-drive-moscow/assets/index-J0nSz9e-.js"
+    "/vsem-drive-moscow/assets/index-BpNwebc3.js"
   ],
   "render": [
     1100,
@@ -31,6 +31,20 @@
     "kuus-7-2",
     "zhiv-medical",
     "len-77-3",
+    "boch-15",
+    "zhmore-55-mural",
+    "alab-7",
+    "kumore-11-2",
+    "panf-12-grill",
+    "boch-luka",
+    "boch-7",
+    "alab-12-2",
+    "panf-2-centre",
+    "kumore-15-2",
+    "kumore-19-2",
+    "zhmore-10",
+    "zhmore-39",
+    "zhmore-58",
     "kar-8-entry",
     "kar-8s3",
     "kar-13-s",
@@ -49,11 +63,11 @@
     "vasil-mall",
     "arcade"
   ],
-  "survey": 326,
+  "survey": 435,
   "shopfronts": [
-    543,
+    455,
     24,
-    590
+    763
   ],
   "editUndo": true
 }
