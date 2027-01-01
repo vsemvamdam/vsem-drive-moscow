@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17232b"><title>VSEM Drive · Хорошёво-Мнёвники</title>
+<link rel="icon" href="./v.svg">
+  <script type="module" crossorigin src="./assets/index-yGSktzD-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Chb91LMg.css">
+</head><body>
+<div id="stage"></div>
+<div id="hud">
+<header><div class="brand"><img src="./v.svg" width="32" height="32"><span>VSEM <i>DRIVE</i></span></div><span class="divider"></span><span class="district">Хорошёво-Мнёвники</span></header>
+<nav><button id="access"><span class="lamp"></span><span id="rule">Свободный осмотр</span></button><button id="open"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Карта <kbd>M</kbd></button><button id="gear" title="Настройки и управление"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.4"/><circle cx="14" cy="17" r="2.4"/></svg></button></nav>
+<div id="inset"><button id="radar" title="Открыть карту"><canvas id="mini"></canvas></button>
+<div id="location"><span id="street"></span><span id="number"></span><button id="fold" title="Свернуть мини-карту">⌄</button></div></div>
+<div id="meter"><strong id="speed">0</strong><div><span id="drive">D</span><small>км/ч</small></div></div>
+<div id="hints"><div><kbd>W A S D</kbd> Движение</div><div><kbd>V</kbd> Камера</div><div><kbd>E</kbd> Выйти</div><div><kbd>F</kbd> Полёт</div></div>
+<div id="credits">© OpenStreetMap contributors · ODbL &nbsp; / &nbsp; Copernicus DEM · WRI/Meta CHMv2 &nbsp; / &nbsp; 26.12.2026 · черновая модель</div>
+<div id="toast" hidden></div><div id="guide" hidden></div>
+<aside id="settings" hidden><h2>Настройки и поездки</h2>
+<button id="north" class="quick">Север · Маршала Тухачевского <kbd>N</kbd></button>
+<button id="cross" class="quick">Через проспект на Живописную</button>
+<button id="demo" class="quick">Заезд во двор 48 к2</button>
+<button id="restart" class="quick">Карамышевская набережная</button>
+<label>Графика <select id="quality"><option value="full">Качество</option><option value="fast">Быстро</option></select></label>
+<label class="option">Сумерки · L <input type="checkbox" id="dusk"></label>
+<label class="option">Фонари по оценке <input type="checkbox" id="lamps" checked></label>
+<label class="option">Движение машин · модель <input type="checkbox" id="traffic" checked></label>
+<label class="option">Припаркованные машины <input type="checkbox" checked id="parked"></label>
+<p><b>WASD · стрелки</b> Движение</p><p><b>Пробел</b> Ручник</p><p><b>Мышь</b> Зажмите и ведите для обзора</p><p><b>V</b> Водитель, капот, вид сзади</p><p><b>E</b> Выйти или сесть рядом с машиной</p><p><b>F</b> Полёт и возврат</p><p><b>Пробел · Ctrl</b> Выше и ниже в полёте</p><p><b>Shift</b> Ускориться пешком или в полёте</p><p><b>R</b> Вернуться на дорогу</p><p><b>H</b> Скрыть интерфейс</p><p><b>Esc</b> Закрыть панель, отпустить мышь</p>
+<details style="margin-top:16px;font-size:12px;color:#cbd1dc"><summary>Источники и права</summary><p>© OpenStreetMap contributors, ODbL 1.0 · BBBike 26.12.2026</p><p>Meta and World Resources Institute (WRI) – 2026. Version 2 High Resolution Canopy Height Maps (CHMv2). Source imagery for CHM © 2016 Vantor. CC BY 4.0 · выделение крон по данным 16.05 и 04.06.2019.</p><p>produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p><p>Microsoft Global ML Building Footprints · CDLA-Permissive-2.0 · Poly Haven CC0 · Three.js MIT</p><p><a style="color:inherit" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a style="color:inherit" target="_blank" rel="noopener" href="https://github.com/vsemvamdam/vsem-drive-moscow/blob/main/NOTICE.md">Данные и лицензии</a></p></details></aside>
+</div>
+<section id="atlas" hidden><canvas id="plan"></canvas>
+<aside id="searchbox"><div class="row"><img src="./v.svg" width="30" height="30"><h2>Карта района</h2><button id="close" aria-label="Закрыть">×</button></div>
+<input id="query" placeholder="Улица, дом, корпус или двор" autocomplete="off" spellcheck="false">
+<div id="results"></div>
+<div class="row check"><label><input id="audit" type="checkbox"> Проверка</label><select id="filter"><option value="all">Все объекты</option><option value="house">Дома</option><option value="yard">Дворы</option><option value="tree">Зелень</option></select></div>
+<div id="info"></div><div id="actions" hidden><button id="route">Путь</button><button id="jump">Переместиться</button></div>
+<div id="edit" hidden><button id="move">Позиция</button><button id="shape">Контур</button><button id="undo">Сброс</button></div>
+<div id="status"></div></aside>
+<div id="zoom"><button id="plus">+</button><button id="minus">−</button><button id="fit" title="Весь район">⤢</button></div>
+<div id="legend">© OpenStreetMap contributors · 26.12.2026 &nbsp; ⬥ жилые ворота открываются виртуально &nbsp; • доступ без отметки не проверен</div></section>
+<div id="loading"><img src="./v.svg" width="40" height="40"> Загрузка района…</div></body></html>

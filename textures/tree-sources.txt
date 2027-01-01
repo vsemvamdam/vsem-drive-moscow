@@ -1,0 +1,12 @@
+Tree Bark 03 by Rob Tuytel, Poly Haven (CC0 1.0)
+https://polyhaven.com/a/tree_bark_03
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+tree-bark-Diffuse.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/tree_bark_03/tree_bark_03_diff_1k.jpg
+SHA-256 2B48C669A1787D708B1C10B3C726FDDF9007099D5EB8873E316D388A8079A12B
+
+tree-bark-nor_gl.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/tree_bark_03/tree_bark_03_nor_gl_1k.jpg
+SHA-256 36D355A7CB1D5158AA4AE8D36792EC1A4E47434063D7D13D0C56DFEB805C237F
