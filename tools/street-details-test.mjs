@@ -51,4 +51,15 @@ function verify(group,prefix,viewCount,objectCount,labelCount){
  console.log('OK',ids.size,'buildings,',count,'parts,',labels.length,'signs')
 }
 verify([boch,alab,kuMore,zhMore],/^(?:alab|panf|boch|kumore|zhmore)-/,130,109,173)
-verify([glag,khPlus,lenPlus,mne],/^(?:glag|khplus|lplus|mne)-/,60,57,87)
+const current=[glag,khPlus,lenPlus,mne]
+verify(current,/^(?:glag|khplus|lplus|mne)-/,60,57,87)
+
+const plants=current.flatMap(street=>street.trees||[])
+const ground=all.filter(b=>b.base<1)
+assert.equal(plants.length,193)
+for(const [x,z] of plants){
+ for(const b of ground){
+  if(!inside(x,z,b.ring)||b.holes?.some(r=>inside(x,z,r)))continue
+  assert.fail('Tree at '+x+','+z+' inside '+b.id)
+ }
+}
