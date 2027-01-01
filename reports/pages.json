@@ -1,16 +1,16 @@
 {
   "host": "https://vsemvamdam.github.io/vsem-drive-moscow/",
-  "test": "https://github.com/vsemvamdam/vsem-drive-moscow/actions/runs/53078539476",
-  "commit": "1a22eb3bb68fb58da6d34ef187f0ad9465b22706",
+  "test": "https://github.com/vsemvamdam/vsem-drive-moscow/actions/runs/53083087504",
+  "commit": "c9de1fe9eef56167ef7dc1a3a9e431cd0135de6a",
   "browser": "Chrome, Linux, SwiftShader, PAGES_SOFTWARE=1",
   "pass": true,
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 35138,
-  "drivenMetres": 5.072483387067627,
+  "readyMs": 36284,
+  "drivenMetres": 5.004838537861787,
   "build": [
-    "/vsem-drive-moscow/assets/index-DHdH8j05.js"
+    "/vsem-drive-moscow/assets/index-BIr8gG0g.js"
   ],
   "render": [
     1100,
@@ -25,11 +25,21 @@
     "begovaya",
     "avenue",
     "field16-metro",
+    "opol-daria",
+    "zh-38",
+    "tukh-shops",
+    "park-20a",
+    "sokol-globe",
+    "park-mural",
+    "kuus-7-2",
+    "zhiv-medical",
+    "len-77-3",
     "arcade"
   ],
-  "survey": 51,
+  "survey": 115,
   "shopfronts": [
-    954,
-    24
+    806,
+    24,
+    263
   ]
 }

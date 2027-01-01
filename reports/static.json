@@ -4,10 +4,10 @@
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 9859,
+  "readyMs": 8953,
   "drivenMetres": 5.004838537861787,
   "build": [
-    "/vsem-drive-moscow/assets/index-DHdH8j05.js"
+    "/vsem-drive-moscow/assets/index-BIr8gG0g.js"
   ],
   "render": [
     1100,
@@ -22,12 +22,22 @@
     "begovaya",
     "avenue",
     "field16-metro",
+    "opol-daria",
+    "zh-38",
+    "tukh-shops",
+    "park-20a",
+    "sokol-globe",
+    "park-mural",
+    "kuus-7-2",
+    "zhiv-medical",
+    "len-77-3",
     "arcade"
   ],
-  "survey": 51,
+  "survey": 115,
   "shopfronts": [
-    954,
-    24
+    806,
+    24,
+    263
   ],
   "editUndo": true
 }

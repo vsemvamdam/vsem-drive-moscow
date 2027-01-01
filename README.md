@@ -36,15 +36,23 @@
 
 ## Уличные виды 2025–2026 годов
 
+[Галерея семи улиц](reports/streets.html) открывается локально из папки `reports`. Рядом должна находиться папка `district` с игровыми кадрами. [Как выглядит галерея](reports/streets.jpg).
+
+[Зеркальный купол у «Сокола»](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=sokol-globe) · [ТЦ «Дарья»](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=opol-daria) · [Роспись ЦСКА](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=park-mural) · [Вечер на Куусинена](https://vsemvamdam.github.io/vsem-drive-moscow/?dusk&survey=kuus-7-2)
+
+У [дома 77 на Ленинградском проспекте](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=len-77-3) видны вход в магазин и арка. Через дорогу в зеркальных треугольниках диспетчерской отражаются небо и соседние дома. На [Живописной](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=zhiv-medical) у медцентра закруглённый фасад. На [Маршала Жукова](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=zh-38) над витринами проходит волнистый козырёк. На [Куусинена](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=kuus-6-2) у аптеки белые арочные окна.
+
+В режиме «Качество» в стекле уличных витрин отражаются соседние здания. Сравните [дневной вид](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=tukh-shops) и [вечернюю подсветку](https://vsemvamdam.github.io/vsem-drive-moscow/?dusk&survey=tukh-shops) на Маршала Тухачевского. На Ходынском бульваре рядом с [домом 20А](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=park-20a) расположена юбилейная роспись. Для перехода к ней введите «Кубке УЕФА» в поиске карты и выберите «Вид в 3D».
+
 У [ТЦ «Пятая Авеню»](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=avenue) можно рассмотреть закруглённый фасад, остекление и два яруса вывесок. Посмотрите на [западное крыло](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=avenue-west) или [две башни у перекрёстка](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=bir-32-k1). Клавиша **L** включает подсветку. В режиме «Качество» в стёклах ТЦ отражается окружающая застройка.
 
 У метро «Октябрьское Поле» осмотрите [витрины дома 16](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=field16-metro), [веранду дома 18](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=square-coffee), [два ряда магазинов дома 19](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=field19-biryuzova) и [купол дома 21](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=square-dome).
 
 [Авиационная, 63](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=avi-63) · [Маршала Бирюзова, 28 и 30](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=bir-30-28) · [Берзарина, 12](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=ber-12) · [Хорошёвское шоссе, 3](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=archive-khor-3)
 
-На 416 зданиях доступны 954 дополнительных витрин с названиями из OpenStreetMap. Найдите магазин или салон по названию в поиске карты. Точное место на стене, оформление и размеры этих витрин оценочные. В настройках их можно скрыть переключателем «Витрины по OSM». Вывески, смоделированные по уличным видам, останутся на месте.
+На 376 зданиях доступны 806 дополнительных витрин с названиями из OpenStreetMap. Найдите магазин или салон по названию в поиске карты. Точное место на стене, оформление и размеры этих витрин оценочные. В настройках их можно скрыть переключателем «Витрины по OSM». Вывески, смоделированные по уличным видам, останутся на месте.
 
-В границе карты частично сверены 51 из 5 143 объектов. Для 49 есть наблюдения по снимкам 2026 года. Ещё для двух использованы виды 2025 года, где более свежей съёмки в списке не было.
+В границах карты частично сверены 115 из 5 143 объектов. Для 87 использованы виды 2026 года. Ещё для 28 последние доступные ракурсы сняты в 2025 году. Для 5 028 объектов внешний вид по панорамам пока не проверен.
 
 Посмотрите [аркаду на Авиационной](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=arcade) и [въезд у дома 79](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=gate). Перейдите к [школе на Берзарина, 30В](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=school) или [витринам дома 21А](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=market). Нажмите F, чтобы сесть за руль на ближайшей дороге.
 

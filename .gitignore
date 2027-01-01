@@ -22,6 +22,8 @@ reports/*
 !reports/survey.csv
 !reports/survey-atlas.html
 !reports/survey-atlas.jpg
+!reports/streets.html
+!reports/streets.jpg
 !reports/district/
 reports/district/*
 !reports/district/*.jpg
