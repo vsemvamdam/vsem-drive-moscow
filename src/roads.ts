@@ -1,3 +1,4 @@
+import {streets} from './streets-2026.ts'
 import {prepareDecks,roadway} from './grading.ts'
 import * as T from 'three'
 import {roadMaterial} from './road-surface.ts'
@@ -449,6 +450,17 @@ function roadTiles(data:any,roads:Map<string,Road>){
   for(const pts of data.fills||[])cell(pts[0]).fills.push(pts)
   for(const s of data.parking||[])cell(s.pts[0]).parking.push(s)
   for(const s of data.sites||[])cell(s.pts[0]).sites.push(s)
+  // Keep storefront paving with the surrounding road tile, including its slope and material.
+  const byId=new Map<string,{ring:P[]}>((data.buildings||[]).map((b:any)=>[b.id,b]))
+  for(const street of streets)for(const [id,a,b,u0,u1,d0,d1,surface] of street.paving||[]){
+    const ring=byId.get(id)?.ring
+    if(!ring?.[a]||!ring[b])continue
+    const [x,z]=ring[a],dx=ring[b][0]-x,dz=ring[b][1]-z,len=Math.hypot(dx,dz)
+    if(len<.1)continue
+    const at=(u:number,d:number):P=>[x+(dx*u-dz*d)/len,z+(dz*u+dx*d)/len]
+    const pts=[at(u0,d0),at(u1,d0),at(u1,d1),at(u0,d1),at(u0,d0)]
+    cell(pts[0]).sites.push({pts,surface,kind:surface==='asphalt'?'parking':'pedestrian',frontage:true})
+  }
   for(const r of roads.values()){
     if(!r.tunnel&&r.offset.every(h=>h>-.14))continue
     for(const i of [0,r.pts.length-1]){
@@ -484,7 +496,7 @@ function roadMeshes(group:T.Group,data:any,ground:Ground,roadMat:T.Material,plai
     for(const s of tile.parking)patch(base,s,ground,.037,0x898a88)
     for(const s of tile.sites){
       const sports=s.kind==='pitch',play=s.kind==='playground',walk=s.kind==='footway'||s.kind==='pedestrian'
-      patch(base,s,ground,.033,sports?0x78987c:play?0xb87b61:walk?0xaca8a1:asphalt)
+      patch(base,s,ground,s.frontage?(walk?.026:.016):.033,sports?0x78987c:play?0xb87b61:walk?0xaca8a1:asphalt)
     }
     for(const [r,i] of tile.aprons)apron(r,i,base,ground)
     for(const s of tile.crossings)crossings(s,base,ground,roads)

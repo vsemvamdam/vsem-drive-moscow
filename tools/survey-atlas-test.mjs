@@ -31,7 +31,7 @@ try{
  }
  await p.selectOption('#filter','shops')
  const retail=await p.evaluate(()=>matches.map(r=>[r.seen.length,r.shops.length,r.points[0]?.score??0,Math.max(...r.points.map(v=>v.score??0))]))
- assert.equal(retail.length,340)
+ assert.equal(retail.length,263)
  assert(retail.every(([n,m,first,best])=>!n&&m>0&&first===best))
  assert(await p.locator('#retail').isVisible())
  await p.fill('#q','Ozon')

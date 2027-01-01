@@ -380,7 +380,8 @@ export function vehicle(scene:T.Scene,renderer?:T.WebGLRenderer){
  carModel.add(body,bonnet,cab.group,shadow);scene.add(carModel)
  const dusk=document.getElementById("dusk") as HTMLInputElement|null
  let lastDusk=false,lastX=-9999,lastZ=-9999,oldSpeed=0,phase=0,lastTime=performance.now()
- return (car:Car,p:Pose,mode:string,view:number,fast=false)=>{
+ return (car:Car,p:Pose,mode:string,view:number,fast=false,hideNear=false)=>{
+  carModel.visible=!hideNear
   const cockpitView=mode==='drive'&&view===0
   cab.group.visible=cockpitView
   body.visible=mode!=='drive'||view===2

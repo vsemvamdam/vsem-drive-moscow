@@ -1,6 +1,6 @@
 {
   "name": "vsem-drive-moscow",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Хорошёво-Мнёвники в масштабе 1:1. Поездки по Москве в браузере.",
   "scripts": {
     "test": "node tools/test.mjs",

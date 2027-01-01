@@ -29,6 +29,9 @@ def collect(sources):
                     or not (-180 <= view['lon'] <= 180 and -90 <= view['lat'] <= 90
                             and -90 <= view['pitch'] <= 90 and 0 < view['fov'] <= 360)):
                 raise ValueError(f'{path.name}: invalid camera for {key}')
+            back = view.get('cameraBack', 0)
+            if not isinstance(back, (int, float)) or not 0 <= back <= 35:
+                raise ValueError(f'{path.name}: invalid camera distance for {key}')
             ids.add(key)
             notes['views'].append(view)
         for point in survey.get('unavailable', []):

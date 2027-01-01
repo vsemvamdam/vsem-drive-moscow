@@ -103,7 +103,7 @@ async function main(){
   $('settings').hidden=true;toast('Маршрут до Живописной · WASD вернёт управление',3000)
  }
  function observe(v:any){
-   const a=v.yaw*Math.PI/180,d=v.id==='zh-60-east'?4.7:0
+   const a=v.yaw*Math.PI/180,d=v.cameraBack??(v.id==='zh-60-east'?4.7:0)
    const x=v.p[0]-Math.sin(a)*d,z=v.p[1]+Math.cos(a)*d
    const spot=w.spawn(v.p,'',v.yaw*Math.PI/180,160,true)
    if(spot)reset(spot)
@@ -137,7 +137,7 @@ async function main(){
    toast(name+(camera?' · F за руль':''),2300)
  }
  for(const id of Object.keys(views) as (keyof typeof views)[])$('view-'+id).onclick=()=>visit(id)
- for(const id of ['arcade','avenue','vol-cheb','vasil-5','south-28','khor-88','vasil-mall','opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3','field16-metro','field19-biryuzova','avi-67','bir-30-28'])$('view-'+id).onclick=()=>{
+ for(const id of ['arcade','avenue','kar-8-entry','kar-8s3','kar-13-s','birnext-31','peski-21-1','lennext-52','rn-14','rn-2','ras-cafe','ryb-18','pes2-3','vol-cheb','vasil-5','south-28','khor-88','vasil-mall','opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3','field16-metro','field19-biryuzova','avi-67','bir-30-28'])$('view-'+id).onclick=()=>{
    $('settings').hidden=true
    observe(survey.views.find((v:any)=>v.id===id))
  }
@@ -249,7 +249,7 @@ async function main(){
    if(cam.near!==near){cam.near=near;cam.updateProjectionMatrix()}
    if(scene.fog instanceof T.FogExp2)scene.fog.density=(evening?.00198:.00138)*(1.-.84*clamp((height-130)/320,0,1))
    positionCamera(cam,car,mode==='drive'?cp:p,mode,view,yaw,pitch)
-   updateCells(p.x,p.z,fast,p.a);land.update(cam,fast,now,evening);updateLights(evening,cp,cam,($('lamps') as HTMLInputElement).checked);updateRoads(p.x,p.z,fast,w.strict,evening);updateBuildings(p.x,p.z,fast,evening);updateShopfronts(p.x,p.z,evening,retail.checked);updateGreen(p.x,p.z,fast);updateParked(p.x,p.z,fast,w.parked);updateTraffic(cp,cam,api.manual?0:Math.min(.15,elapsed*.001),evening,traffic.checked);updateCar(car,cp,mode,view,fast)
+   updateCells(p.x,p.z,fast,p.a);land.update(cam,fast,now,evening);updateLights(evening,cp,cam,($('lamps') as HTMLInputElement).checked);updateRoads(p.x,p.z,fast,w.strict,evening);updateBuildings(p.x,p.z,fast,evening);updateShopfronts(p.x,p.z,evening,retail.checked);updateGreen(p.x,p.z,fast);updateParked(p.x,p.z,fast,w.parked);updateTraffic(cp,cam,api.manual?0:Math.min(.15,elapsed*.001),evening,traffic.checked);updateCar(car,cp,mode,view,fast,mode==='fly'&&Math.hypot(cp.x-p.x,cp.z-p.z,cp.y-p.y)<6)
    land.reflect(renderer,cam,fast,evening,now)
    updateBuildings.reflect(renderer,cam,fast,evening,now)
    updateShopfronts.reflect(renderer,fast,evening,p.x,p.z)

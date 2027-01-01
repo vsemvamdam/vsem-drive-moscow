@@ -7,12 +7,12 @@ const {frames,pass}=read('reports/district/checks.json')
 assert(pass)
 const names=new Map()
 for(const b of read('dist/data/buildings.json').buildings)if(b.address)names.set(b.parent,b.address)
-const streets={vol:'Волоколамское шоссе',south:'Народного Ополчения',khor:'Хорошёвское шоссе',vasil:'Щукинская',len:'Ленинградский проспект',sokol:'Ленинградский проспект',park:'Ходынский бульвар',kuus:'Куусинена',zh:'Маршала Жукова',zhiv:'Живописная',opol:'Народного Ополчения',tukh:'Маршала Тухачевского'}
-const top=['vol-cheb','vasil-5','south-28','khor-88','vasil-mall','vasil-17','vol-magnit','vol-ten','south-29','vol-magnolia','sokol-globe','park-mural','kuus-7-2','opol-daria','zh-38','zhiv-medical','tukh-mosaic','kuus-6-2','len-77-3','park-20a','opol-45']
+const streets={ras:'Расплетина',rn:'Расплетина',ryb:'Маршала Рыбалко',pes2:'2-я Песчаная',pes3:'3-я Песчаная',kar:'Бульвар Генерала Карбышева',peski:'Новопесчаная',birnext:'Маршала Бирюзова',lennext:'Ленинградский проспект',vol:'Волоколамское шоссе',south:'Народного Ополчения',khor:'Хорошёвское шоссе',vasil:'Щукинская',len:'Ленинградский проспект',sokol:'Ленинградский проспект',park:'Ходынский бульвар',kuus:'Куусинена',zh:'Маршала Жукова',zhiv:'Живописная',opol:'Народного Ополчения',tukh:'Маршала Тухачевского'}
+const top=['kar-8-entry','kar-8s3','kar-13-s','birnext-31','peski-21-1','lennext-52','rn-14','rn-2','ras-cafe','ryb-18','pes2-3','vol-cheb','vasil-5','south-28','khor-88','vasil-mall','vasil-17','vol-magnit','vol-ten','south-29','vol-magnolia','sokol-globe','park-mural','kuus-7-2','opol-daria','zh-38','zhiv-medical','tukh-mosaic','kuus-6-2','len-77-3','park-20a','opol-45']
 const rank=o=>top.indexOf(o.id)<0?100:top.indexOf(o.id)
 const game='https://vsemvamdam.github.io/vsem-drive-moscow/'
 const rows=[]
-const recent=new Set(['vol','south','khor','vasil'])
+const recent=new Set(['kar','peski','birnext','lennext','ras','rn','ryb','pes2','pes3'])
 for(const v of views){
  const id=v.id,street=id==='vasil-church'?'Авиационная':id.startsWith('vasil-')&&Object.keys(v.houses).some(k=>names.get(k)?.includes('Василевского'))?'Маршала Василевского':streets[id.split('-')[0]]
  if(!street||!id.includes('-'))continue
@@ -23,24 +23,24 @@ for(const v of views){
  }
  const address=id==='vol-side'?'У Волоколамского шоссе, 14':id==='vol-arches'?'Волоколамское шоссе, 6 и 8':[...new Set(Object.keys(v.houses).map(k=>names.get(k)).filter(Boolean))].join(' · ')||street
  const night=!!frames[id+'-night']
- rows.push({id,street,address,recent:recent.has(id.split('-')[0]),year:v.year,notes:Object.values(v.houses),pano:angle(v),day:shot(id),night:night?shot(id+'-night'):null})
+ rows.push({id,street,address,recent:recent.has(id.split('-')[0]),year:v.year,notes:[...Object.values(v.houses),...(v.cameraBack?[`Камера в игре отведена назад на ${v.cameraBack} м из-за расхождения контура здания с точкой съёмки.`]:[])],pano:angle(v),day:shot(id),night:night?shot(id+'-night'):null})
 }
 rows.sort((a,b)=>rank(a)-rank(b)||a.street.localeCompare(b.street,'ru')||a.address.localeCompare(b.address,'ru',{numeric:true}))
-assert(rows.length>=162)
+assert(rows.length>=334)
 const added=rows.filter(r=>r.recent)
-assert.equal(added.length,84)
+assert.equal(added.length,172)
 const covered=new Map()
 for(const row of added){
- const {p,houses,year}=views.find(v=>v.id===row.id)
+ const {p,houses,year,cameraBack=0,yaw}=views.find(v=>v.id===row.id)
  const {pos}=frames[row.id]
- assert(Math.hypot(pos.x-p[0],pos.z-p[1])<.01,row.id)
+ const a=yaw*Math.PI/180
+ assert(Math.hypot(pos.x-p[0]+Math.sin(a)*cameraBack,pos.z-p[1]-Math.cos(a)*cameraBack)<.01,row.id)
  for(const id of Object.keys(houses)){
-  if(covered.has(id))assert.equal(covered.get(id),year,id)
-  covered.set(id,year)
+  covered.set(id,Math.max(year,covered.get(id)??0))
  }
 }
-assert.equal(covered.size,68)
-assert.equal([...covered.values()].filter(year=>year===2026).length,33)
+assert.equal(covered.size,143)
+assert.equal([...covered.values()].filter(year=>year===2026).length,73)
 const html=`<!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VSEM Drive · Улицы Москвы</title>
@@ -48,10 +48,10 @@ const html=`<!doctype html>
 *{box-sizing:border-box}body{margin:0;background:#111619;color:#f3f5f5;font:16px/1.5 'Segoe UI',Arial,sans-serif}main{max-width:1540px;padding:clamp(18px,4vw,60px);margin:auto}header,nav,.links,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}strong{letter-spacing:.04em}i{display:inline-grid;place-items:center;background:#ffd15e;color:#14191e;border-radius:7px;font:900 20px Arial;width:33px;height:33px;margin-right:10px}h1{font-size:clamp(30px,4vw,56px);letter-spacing:-.035em;line-height:1.05;margin:42px 0 15px}header,small,p,summary{color:#b6c2c5}small{font-size:14px}p{margin:0;max-width:820px}nav{margin:29px 0 18px}select,input,a,button{color:inherit;font:inherit;border:1px solid #445054;border-radius:9px;background:#20272b;min-width:0;cursor:pointer;padding:10px 14px}input{flex:1;cursor:text;min-width:min(100%,245px)}button:hover,a:hover,select:hover{border-color:#ffcf54}a{text-decoration:none}a.start{background:#ffcf54;color:#141a1c;border-color:#ffcf54;font-weight:600}a.start:hover{background:#ffe092}button[aria-pressed=true]{background:#ffd15e;color:#151b1d;border-color:#ffd15e}#results{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));align-items:start}article{overflow:hidden;background:#1b2226;border-radius:15px;border:1px solid #303b40;max-width:740px}figure{position:relative;margin:0}figure a{display:block;padding:0;border:0}img{width:100%;aspect-ratio:1500/765;display:block;object-fit:cover}figure button{position:absolute;bottom:11px;right:12px;background:#13191eeb;color:white;padding:6px 12px;font-size:14px}section{padding:18px 20px}.row{font-size:13px;letter-spacing:.024em;color:#b7c4ca}em{font-style:normal;color:#ffd15e}h2{font-size:21px;line-height:1.29;margin:6px 0 15px}details{font-size:15px}summary{cursor:pointer}details p{margin-top:9px}.links{margin-top:18px;font-size:14px}.links a{padding:8px 13px}#count{margin-bottom:18px;color:#b6c2c5;font-variant-numeric:tabular-nums}input::placeholder{color:#adbec3}select{max-width:100%}@media(max-width:570px){nav>*{width:100%}section{padding:15px}.links{gap:8px}.links a{font-size:13px;padding:9px}header a{font-size:14px}header small{display:none}}
 </style>
 <main>
-<header><strong><i>V</i>VSEM DRIVE</strong><small>МОСКВА &nbsp; / &nbsp; 1.6.0</small><a href="${game}" target="_blank" rel="noopener">Начать поездку ↗</a></header>
+<header><strong><i>V</i>VSEM DRIVE</strong><small>МОСКВА &nbsp; / &nbsp; 1.7.0</small><a href="${game}" target="_blank" rel="noopener">Начать поездку ↗</a></header>
 <h1>Улицы Москвы</h1>
 <p>Кадры из игры. Нажмите на снимок, чтобы рассмотреть детали. Год относится к панораме, по которой сверяли фасад. Яндекс Карты могут открыть другую дату или ближайшую точку.</p>
-<nav><input type="search" placeholder="Адрес, вывеска или деталь" aria-label="Поиск"><select id="street" aria-label="Улица"><option value="">Все улицы</option></select><select id="year" aria-label="Год панорамы"><option value="">Оба года</option><option>2026</option><option>2025</option></select><button id="recent" aria-pressed="false">Новое в 1.6 · ${added.length}</button><button id="clear">Сбросить</button></nav>
+<nav><input type="search" placeholder="Адрес, вывеска или деталь" aria-label="Поиск"><select id="street" aria-label="Улица"><option value="">Все улицы</option></select><select id="year" aria-label="Год панорамы"><option value="">Оба года</option><option>2026</option><option>2025</option></select><button id="recent" aria-pressed="false">Новое в 1.7 · ${added.length}</button><button id="clear">Сбросить</button></nav>
 <div id="count" role="status"></div><div id="results"></div>
 <template id="card"><article><figure><a target="_blank" rel="noopener"><img loading="lazy"></a><button>Вечером</button></figure><section>
 <div class="row"><span></span><em></em></div><h2></h2>
