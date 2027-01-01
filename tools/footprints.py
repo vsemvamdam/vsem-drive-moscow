@@ -18,9 +18,9 @@ for row in csv.DictReader((raw/'ml-index.csv').open(encoding='utf-8-sig')):
     log['tiles'].append(meta)
     with gzip.open(f) as stream:
         for i,line in enumerate(stream):
-            if not re.search(rb'37\.4[3-8]',line) or not re.search(rb'55\.7[56789]',line):continue
+            if not re.search(rb'37\.(?:4[3-9]|5[0-2])',line) or not re.search(rb'55\.(?:7[56789]|8[012])',line):continue
             g=sh.geometry.shape(json.loads(line)['geometry'])
-            if not sh.box(37.43,55.75,37.49,55.8).intersects(g):continue
+            if not sh.box(37.43,55.75,37.53,55.83).intersects(g):continue
             geom=sh.make_valid(sh.transform(g,xy,interleaved=False))
             if scope.intersects(geom):ms[key+'-'+str(i+1)]=geom
 buildings=json.loads((pub/'buildings.json').read_text('utf8'))['buildings']
@@ -46,7 +46,7 @@ for obj in csv.DictReader((rep/'buildings-register.csv').open(encoding='utf-8-si
 with (rep/'plan-match.csv').open('w',encoding='utf-8-sig',newline='') as stream:
     wr=csv.DictWriter(stream,fieldnames=list(rows[0]),delimiter=';');wr.writeheader();wr.writerows(rows)
 unmatched=[]
-paths=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1450 -2600 3120 3500"><rect x="-1450" y="-2600" width="3120" height="3500" fill="#14232c"/>']
+paths=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1450 -4600 4540 5600"><rect x="-1450" y="-4600" width="4540" height="5600" fill="#14232c"/>']
 for obj,col,sw in [(area,'#7ed4b5',2),(all_osm.intersection(scope),'#f9c55b',1.6),(sh.union_all(list(ms.values())).intersection(scope),'#72bffb',1.2)]:
     for p in sh.get_parts(obj):
         if p.geom_type!='Polygon':continue

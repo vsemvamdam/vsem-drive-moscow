@@ -3,10 +3,10 @@ from pathlib import Path
 import osmium as o
 import json,os,sys
 from geo import root
-raw=root/'data/raw'
+raw=Path(os.environ.get('VSEM_SNAPSHOT',root/'data/raw'))
 os.chdir(raw)
 filename='Moscow.osm.pbf'
-bbox=37.4411,55.7644,37.4906,55.7958
+bbox=37.437,55.760,37.523,55.822
 s,w,r={},{},{}
 typ={'n':'node','w':'way','r':'relation'}
 def item(x,**props):

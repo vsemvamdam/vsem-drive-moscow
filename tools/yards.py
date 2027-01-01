@@ -252,8 +252,13 @@ def reference(parts):
     if not doors:return Point(parts[0]['origin'])
     return Point(min(doors,key=lambda p:sum(math.dist(p,q) for q in doors)))
 refs={h:reference(parts) for h,parts in byparent.items()}
+# Reuse published N identifiers so that local map corrections stay on the same buildings.
+legacy=read(root/'data/area/yard-groups.json')
+previous={parent for group in legacy.values() for parent in group}
+assert previous<=refs.keys(), previous-refs.keys()
 blocks=[]
 for h,pt in sorted(refs.items(),key=lambda x:(x[1].y,x[1].x)):
+    if h in previous:continue
     available=[(pt.distance(c),i) for i,(c,hs) in enumerate(blocks) if pt.distance(c)<60 and len(hs)<4 and all(pt.distance(refs[n])<79 for n in hs)]
     if available:blocks[min(available)[1]][1].append(h)
     else:blocks.append((pt,[h]))
@@ -277,7 +282,7 @@ def candidates(hs):
             if not oknodes:continue
             dest=min(oknodes,key=lambda z:p.distance(Point(P[z])))
             lengths,paths=nx.single_source_dijkstra(walkable,dest,cutoff=170,weight='d')
-            for portal in starts:
+            for portal in sorted(lengths.keys() & portals & main):
                 if portal not in lengths:continue
                 chain=paths[portal][::-1]
                 distD=Point(P[portal]).distance(p)
@@ -289,8 +294,9 @@ def candidates(hs):
                 if k not in opts or opts[k][0]>val:opts[k]=val,(portal,key[1:],round(p.x,3),round(p.y,3))
     choices=sorted(opts.values())
     return choices
-for n,(center,hs) in enumerate(blocks,1):
-    ident=f'N{n:03d}'
+all_groups=[(k,refs[hs[0]],hs) for k,hs in legacy.items()]
+all_groups.extend((f'Q{n:03d}',center,hs) for n,(center,hs) in enumerate(blocks,1))
+for ident,center,hs in all_groups:
     entries=[]
     for cost,params in candidates(hs)[:18]:
         if any(str(params[0])==q['node']for q in entries):continue
@@ -300,7 +306,7 @@ for n,(center,hs) in enumerate(blocks,1):
         entries.append(ep)
         if len(entries)>=2:break
     labels=[building[h]['address']or h for h in hs]
-    yard=dict(id=ident,name='Подход '+ident+' · '+' / '.join(labels),p=entries[0]['path'][-1] if entries else list(center.coords[0]),buildings=hs,addresses=labels,entries=entries,status='Север · автоматическая группировка',notes=['Путь по схеме проездов. Границы двора и право въезда не подтверждены.'],pedestrian=None)
+    yard=dict(id=ident,name='Подход '+ident+' · '+' / '.join(labels),p=entries[0]['path'][-1] if entries else list(center.coords[0]),buildings=hs,addresses=labels,entries=entries,status=('Север' if ident.startswith('N') else 'Расширение')+' · автоматическая группировка',notes=['Путь по схеме проездов. Границы двора и право въезда не подтверждены.'],pedestrian=None)
     yards.append(yard)
     covered.update(hs)
 print('Northern candidates',len(blocks),'groups from',len(byparent),'residential footprints',flush=True)
@@ -369,4 +375,3 @@ summary=dict(yards=len(yards),homes=len(covered),doors=len(doors),grid=len(cells
 print(summary)
 save(out/'yards-summary.json',summary,2)
 save(pub/'yards.json',dict(yards=yards,cells=cells,summary=summary))
-

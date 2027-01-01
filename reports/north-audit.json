@@ -5,13 +5,11 @@
   },
   "osm_sha256": "c8b8b668585ec106d4a9246c53f3a36913b08a831467fed97c42d3616bb70389",
   "counts": {
-    "node": 64950,
-    "way": 14517,
-    "relation": 1725
+    "node": 197226,
+    "way": 42792,
+    "relation": 3919
   },
-  "controls_checked_in_full_pbf": [
-    251301783
-  ],
+  "controls_checked_in_full_pbf": [],
   "all_controls_match": true,
   "wgs84_origin": [
     37.46554,
@@ -21,9 +19,9 @@
   "combined_equals_union": true,
   "terrain_extent": [
     -1650.0,
-    -2620.0,
-    1670.0,
-    1100.0
+    -4860.0,
+    3310.0,
+    1120.0
   ],
   "terrain_step": 4,
   "all_road_vertices_covered": true,
@@ -31,8 +29,8 @@
     {
       "direction": "east",
       "start_xz": [
-        -1237.328,
-        -448.193
+        -1285.154,
+        -406.809
       ],
       "end_xz": [
         571.658,
@@ -51,9 +49,9 @@
         "w131700459",
         "w86205876"
       ],
-      "points": 140,
-      "length_m": 1905.96,
-      "length_in_red_union_m": 1680.19,
+      "points": 157,
+      "length_m": 1969.2,
+      "length_in_red_union_m": 1756.29,
       "peak_node_to_node_grade_percent": 7.51
     },
     {
@@ -63,8 +61,8 @@
         -206.277
       ],
       "end_xz": [
-        -1247.931,
-        -461.878
+        -1297.516,
+        -418.845
       ],
       "ways": [
         "w157471693",
@@ -76,9 +74,9 @@
         "w132386417",
         "w157471597"
       ],
-      "points": 158,
-      "length_m": 2057.33,
-      "length_in_red_union_m": 1842.63,
+      "points": 176,
+      "length_m": 2122.99,
+      "length_in_red_union_m": 1910.14,
       "peak_node_to_node_grade_percent": 5.6
     }
   ],

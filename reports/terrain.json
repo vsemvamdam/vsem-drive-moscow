@@ -5,14 +5,14 @@
   "license": "Copernicus DEM GLO-30, see NOTICE.md",
   "bounds": [
     -1650,
-    -2620,
-    1670,
-    1100
+    -4860,
+    3310,
+    1120
   ],
   "metres": [
     -0.85,
-    39.62
+    52.55
   ],
-  "water_m2": 909315,
+  "water_m2": 1329213,
   "status": "estimated, filtered DSM, no surveyed road heights"
 }

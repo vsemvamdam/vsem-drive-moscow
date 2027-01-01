@@ -1,3 +1,4 @@
+import {streetDetails} from './frontages.ts'
 import {facadeMaterials} from './facade-material.ts'
 import * as T from 'three'
 
@@ -9,6 +10,9 @@ type Building={id:string,parent:string,ring:P[],holes:P[][],kind:string,house:st
   series:string,color:string,roof:string,roofColor:string,roofH:number,zone:string}
 type Style={wall:string,frame:string,w:number,h:number,pitch:number,brick?:boolean,panel?:boolean,band?:string,loggia?:boolean}
 const styles:Record<string,Style>={
+  ivory:{wall:'#d5c7aa',frame:'#353537',w:.54,h:.67,pitch:3.25},
+  graphite:{wall:'#3b3c40',frame:'#222933',w:.65,h:.62,pitch:3.1},
+  russet:{wall:'#b65d4a',frame:'#f0ebe2',w:.44,h:.53,pitch:3.26,brick:true},
   panel:{wall:'#d5ccbb',frame:'#f3eede',w:.51,h:.52,pitch:3.12,panel:true,loggia:true},
   slab:{wall:'#dbd4c7',frame:'#f3f3f0',w:.51,h:.51,pitch:3.08,panel:true,band:'#a79d8d',loggia:true},
   brick:{wall:'#dcc6a2',frame:'#f3eee6',w:.48,h:.54,pitch:3.18,brick:true,loggia:true},
@@ -34,6 +38,9 @@ const towers=new Set(['r10017968','r10017969','r10017970','r14468987'])
 function style(b:Building,length:number,main:boolean){
   if(river.has(b.parent)&&b.levels>2&&length>.38&&length<=1.65)return 'bay'
   if(!b.levels || b.kind==='roof'|| b.kind==='church' || b.cut==='lower' || length<1.65 || b.height-b.base<2.15) return ''
+  if(b.parent==='r17738090'||b.id==='r14388344')return 'ivory'
+  if(b.id==='r14388344-p1'||b.parent==='r18902758')return 'graphite'
+  if(b.parent==='r2611413')return 'russet'
   if(b.parent==='r14468985')return b.levels>=4?'gold':'glass'
   if(towers.has(b.parent))return b.levels>3?'tower':'glass'
   if(b.parent==='w523731664')return 'campus'
@@ -131,9 +138,12 @@ function makeTexture(name:string){
   return atlasMap(c)
 }
 
+// Approximate reflectances for named OSM colours. Explicit hex values pass through unchanged.
+const paint:Record<string,string>={beige:'#dbc9ac',grey:'#898884',lightgrey:'#c1c2bd',brown:'#815843',white:'#eceae3',orange:'#ce7240',red:'#ac4b3c',black:'#333539',lightyellow:'#ebdba9',yellow:'#e7bc6b',green:'#6d8c6d',pink:'#dfac9f',blue:'#456c91',wheat:'#d6bb91',lightblue:'#a4bacd',lighblue:'#a4bacd'}
 const palette=new Map<string,T.Color>()
 function tint(code:string){
-  code=code.split(';')[0]
+  code=code.split(';')[0].trim()
+  code=paint[code]||code
   if(!palette.has(code))palette.set(code,new T.Color(code))
   return palette.get(code)!
 }
@@ -348,8 +358,24 @@ function addressPlates(){
 }
 type Cell={x:number,z:number,items:Detail[],mesh?:T.Mesh}
 export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)=>number){
-  const palette=facadeMaterials(data.buildings,ground),plinths=new Batch(),doorLite=new Batch()
-  const batch=new Batch(),material=new T.MeshLambertMaterial({vertexColors:true}),walls=new Map<string,Batch>()
+  const street=streetDetails(scene,data.buildings,ground)
+  const palette=facadeMaterials(data.buildings,ground)
+  const material=new T.MeshLambertMaterial({vertexColors:true}),walls=new Map<string,Batch>()
+  const lampMat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
+  let batch=new Batch(),plinths=new Batch(),doorLite=new Batch()
+  const shared=new Map<string,T.Material>()
+  const groups=new Map<number,Building[]>()
+  for(const b of data.buildings as Building[]){
+    const id=Math.floor(b.origin[0]/512)*1000+Math.floor(b.origin[1]/512)
+    if(!groups.has(id))groups.set(id,[])
+    groups.get(id)!.push(b)
+  }
+  // Finish one district tile before allocating the next set of vertex lists.
+  const city:{bound:T.Sphere,mesh:T.Mesh}[]=[]
+  function finish(buffer:Batch,mat:T.Material,label:string,cast=true){
+    const mesh=buffer.bake(scene,mat,label,cast)
+    if(mesh)city.push({mesh,bound:mesh.geometry.boundingSphere!})
+  }
   const cells=new Map<string,Cell>(),plates=addressPlates()
   const size=112
   // Model the reveals of the first two storeys. Above them, the same aperture
@@ -357,6 +383,8 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
   function elevation(b:Building,key:string,f:Face,n:number,floors:number,low:number,high:number,shade:number,u0=0,v0=0){
     if(!walls.has(key))walls.set(key,new Batch())
     const m=walls.get(key)!,s=styles[key],end=f.length,pitch=end/n,rise=(high-low)/floors
+    const swatches=b.color?b.color.split(';').map(tint):[]
+    const nominal=tint(s.wall)
     const seed=(Math.round(f.x*200)+Math.round(f.z*136)+Math.round(low*876))%3307
     const depth=['garage','recess','spa'].includes(key)?0:key==='bay'||s.w>.8?.046:.121
     const rows=b.base===0&&b.zone==='core'&&depth>.1&&pitch>1.4&&rise>1.5&&low<ground(...b.origin)+3?Math.min(2,floors):0
@@ -364,9 +392,14 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
     function patch(a:number,c:number,y:number,t:number,offset=0){
       m.quad(at(f,a,y,offset),at(f,a,t,offset),at(f,c,t,offset),at(f,c,y,offset),
         '#ffffff',u0+c/pitch/4,v0+(t-low)/rise/4,1,u0+a/pitch/4,v0+(y-low)/rise/4)
-      if(shade<1){
-        const iy=m.colors.length-12,l=shade+(1-shade)*(y-low)/(high-low),h=shade+(1-shade)*(t-low)/(high-low)
-        for(let k=0;k<12;k++)m.colors[iy+k]*=k<3||k>=9?l:h
+      const iy=m.colors.length-12,l=shade+(1-shade)*(y-low)/(high-low),h=shade+(1-shade)*(t-low)/(high-low)
+      const column=Math.floor((a+c)*.5/pitch)
+      const secondary=swatches.length>1&&column%5===1?1+Math.floor(column/5)%(swatches.length-1):0
+      const coat=swatches[secondary]
+      for(let k=0;k<12;k++){
+        const component=k%3===0?'r':k%3===1?'g':'b'
+        const factor=coat?coat[component]/Math.max(.012,nominal[component]):1
+        m.colors[iy+k]*=(k<3||k>=9?l:h)*factor
       }
     }
     for(let j=0;j<rows;j++){
@@ -389,10 +422,13 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
     }
     if(floors>rows){
       m.info=[pitch,rise,seed,depth]
-      patch(0,end,low+rise*rows,high)
+      if(swatches.length>1){
+        for(let i=0;i<n;i++)patch(i*pitch,(i+1)*pitch,low+rise*rows,high)
+      }else patch(0,end,low+rise*rows,high)
     }
   }
-  for(const b of data.buildings as Building[]){
+  for(const tile of groups.values()){
+   for(const b of tile){
     const rings=[b.ring,...b.holes]
     const groundY=ground(...b.origin)
     const e=groundY+b.height
@@ -425,6 +461,7 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
     }
     const floors=Math.max(1,Math.round((b.levels||1)-(b.minLevel||0)-(b.cut==='upper'?1:0)))
     for(const f of faces){
+      if(street.specific(b,f.x,f.z))continue
       if(b.kind==='church')churchWall(batch,f,groundY)
       const end=f.length,ds=locations.get(f)||[],key=f.feature||style(b,end,ds.length>0)
       const a=at(f,0,plinth),z=at(f,end,plinth),ta=at(f,0,eave),tz=at(f,end,eave)
@@ -477,15 +514,24 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
       }
     }
     if(b.kind==='church')church(batch,b,groundY)
+   }
+   finish(batch,material,'Крыши, цоколи и входы')
+   finish(plinths,palette.base,'Цоколи')
+   finish(doorLite,lampMat,'Входы · стекло и подсветка',false)
+   for(const [name,buffer] of walls){
+     if(!shared.has(name))shared.set(name,palette.surface(styles[name],name,makeTexture(name)))
+     finish(buffer,shared.get(name)!,'Фасады · '+name)
+   }
+   batch=new Batch();plinths=new Batch();doorLite=new Batch();walls.clear()
   }
-  batch.bake(scene,material,'Крыши, цоколи и входы')
   plates.bake(scene)
-  plinths.bake(scene,palette.base,'Цоколи')
-  const lampMat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
-  doorLite.bake(scene,lampMat,'Входы · стекло и подсветка',false)
-  for(const [name,buffer] of walls)buffer.bake(scene,palette.surface(styles[name],name,makeTexture(name)),'Фасады · '+name)
-  return (x:number,z:number,fast=false,evening=false)=>{
+  const update=(x:number,z:number,fast=false,evening=false)=>{
     palette.update(fast,evening)
+    street.update(evening)
+    const rangeScale=scene.fog instanceof T.FogExp2?Math.max(1,.00135/scene.fog.density):1
+    for(const {mesh,bound} of city){
+      mesh.visible=(x-bound.center.x)**2+(z-bound.center.z)**2<((fast?1330:1840)*rangeScale+bound.radius)**2
+    }
     if(evening)lampMat.color.setRGB(1.56,.892,.456)
     else lampMat.color.setRGB(.27,.35,.41)
     const range=fast?115:187
@@ -506,6 +552,7 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
       }
     }
   }
+  return Object.assign(update,{reflect:street.reflect})
 }
 
 function churchWall(batch:Batch,f:Face,y:number){

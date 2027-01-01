@@ -16,6 +16,11 @@ PROGRESS.md
 MODLOG.md
 tools/dev-visual.mjs
 reports/*
+!reports/district.json
+!reports/district/
+reports/district/*
+!reports/district/*.jpg
+!reports/district/checks.json
 !reports/north.md
 !reports/north-map.png
 !reports/north-cross.json

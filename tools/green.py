@@ -163,6 +163,7 @@ def make():
                     acquisitions=dict(Counter(t['date'] for t in listed if t['estimated'])))
     stats['zones']={k:totals(g) for k,g in dict(original=original,north=north,
         overlap=north.intersection(original),added=area.difference(original),
+        extension=area.difference(north.union(original)),
         combined=area,with_context=scope).items()}
     stats['osm_snapshot']=load(raw/'osm.json')['osm3s']['timestamp_osm_base']
     stats['excluded_by_source']=dict(Counter(r for r in reasons if r))

@@ -12,33 +12,33 @@
   "precision": "Дата базы и время правки объектов не датируют съёмку. Независимая точность координат не установлена.",
   "input_sha256": "c8b8b668585ec106d4a9246c53f3a36913b08a831467fed97c42d3616bb70389",
   "input_verified_md5": "45b7593d514fbaa64e75a97f52dbcd7f",
-  "selection_sha256": "1f69ca84c4ed2f40e0a41f6114f27ab7767ed0f8cb3bf1b9724fd6239bbb00b5",
-  "output_sha256": "ed5fee4d6c3a1dc64bf3cf26b67912b45258f6086c71a5e74e5e7adf88bb0b2a",
+  "selection_sha256": "d97b3fc6dc97576f0bbf547603d1dd47d31780cf962b249337e263169ef54e81",
+  "output_sha256": "effe3a8a21d315747eeaef4d3d14e9d15ca5692a685852ea36ef6facbdf45c80",
   "valid": true,
-  "vertices": 129,
+  "vertices": 208,
   "orientation": "CW",
-  "area_m2": 4123756.1099810484,
-  "area_geodesic_m2": 4123756.0852687494,
+  "area_m2": 13567571.952359289,
+  "area_geodesic_m2": 13567571.570748167,
   "local_bounds": [
-    -1226.1413565177734,
-    -2187.189978242033,
-    1262.5230357997052,
-    684.7145238488506
+    -1242.9895322466282,
+    -4396.700451609833,
+    2865.5877855127324,
+    705.1765844665342
   ],
   "raw_bbox": [
-    37.4411,
-    55.7644,
-    37.4906,
-    55.7958
+    37.437,
+    55.76,
+    37.523,
+    55.822
   ],
   "full_200m_covered": true,
-  "max_roundtrip_m": 2.1683929207659113e-09,
-  "max_distance_distortion_m": 3.5879836559615796e-05,
+  "max_roundtrip_m": 2.121476955166592e-09,
+  "max_distance_distortion_m": 0.0002123286399182689,
   "zero_missing_references": true,
   "counts": {
-    "node": 64950,
-    "way": 14517,
-    "relation": 1725
+    "node": 197226,
+    "way": 42792,
+    "relation": 3919
   },
   "ring_warnings": [
     6529646

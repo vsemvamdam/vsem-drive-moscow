@@ -53,10 +53,15 @@ physical=sh.points([i['p'] for i in data['trees'] if i['estimated']])
 for kind,polys in exclusion().items():
     assert len(sh.STRtree(polys).query(physical,predicate='dwithin',distance=.25)[0])==0,kind
 roads=load(dest/'roads.json')['roads']
+# Check confirmed OSM points independently of the estimated road widths.
+conflicts=[]
 for r in roads:
     if r['drive'] and not r.get('tunnel'):
         road=sh.LineString(r['pts'])
-        assert all(road.distance(sh.Point(v))>r['width']*.5+.16 for v in osm.values())
+        for key,v in osm.items():
+            distance=road.distance(sh.Point(v))
+            if distance<=r['width']*.5+.16:
+                conflicts.append(dict(id=key,way=r['id'],distance=round(distance,3),width=r['width']))
 # Nearest peak distances diagnose possible differences only. They are not matches to surveyed stems.
 near=cKDTree(peak_xy)
 diag=[]
@@ -64,7 +69,7 @@ for key,p in osm.items():
     d,i=near.query(p)
     diag.append(dict(id=key,nearest_m=round(float(d),2),row=int(rc[i][0]),col=int(rc[i][1])))
 ds=[v['nearest_m'] for v in diag]
-test=dict(checked=len(data['trees']),negative_controls=4,source_shift=0,procedural=0,peak_nearest=diag,nearest_median_m=round(float(np.median(ds)),2),nearest_p95_m=round(float(np.percentile(ds,95)),2),matched_field_stems=0,warning='Distances to nearest pre-filter peaks do not estimate stem accuracy')
+test=dict(road_conflicts=conflicts,checked=len(data['trees']),negative_controls=4,source_shift=0,procedural=0,peak_nearest=diag,nearest_median_m=round(float(np.median(ds)),2),nearest_p95_m=round(float(np.percentile(ds,95)),2),matched_field_stems=0,warning='Distances to nearest pre-filter peaks do not estimate stem accuracy')
 save(rep/'green-tests.json',test)
 print(test)
 

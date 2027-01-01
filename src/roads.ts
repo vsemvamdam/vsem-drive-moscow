@@ -434,15 +434,20 @@ export function buildRoads(scene:T.Scene,data:any,ground:Ground){
   }
   const mobile=gates.map(b=>b.finish(group,plain,true))
   const batches=[...cells.values()].map(({x,z,base,props,fences,curbs})=>{
-    base.finish(group,roadMat)
-    return {x,z,k:curbs.finish(group,roadMat,true),p:props.finish(group,plain,true),f:fences.finish(group,fenceMat)}
+    const street=base.finish(group,roadMat)
+    return {x,z,street,k:curbs.finish(group,roadMat,true),p:props.finish(group,plain,true),f:fences.finish(group,fenceMat)}
   })
   cells.clear()
   function update(x:number,z:number,fast:boolean,strict=false,evening=false){
     surface.update(evening,fast)
     if(mobile[0])mobile[0].visible=!strict
     if(mobile[1])mobile[1].visible=strict
+    const reachScale=scene.fog instanceof T.FogExp2?Math.max(1,.00135/scene.fog.density):1
     for(const c of batches){
+      if(c.street){
+        const s=c.street.geometry.boundingSphere!
+        c.street.visible=(s.center.x-x)**2+(s.center.z-z)**2<((fast?1330:1860)*reachScale+s.radius)**2
+      }
       const near=Math.hypot(x-c.x,z-c.z)<(fast?450:730)
       if(c.k)c.k.visible=near
       if(c.p)c.p.visible=near

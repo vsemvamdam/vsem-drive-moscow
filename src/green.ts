@@ -58,14 +58,16 @@ export function buildGreen(scene:T.Scene,data:{trees:Tree[]},ground:(x:number,z:
     })
   })
   const groups=forest.flat()
-  let lastX=Infinity,lastZ=Infinity,lastFast=false
+  let lastX=Infinity,lastZ=Infinity,lastFast=false,lastRange=0
   return (x:number,z:number,fast:boolean)=>{
-    if(lastFast===fast&&(x-lastX)**2+(z-lastZ)**2<9)return
-    lastX=x;lastZ=z;lastFast=fast
+    const reach=(fast?1320:1810)*(scene.fog instanceof T.FogExp2?Math.max(1,.00135/scene.fog.density):1)
+    if(Math.abs(reach-lastRange)<15&&lastFast===fast&&(x-lastX)**2+(z-lastZ)**2<9)return
+    lastRange=reach;lastX=x;lastZ=z;lastFast=fast
     for(const g of groups)g.trunk.count=g.crown.count=0
     const near=fast?32:72,mid=fast?109:208
     for(const t of plants){
       const d2=(t.x-x)**2+(t.z-z)**2
+      if(d2>reach**2)continue
       const {trunk,crown,scale}=forest[t.form][d2<near*near?0:d2<mid*mid?1:2]
       const i=trunk.count++
       crown.count++

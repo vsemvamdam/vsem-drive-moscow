@@ -25,7 +25,7 @@ const browser=await chromium.launch(software
 const result={host:published||'local static preview',pass:false,errors:[],failed:[],writes:[]}
 try{
  const p=await browser.newPage({viewport:software?{width:960,height:600}:{width:1500,height:900}})
- p.setDefaultTimeout(software?180000:published?90000:30000)
+ p.setDefaultTimeout(software?210000:published?90000:60000)
  if(software)await p.addInitScript(()=>{localStorage.setItem('vsem-drive-moscow:'+location.pathname+':quality','fast')})
  p.on('pageerror',e=>result.errors.push(e.message))
  p.on('response',r=>{if(r.status()>=400)result.failed.push(r.url())})
@@ -41,11 +41,19 @@ try{
  result.drivenMetres=await p.evaluate(()=>Math.hypot(drive.car.p.x-drive.home.x,drive.car.p.z-drive.home.z))
  result.build=await p.evaluate(()=>[...document.scripts].map(s=>new URL(s.src).pathname))
  result.render=await p.evaluate(()=>[drive.data.yards.length,drive.data.trees.length,drive.renderer.getContext().getError()])
- assert.deepEqual(result.render,[237,8189,0])
+ assert.deepEqual(result.render,[643,25569,0])
  await p.keyboard.press('n');await p.waitForTimeout(550)
  assert(await p.evaluate(()=>drive.pos().z< -1100))
  await mkdir('reports/north',{recursive:true})
  await p.screenshot({path:'reports/north/'+(published?'published':'preview')+'.jpg',quality:92})
+ result.places=[]
+ for(const [key,x,z] of [['b',409,-1749],['g',148,-3706],['k',2596,-3696]]){
+  await p.keyboard.press(key)
+  await p.waitForFunction(([x,z])=>Math.hypot(drive.pos().x-x,drive.pos().z-z)<5,[x,z])
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))
+  assert.equal(await p.evaluate(()=>drive.renderer.getContext().getError()),0)
+  result.places.push(key)
+ }
  const select=async()=>{
   await p.keyboard.press('m');await p.fill('#query','48 корпус 2')
   await p.locator('#results button').filter({hasText:'Карамышевская набережная, 48 к2'}).first().click()

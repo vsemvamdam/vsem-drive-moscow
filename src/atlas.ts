@@ -13,7 +13,8 @@ export function atlas(api:any){
  let center:P=[-190,35],zoom=.6,selected:Item|null=null,editing='',node=-1,drag:any=null
  let width=0,height=0,screenX=0
  const items:Item[]=[],houses:Item[]=[],gardens:Item[]=[],yards:Item[]=[]
- for(const b of d.buildings)if(!b.base||!d.buildings.some((a:any)=>a.parent===b.parent&&a.base===0)){
+ const bases=new Set(d.buildings.filter((b:any)=>!b.base).map((b:any)=>b.parent))
+ for(const b of d.buildings)if(!b.base||!bases.has(b.parent)){
   const label=b.address||b.name||'Строение '+b.id
   houses.push({id:b.id,label,kind:'house',b,p:point(b)})
  }
@@ -54,12 +55,18 @@ export function atlas(api:any){
   const b=item.b,y=yardFor(item)
   let desc=item.label
   if(y){
-   if(y.id.startsWith('N'))desc+='\nГруппа входов определена приблизительно.'
+   if(!y.id.startsWith('D'))desc+='\nГруппа входов определена приблизительно.'
    const ok=resultFor(y)
    desc+='\n'+(y.pedestrian?y.notes.join(' '):'Пройдено в модели '+ok.length+' из '+y.entries.length+' вариантов подъезда')
    if(!ok.length)desc+='\nПодъезд не проверен. Цель на ближайшей улице.'
    else desc+='\nВъезд с '+(y.entries.find((e:any)=>e.id===ok[0].id)?.streetName||'улицы')
    desc+='\nПраво проезда на месте не проверено.'
+  }
+  if(item.kind==='house'){
+   if(b.parent==='r17738090'||b.parent==='r14388344'||b.parent==='r2611413'||b.id==='w301874546')desc+='\nС улицы частично сверено по панораме 2026 года.'
+   else if(['w105733205','w105733218','w105733220'].includes(b.id))desc+='\nПейзажная роспись · 2026. Рисунок приблизительный.'
+   else if(b.color)desc+='\nПалитра стен по данным OpenStreetMap.'
+   else desc+='\nЦвет отделки оценочный.'
   }
   if(audit.checked){
    desc+='\n\n'+item.id+'  ·  '+(b.date?.slice(0,10)||b.sourceTime?.slice(0,10)||(b.estimated?'16.05.2019':'26.12.2026'))
@@ -80,11 +87,12 @@ export function atlas(api:any){
   $('info').textContent=desc
   draw()
  }
+ const keywords=items.map(o=>norm(o.label+' '+o.id+' '+(o.b.name||'')+' '+(o.b.addresses||[]).join(' ')))
  function results(){
-  const field=norm(q.value),matches=field?items.filter(o=>(audit.checked||o.kind!=='missing')&&norm(o.label+' '+o.id+' '+(o.b.name||'')+' '+(o.b.addresses||[]).join(' ')).includes(field)):yards
+  const field=norm(q.value),matches=field?items.filter((o,i)=>(audit.checked||o.kind!=='missing')&&keywords[i].includes(field)):yards
   const list=$('results');list.replaceChildren()
   if(!matches.length)list.textContent='Совпадений нет'
-  for(const m of matches.slice(0,field?85:237)){
+  for(const m of matches.slice(0,field?85:yards.length)){
    let el=document.createElement('button');el.textContent=m.label;el.onclick=()=>{inspect(m,true);list.replaceChildren()};list.append(el)
   }
  }
@@ -102,8 +110,11 @@ export function atlas(api:any){
   width=innerWidth;height=innerHeight;screenX=(width+Math.min(width*.42,400))/2
  }
  function fit(){
-  dimensions();center=[18,-751]
-  zoom=Math.max(.12,Math.min((width-(screenX-width*.5)*2-90)/2540,(height-126)/2940))
+  dimensions()
+  const x=d.t.aoi.map((p:P)=>p[0]),z=d.t.aoi.map((p:P)=>p[1])
+  const west=Math.min(...x),north=Math.min(...z),dx=Math.max(...x)-west,dz=Math.max(...z)-north
+  center=[west+dx/2,north+dz/2]
+  zoom=Math.max(.018,Math.min((2*(width-screenX)-74)/dx,(height-112)/dz))
   draw()
  }
  function draw(mini=false){
@@ -231,7 +242,7 @@ export function atlas(api:any){
   else{q.blur();filter.blur();render()}
  }
  function locate(e:MouseEvent):P{return [center[0]+(e.clientX-screenX)/zoom,center[1]+(e.clientY-height/2)/zoom]}
- function scaleBy(k:number){zoom=clamp(zoom*k,.12,26);draw()}
+ function scaleBy(k:number){zoom=clamp(zoom*k,.018,26);draw()}
  large.onwheel=e=>{const p=locate(e);scaleBy(Math.exp(-e.deltaY*.0015));const after=locate(e);center=[center[0]+p[0]-after[0],center[1]+p[1]-after[1]];draw()}
  large.onpointerdown=e=>{
   large.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,center}

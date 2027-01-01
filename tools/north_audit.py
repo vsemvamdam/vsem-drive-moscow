@@ -21,7 +21,8 @@ north=feature('north')
 combined=feature('user-aoi')
 (reports/'north-rings.json').write_text(json.dumps({k:[xy(*p) for p in g.exterior.coords] for k,g in [('north',north),('south',south)]},separators=(',',':')),'utf8')
 assert combined.is_valid and combined.geom_type=='Polygon' and not combined.interiors
-assert sh.equals(combined,south.union(north))
+expected=south.union(north).union(feature('district'))
+assert sh.equals(combined,expected)
 assert abs(xy(*origin)[0])+abs(xy(*origin)[1])<1e-6
 for p in combined.exterior.coords:
     assert math.dist(p,ll(*xy(*p)))<1e-10
@@ -96,7 +97,7 @@ assert len(routes)==2
 assert {x['direction'] for x in routes}=={'east','west'}
 summary=dict(osm=source['osm3s'],osm_sha256=hashlib.sha256((raw/'Moscow.osm.pbf').read_bytes()).hexdigest(),
     counts=Counter(e['type'] for e in source['elements']),controls_checked_in_full_pbf=missing,all_controls_match=True,
-    wgs84_origin=origin,combined_geom_valid=combined.is_valid,combined_equals_union=combined.equals(south.union(north)),
+    wgs84_origin=origin,combined_geom_valid=combined.is_valid,combined_equals_union=combined.equals(expected),
     terrain_extent=coverage.bounds,terrain_step=s,all_road_vertices_covered=True,
     principal_carriageways=routes,
     scope='Geometry, same-node offsets, directed adjacency and direct node turn restrictions. No traffic simulation or surveyed heights.')

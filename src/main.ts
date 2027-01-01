@@ -56,7 +56,14 @@ async function main(){
  const saved=JSON.parse(option('vsem-position')||'null')
  if(saved&&!w.check(saved)&&!w.sample(saved.x,saved.z,saved.y).off)car=new Car(w,saved)
  function save(){storeOption('vsem-position',JSON.stringify(car.p))}
+ let frameWidth=0
+ function field(horizontal=0){
+  frameWidth=horizontal
+  cam.fov=horizontal?clamp(360/Math.PI*Math.atan(Math.tan(horizontal*Math.PI/360)/cam.aspect),46,99):65
+  cam.updateProjectionMatrix()
+ }
  function reset(p:Pose){
+  field()
   demo=null;car=new Car(w,p);mode='drive';view=0;yaw=pitch=0;keys.clear();save();hud()
  }
  const api={data,w,scene,cam,renderer,pos,reset,home,keys,toast,get car(){return car},get mode(){return mode},get view(){return view},get yaw(){return yaw},get fast(){return fast},get first(){return first},get pitch(){return pitch},map:false,route:[] as P[],times:[] as number[],manual:false,
@@ -69,7 +76,7 @@ async function main(){
   const q=$('quality') as HTMLSelectElement;q.value=fast?'fast':'full'
   renderer.setPixelRatio(fast?Math.min(devicePixelRatio,.72):devicePixelRatio)
   renderer.setSize(innerWidth,innerHeight)
-  cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
+  cam.aspect=innerWidth/innerHeight;field(frameWidth)
  }
  function startDemo(){
   if(w.strict)strict(false)
@@ -87,6 +94,27 @@ async function main(){
   reset(northStart(w));crossing=true;demo=northDrive(car);api.route=demo.route
   $('settings').hidden=true;toast('Маршрут до Живописной · WASD вернёт управление',3000)
  }
+ const views={
+   berzarina:{p:[409.0765,-1748.5801] as P,way:'w114448326',name:'Берзарина, 30Б',camera:[70.003614,19.249771,109.322273]},
+   mural:{p:[148.1067,-3706.1107] as P,way:'w23202399',name:'Маршала Василевского · роспись',camera:[222,-3,111.41]},
+   sokol:{p:[2596,-3696] as P,way:'w24403647',name:'Сокол · Волоколамское шоссе',camera:null},
+   shchukino:{p:[83,-3771] as P,way:'w23202399',name:'Щукино · к Октябрьскому Полю',camera:null}
+ }
+ function visit(id:keyof typeof views){
+   const {p,name,way,camera}=views[id]
+   const h=id==='berzarina'?1.79:id==='sokol'?1.84:2.31
+   const spot=w.spawn(p,way,h,110,true)??w.spawn(p,'',h,150,true)
+   if(!spot)return toast('Нет свободного места для машины')
+   reset(spot);api.route=[];$('settings').hidden=true
+   if(camera){
+     const [x,z]=p
+     before='drive'
+     api.look({x,z,y:w.sample(x,z,ground(x,z)).y+2.54,a:camera[0]*Math.PI/180},camera[1]*Math.PI/180)
+     field(camera[2])
+   }
+   toast(name+(camera?' · F за руль':''),2300)
+ }
+ for(const id of Object.keys(views) as (keyof typeof views)[])$('view-'+id).onclick=()=>visit(id)
  $('cross').onclick=cross
  $('north').onclick=north
  $('demo').onclick=startDemo
@@ -118,7 +146,7 @@ async function main(){
   yaw=pitch=0;hud()
  }
  function flight(){
-  if(mode==='fly'){mode=before;pitch=0}
+  if(mode==='fly'){mode=before;pitch=0;field()}
   else{
    before=mode;fly={...pos(),y:pos().y+22,a:pos().a+yaw};mode='fly';pitch=-.65;car.v=0
   }
@@ -132,6 +160,9 @@ async function main(){
    case 'KeyM':map.toggle();break
    case 'KeyL':dusk.click();toast(evening?'Сумерки':'День',950);break
    case 'KeyN':north();break
+   case 'KeyB':visit('berzarina');break
+   case 'KeyG':visit('mural');break
+   case 'KeyK':visit('sokol');break
    case 'KeyH':$('hud').hidden=!$('hud').hidden;break
    case 'KeyR':reset(car.safe);toast('Возврат на дорогу');break
   }
@@ -194,12 +225,15 @@ async function main(){
    positionCamera(cam,car,mode==='drive'?cp:p,mode,view,yaw,pitch)
    updateCells(p.x,p.z,fast,p.a);land.update(cam,fast,now,evening);updateLights(evening,cp,cam,($('lamps') as HTMLInputElement).checked);updateRoads(p.x,p.z,fast,w.strict,evening);updateBuildings(p.x,p.z,fast,evening);updateGreen(p.x,p.z,fast);updateParked(p.x,p.z,fast,w.parked);updateTraffic(cp,cam,api.manual?0:Math.min(.15,elapsed*.001),evening,traffic.checked);updateCar(car,cp,mode,view,fast)
    land.reflect(renderer,cam,fast,evening,now)
+   updateBuildings.reflect(renderer,cam,fast,evening,now)
    draw(evening,fast)
    if(!first){first=performance.now();$('loading').hidden=true;(window as any).drive=api}
    if(api.times.length>=4000)api.times.splice(0,2000)
    api.times.push(elapsed)
    if(now-hudAt>=80){
     hudAt=now;map.render()
+    const zone=p.z< -3200&&p.x>1320?'Сокол':p.z< -1760&&p.x<2150?'Щукино':p.x>1740?'Москва · северо-запад':'Хорошёво-Мнёвники'
+    if($('district').textContent!==zone)$('district').textContent=zone
     $('speed').textContent=String(Math.round(Math.abs(car.v)*3.6))
     $('drive').textContent=keys.has('Space')?'P':car.gear<0?'R':'D'
     let note=demo?crossing?'Через проспект · Живописная':(demo.reverse?'Возврат на набережную':'Во двор · 48 к2'):mode==='drive'?car.block:''
@@ -223,6 +257,7 @@ async function main(){
  $('open').onclick=$('radar').onclick=()=>map.toggle(true)
  $('fold').onclick=()=>{$('radar').hidden=!$('radar').hidden;$('fold').textContent=$('radar').hidden?'⌃':'⌄'}
  addEventListener('resize',quality);quality();hud()
+ for(const id of Object.keys(views) as (keyof typeof views)[])if(params.has(id))visit(id)
  if(params.has('north'))north()
  if(params.has('demo'))startDemo()
  if(params.has('cross'))cross()

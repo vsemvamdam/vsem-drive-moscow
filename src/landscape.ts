@@ -1,4 +1,4 @@
-import {riverReflection} from './river.ts'
+import {planarReflection} from './river.ts'
 import {daylight,skyLight} from './sky.ts'
 import * as T from 'three'
 import {near,clamp} from './world.ts'
@@ -24,7 +24,8 @@ export function landscape(scene:T.Scene,data:any,bin:ArrayBuffer,skies:Awaited<R
  const hgt=new Int16Array(bin,0,n),col=new Uint8Array(bin,n*2)
  const pal=[0x8a8b64,0x7e934d,0x5a723a,0xe4c48f,0xa19b91,0xaf8963,0x616b4f].map(x=>new T.Color(x))
  const pos=new Float32Array(n*3),c=new Float32Array(n*3),uv=new Float32Array(n*2)
- const idx:number[]=[]
+ const idx=new Uint32Array((w-1)*(h-1)*6)
+ let cursor=0
  const cuts=new Set<number>()
  for(const r of data.roads){
   if(r.tunnel||!r.offset?.some((o:number)=>o<-.14))continue
@@ -44,17 +45,38 @@ export function landscape(scene:T.Scene,data:any,bin:ArrayBuffer,skies:Awaited<R
   const color=pal[col[i]]
   const d=.97+.065*Math.sin(x*.19+Math.sin(z*.44))*Math.cos(z*.23)+.045*Math.sin(x*.53+z*.31)
   c[i*3]=color.r*d;c[i*3+1]=color.g*d;c[i*3+2]=color.b*d
-  if(i%w<w-1&&i<n-w&&!cuts.has(i))idx.push(i,i+w,i+1,i+1,i+w,i+w+1)
+ }
+ // Index tiles independently, with shared vertices and continuous normals at their edges.
+ const tiles:{start:number,end:number,bounds:T.Box3}[]=[]
+ const tile=96
+ for(let row=0;row<h-1;row+=tile)for(let col=0;col<w-1;col+=tile){
+  const start=cursor,right=Math.min(col+tile,w-1),bottom=Math.min(row+tile,h-1)
+  for(let v=row;v<bottom;v++)for(let u=col;u<right;u++){
+   const i=v*w+u
+   if(cuts.has(i))continue
+   idx[cursor++]=i;idx[cursor++]=i+w;idx[cursor++]=i+1
+   idx[cursor++]=i+1;idx[cursor++]=i+w;idx[cursor++]=i+w+1
+  }
+  const bounds=new T.Box3(new T.Vector3(x0+col*step,-345,z0+row*step),new T.Vector3(x0+right*step,345,z0+bottom*step))
+  tiles.push({start,end:cursor,bounds})
  }
  const geo=new T.BufferGeometry()
  geo.setAttribute('position',new T.BufferAttribute(pos,3))
  geo.setAttribute('color',new T.BufferAttribute(c,3))
  geo.setAttribute('uv',new T.BufferAttribute(uv,2))
- geo.setIndex(idx);geo.computeVertexNormals()
- const soil=new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true,map:surfaceMap('aerial_grass_rock',.9),color:new T.Color().setRGB(1.14,1.23,1.42)}))
- soil.receiveShadow=true;scene.add(soil)
+ geo.setIndex(new T.BufferAttribute(idx.subarray(0,cursor),1));geo.computeVertexNormals()
+ const earth=new T.MeshLambertMaterial({vertexColors:true,map:surfaceMap('aerial_grass_rock',.9),color:new T.Color().setRGB(1.14,1.23,1.42)})
+ const terrain=tiles.map(({start,end,bounds})=>{
+  const g=new T.BufferGeometry()
+  for(const [key,attr] of Object.entries(geo.attributes))g.setAttribute(key,attr)
+  g.setIndex(geo.index);g.setDrawRange(start,end-start)
+  g.boundingBox=bounds;g.boundingSphere=bounds.getBoundingSphere(new T.Sphere())
+  const soil=new T.Mesh(g,earth)
+  soil.receiveShadow=true;soil.name='Рельеф';scene.add(soil)
+  return {soil,bounds}
+ })
  const twilight={value:0},horizon={value:skies[0].sky},tint={value:skies[0].gain},rotationUV={value:skies[0].rot}
- const mirror=riverReflection(scene)
+ const mirror=planarReflection(scene)
  const water=new T.ShaderMaterial({
   uniforms:{...mirror.uniforms,clock:{value:0},twilight,horizon,tint,rotationUV},
   vertexShader:`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
@@ -131,6 +153,8 @@ export function landscape(scene:T.Scene,data:any,bin:ArrayBuffer,skies:Awaited<R
   sun.color.setHex(evening?0xf9b382:0xffebcf)
   scene.fog!.color.setHex(evening?0x646d83:0xc1d2e4)
   const p=cam.position
+  const reachScale=scene.fog instanceof T.FogExp2?Math.max(1,.00135/scene.fog.density):1
+  for(const {soil,bounds} of terrain)soil.visible=bounds.distanceToPoint(p)<(fast?1400:2020)*reachScale
   sky.position.copy(p)
   water.uniforms.clock.value=time*.001
   const x=Math.round(p.x/3)*3,z=Math.round(p.z/3)*3,y=clamp(Math.round(p.y/4)*4,0,50)

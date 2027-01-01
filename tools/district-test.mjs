@@ -1,0 +1,50 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+const out='reports/district/'
+fs.mkdirSync(out,{recursive:true})
+const browser=await chromium.launch({channel:'msedge',headless:true,args:['--enable-gpu','--use-angle=d3d11','--enable-precise-memory-info']})
+const result={browser:browser.version(),frames:{},errors:[],external:[]}
+const url='http://127.0.0.1:47831/'
+try{
+ const p=await browser.newPage({viewport:{width:1500,height:765}})
+ p.setDefaultTimeout(90000)
+ p.on('pageerror',e=>{console.log('error',e.message.slice(0,560));result.errors.push(e.message)})
+ p.on('console',m=>{if(['error','warning'].includes(m.type())){console.log(m.type(),m.text().slice(0,700));if(m.type()==='error')result.errors.push(m.text().slice(0,1200))}})
+ p.on('response',r=>{if(r.status()>=400)result.errors.push(r.url())})
+ p.on('request',r=>{if(![url,'blob:','data:'].some(x=>r.url().startsWith(x)))result.external.push(r.url())})
+ await p.goto(url+'?day&berzarina')
+ await p.waitForFunction(()=>!!window.drive?.first)
+ result.init=await p.evaluate(()=>[drive.first,drive.data.buildings.length,drive.data.yards.length,drive.data.trees.length,performance.memory.usedJSHeapSize])
+ console.log(result.init)
+ const take=async name=>{
+  await p.waitForTimeout(760)
+  const frame=await p.evaluate(()=>({pos:drive.pos(),mode:drive.mode,err:drive.renderer.getContext().getError(),ms:drive.times.slice(-12).map(Math.round),fov:drive.cam.fov,draw:drive.renderer.info.render,heap:performance.memory.usedJSHeapSize,tiles:drive.scene.userData.surfaceCells.errors}))
+  console.log(name,frame.pos.x,frame.pos.z,frame.ms.join(','),frame.err); result.frames[name]=frame
+  await p.screenshot({path:out+name+'.jpg',quality:94})
+  assert(!frame.err&&!frame.tiles)
+ }
+ const key=k=>p.keyboard.press(k)
+ await key('h')
+ await take('berzarina')
+ assert(Math.abs(result.frames.berzarina.pos.x-409.0765)<.01)
+ await key('l');await take('shops');await key('l')
+ await key('f');await take('driver')
+ await key('g');await take('mural')
+ assert(Math.abs(result.frames.mural.pos.z+3706.1107)<.01)
+ await key('f');await take('shchukino')
+ await key('k');await take('sokol')
+ assert(result.frames.sokol.pos.x>2450)
+ await p.keyboard.down('w');await p.waitForTimeout(1800);await p.keyboard.up('w')
+ await take('drive')
+ assert(await p.evaluate(()=>drive.car.v>1&&!drive.car.block))
+ await key('h');await key('m');await take('map')
+ await p.fill('#query','Маршала Василевского')
+ assert(await p.locator('#results button').count()>1)
+ await key('Escape')
+ assert.equal(result.external.length+result.errors.length,0)
+ result.pass=true
+}finally{
+ fs.writeFileSync(out+'checks.json',JSON.stringify(result,null,2))
+ await browser.close()
+}

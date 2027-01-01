@@ -55,7 +55,7 @@ def coverage(data):
     shape=path(area.exterior.coords)+'Z'
     view=f'{left-65} {top-175} {right-left+1040} {bottom-top+345}'
     out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" font-family="Segoe UI,Arial,sans-serif"><rect x="{left-65}" y="{top-175}" width="{right-left+1040}" height="{bottom-top+345}" fill="#101d29"/>',
-        text(left,top-73,'Хорошёво-Мнёвники    /    Растительность',59,'#f5f9fb'),
+        text(left,top-73,'Москва · Хорошёво-Мнёвники, Щукино и Сокол',59,'#f5f9fb'),
         text(left,top-17,'Оценка по высотам крон 2019 года и карте на 26 декабря 2026 года',31),
         f'<defs><clipPath id="area"><path d="{shape}"/></clipPath></defs>',
         '<g clip-path="url(#area)" fill-rule="evenodd">',f'<path d="{shape}" fill="#20363f"/>']
@@ -66,6 +66,7 @@ def coverage(data):
     for x in range(left,right,100):out.append(f'<path d="M{x} {top}v{bottom-top}" stroke="#ffffff" opacity=".13"/>')
     for z in range(top,bottom,100):out.append(f'<path d="M{left} {z}h{right-left}" stroke="#ffffff" opacity=".13"/>')
     for g in data['rows']:out.append(f'<path d="{path(g["pts"])}" stroke="#e3a95c" stroke-width="4" fill="none"/>')
+    for g in data['hedges']:out.append(f'<path d="{path(g["pts"])}" stroke="#8cce63" stroke-width="5" fill="none"/>')
     for r,c,x,z,reason in load(rep/'green-excluded.json')['candidates']:
         out.append(f'<path d="M{x-2} {z-2}l4 4m0 -4l-4 4" stroke="#eb8b76" fill="none"><title>{reason}</title></path>')
     for t in data['trees']:
@@ -86,12 +87,12 @@ def coverage(data):
         ('▬  Линейный ряд без отдельных стволов','#e3a95c'),
         ('▩   Древесный покров по OSM','#73ad91'),
         ('',''),('Точки внутри контуров','#f5fafc'),
-        (f"Северный    {zones['north']['all']}",'#c2d6d7'),
-        (f"Южный    {zones['original']['all']}",'#c2d6d7'),
+        (f"Участок N    {zones['north']['all']}",'#c2d6d7'),
+        (f"Участок D    {zones['original']['all']}",'#c2d6d7'),
         (f"Пересечение    {zones['overlap']['all']}",'#c2d6d7'),
         (f"Всего без повторов    {zones['combined']['all']}",'#c2d6d7'),
         ('',''),('Границы проверки','#f5fafc'),
-        ('Кусты и изгороди не локализованы.','#c2d6d7'),
+        (f"Изгороди OSM   {st['hedge_m']} м",'#c2d6d7'),
         ('Лесная маска пуста. Сетка 100 м.','#c2d6d7'),
         ('Местоположения стволов по кронам','#c2d6d7'),
         ('приблизительны. Наземной сверки с','#c2d6d7'),
@@ -102,5 +103,3 @@ def coverage(data):
     xml=''.join(out)
     ET.fromstring(xml)
     (rep/'green-coverage.svg').write_text(xml,'utf8')
-
-

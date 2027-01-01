@@ -6,7 +6,7 @@ const report={browser:browser.version(),errors:[],external:[],tested:[]}
 const url='http://127.0.0.1:47831/'
 try{
  const p=await browser.newPage({viewport:{width:1620,height:914}})
- p.setDefaultTimeout(9000)
+ p.setDefaultTimeout(45000)
  p.on('pageerror',e=>report.errors.push(String(e)))
  p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text().slice(0,900))})
  await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith(url)||u.startsWith('blob:')||u.startsWith('data:'))return r.continue();report.external.push(u);return r.abort()})

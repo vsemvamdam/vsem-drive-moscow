@@ -2,24 +2,24 @@
   {
     "source": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1203101010.tif",
     "requested_bbox": [
-      37.44239143637251,
+      37.44210766008335,
       55.764,
-      37.48926996290789,
-      55.79503125609593
+      37.51485086625535,
+      55.814877172774764
     ],
     "metadata": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/metadata/1203101010.geojson",
-    "access_utc": "2027-01-01T00:01:10.021756+00:00",
+    "access_utc": "2027-01-01T00:31:41.974462+00:00",
     "observations": [
       {
         "date": "2019-05-16",
-        "fraction": 0.23269497653601695
+        "fraction": 0.07506490533306494
       },
       {
         "date": "2019-06-04",
-        "fraction": 0.0010071261740691657
+        "fraction": 0.010084132204273604
       }
     ],
-    "window_sha256": "bc34087dfeded2ffc288cba56dcfa01637850e54dcb28ca408638f890c36e980",
+    "window_sha256": "8cf834b44b41cc8eb3bc17642809f1ccab1dc106d8aaa35a3c418eddf577cddc",
     "metadata_sha256": "a930f93b239e35798f7070764f08557c392ba756bba839cc85d19902d065f813",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "attribution": "Meta and World Resources Institute (WRI) – 2026. Version 2 High Resolution Canopy Height Maps (CHMv2). Source imagery for CHM © 2016 Vantor. https://registry.opendata.aws/dataforgood-fb-forestsv2/"
@@ -27,24 +27,24 @@
   {
     "source": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1201323232.tif",
     "requested_bbox": [
-      37.44239143637251,
+      37.44210766008335,
       55.764,
-      37.48926996290789,
-      55.79503125609593
+      37.51485086625535,
+      55.814877172774764
     ],
     "metadata": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/metadata/1201323232.geojson",
-    "access_utc": "2027-01-01T00:01:12.947531+00:00",
+    "access_utc": "2027-01-01T00:31:46.834239+00:00",
     "observations": [
       {
         "date": "2019-05-16",
-        "fraction": 0.6734596337979891
+        "fraction": 0.5027480443452049
       },
       {
         "date": "2019-06-04",
-        "fraction": 0.09283826349192613
+        "fraction": 0.41210291811745636
       }
     ],
-    "window_sha256": "db74f843523a90b67e4a8575745ca7be2ace27114ea539efc4b912a630783eb1",
+    "window_sha256": "ecde4b8cd87ff9642f71265e596c2c36eb1c6ad403f6a0318c66b127ff5ca012",
     "metadata_sha256": "f9dfa7350b3935dba0134fe26d5206aab9067c625bad254fa81793858c7753a6",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "attribution": "Meta and World Resources Institute (WRI) – 2026. Version 2 High Resolution Canopy Height Maps (CHMv2). Source imagery for CHM © 2016 Vantor. https://registry.opendata.aws/dataforgood-fb-forestsv2/"

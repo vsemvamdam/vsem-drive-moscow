@@ -4,15 +4,20 @@
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 4754,
+  "readyMs": 6465,
   "drivenMetres": 5.004838537861787,
   "build": [
-    "/vsem-drive-moscow/assets/index-yGSktzD-.js"
+    "/vsem-drive-moscow/assets/index-ZeHl_jRi.js"
   ],
   "render": [
-    237,
-    8189,
+    643,
+    25569,
     0
+  ],
+  "places": [
+    "b",
+    "g",
+    "k"
   ],
   "editUndo": true
 }

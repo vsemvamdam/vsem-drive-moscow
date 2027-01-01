@@ -46,7 +46,9 @@ for e in els:
         group.append(geom)
         if group is waters: print('water',e['id'],round(geom.area),np.round(geom.bounds))
 water=sh.union_all(waters)
-x0=-1650;z0=-2620;step=4;w=831;h=931
+# Keep the phase of the previous grid unchanged across extensions.
+x0=-1650;z0=-4860;step=4;w=1241;h=1496
+assert sh.box(x0,z0,x0+(w-1)*step,z0+(h-1)*step).covers(scope)
 x,z=np.meshgrid(x0+np.arange(w)*step,z0+np.arange(h)*step)
 lon,lat=ll(x,z)
 with rasterio.open(raw/'dem.tif') as src:

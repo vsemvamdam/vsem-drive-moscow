@@ -1,74 +1,83 @@
 {
   "core": {
-    "ways": 2902,
-    "driveWays": 1038,
-    "footWays": 1864,
-    "archedCarLinks": 18,
-    "driveKm": 110.602,
-    "driveKmInside": 103.632,
+    "ways": 7684,
+    "driveWays": 3032,
+    "footWays": 4652,
+    "archedCarLinks": 61,
+    "driveKm": 325.278,
+    "driveKmInside": 311.785,
     "widthSource": {
-      "OSM lanes": 192,
-      "class estimate": 842,
-      "OSM width": 4
+      "OSM lanes": 620,
+      "class estimate": 2402,
+      "OSM width": 10
     },
     "access": {
-      "untagged": 1011,
-      "private": 19,
-      "permissive": 2,
-      "no": 3,
-      "permit": 3
+      "untagged": 2676,
+      "destination": 25,
+      "private": 313,
+      "permissive": 8,
+      "no": 5,
+      "permit": 3,
+      "designated": 1,
+      "yes": 1
     },
-    "restrictedZone": 62
+    "restrictedZone": 283
   },
   "context": {
-    "ways": 733,
-    "driveWays": 292,
-    "footWays": 441,
-    "archedCarLinks": 7,
-    "driveKm": 24.125,
+    "ways": 2134,
+    "driveWays": 816,
+    "footWays": 1318,
+    "archedCarLinks": 35,
+    "driveKm": 55.92,
     "driveKmInside": 0.0,
     "widthSource": {
-      "class estimate": 234,
-      "OSM lanes": 58
+      "OSM lanes": 181,
+      "class estimate": 634,
+      "OSM width": 1
     },
     "access": {
-      "untagged": 258,
-      "private": 34
+      "untagged": 677,
+      "no": 7,
+      "private": 110,
+      "destination": 16,
+      "customers": 2,
+      "permissive": 2,
+      "designated": 2
     },
-    "restrictedZone": 41
+    "restrictedZone": 76
   },
   "graph": {
-    "nodes": 6785,
-    "directedArcs": 12624,
-    "weakComponents": 32,
-    "largestWeakComponent": 6590,
-    "restrictions": 119,
+    "nodes": 16748,
+    "directedArcs": 32344,
+    "weakComponents": 51,
+    "largestWeakComponent": 16322,
+    "restrictions": 347,
     "note": "Geometric links only. Apply access, gates and turn restrictions at runtime."
   },
-  "parking": 138,
-  "curb_km": 215.13,
+  "parking": 380,
+  "curb_km": 629.37,
   "obstacles": {
-    "gate": 192,
-    "bus_stop": 82,
-    "block": 4,
-    "lift_gate": 47,
-    "waste_disposal": 39,
-    "waste_basket": 65,
-    "street_lamp": 24,
-    "jersey_barrier": 1,
-    "bollard": 63,
-    "bench": 75,
-    "bicycle_parking": 11,
+    "lift_gate": 159,
+    "bus_stop": 225,
+    "gate": 612,
+    "chain": 9,
+    "block": 15,
+    "bicycle_parking": 61,
+    "waste_disposal": 146,
+    "waste_basket": 140,
+    "street_lamp": 117,
+    "bench": 447,
+    "jersey_barrier": 3,
+    "bollard": 68,
     "yes": 1,
-    "chain": 7,
-    "retaining_wall": 28,
-    "fence": 569,
-    "wall": 161,
-    "guard_rail": 5,
-    "bridge_pier": 81
+    "fence": 1597,
+    "retaining_wall": 103,
+    "wall": 392,
+    "guard_rail": 14,
+    "bridge_pier": 136
   },
-  "virtualGates": 133,
-  "clippedEnds": 186,
+  "virtualGates": 419,
+  "clippedEnds": 398,
   "source": {
     "timestamp_osm_base": "2026-12-26T00:00:00Z",
     "copyright": "© OpenStreetMap contributors, ODbL 1.0"

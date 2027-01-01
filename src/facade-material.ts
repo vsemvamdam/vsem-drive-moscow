@@ -88,7 +88,8 @@ function reflectedSkyline(buildings:Piece[],ground:(x:number,z:number)=>number){
  canvas.width=canvas.height=2048
  const c=canvas.getContext('2d')!,datum=ground(0,0)-50
  c.fillStyle='#000';c.fillRect(0,0,2048,2048)
- c.setTransform(.5,0,0,.5,1024,1399)
+ // Enclose both banks and all approaches to Volokolamskoye highway.
+ c.setTransform(1/3,0,0,1/3,1024-800/3,1024+1850/3)
  const blocks=buildings.map(b=>({b,y:ground(...b.origin)+b.height-datum})).sort((p,q)=>p.y-q.y)
  for(const {b,y} of blocks){
    c.beginPath()
@@ -212,7 +213,7 @@ const finish=`
      for(int i=0;i<11;i++){
       float k=float(i);
       vec3 ray=wallPoint+reflected*(5.+k*(2.5+.64*k));
-      float roof=textureLod(roofMask,(ray.xz+vec2(0.,750.))/4096.+.5,0.).r*255.+roofDatum;
+      float roof=textureLod(roofMask,(ray.xz-vec2(800.,-1850.))/6144.+.5,0.).r*255.+roofDatum;
       masked=max(masked,smoothstep(-2.2,2.2,roof-ray.y));
      }
      vec2 rim=abs(wallPoint.xz+vec2(0.,750.));
@@ -285,6 +286,9 @@ export function facadeMaterials(buildings:Piece[],ground:(x:number,z:number)=>nu
    shader.vertexShader='attribute vec4 moduleData; varying vec3 wallPoint; varying vec3 wallNormal; varying vec4 facade;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
     wallPoint=position; wallNormal=normal; facade=moduleData;`)
    shader.fragmentShader=params+shader.fragmentShader.replace('#include <map_fragment>',pattern)
+   .replace('#include <color_fragment>',`
+     diffuseColor.rgb *= mix(vec3(1.),vColor.rgb,inWall*(1.-jamb));
+    `)
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
       roughnessFactor=mix(.84,.127+.063*rnd.y,glass);`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
