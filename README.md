@@ -38,7 +38,7 @@
 
 У [ТЦ «Пятая Авеню»](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=avenue) можно рассмотреть закруглённый фасад, остекление и два яруса вывесок. Посмотрите на [западное крыло](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=avenue-west) или [две башни у перекрёстка](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=bir-32-k1). Клавиша **L** включает подсветку. В режиме «Качество» в стёклах ТЦ отражается окружающая застройка.
 
-У метро «Октябрьское Поле» осмотрите [витрины дома 16](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=field16-metro), [веранду дома 18](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=square-18), [два ряда магазинов дома 19](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=field19-biryuzova) и [купол дома 21](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=square-dome).
+У метро «Октябрьское Поле» осмотрите [витрины дома 16](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=field16-metro), [веранду дома 18](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=square-coffee), [два ряда магазинов дома 19](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=field19-biryuzova) и [купол дома 21](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=square-dome).
 
 [Авиационная, 63](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=avi-63) · [Маршала Бирюзова, 28 и 30](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=bir-30-28) · [Берзарина, 12](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=ber-12) · [Хорошёвское шоссе, 3](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=archive-khor-3)
 

@@ -1,16 +1,16 @@
 {
   "host": "https://vsemvamdam.github.io/vsem-drive-moscow/",
-  "test": "https://github.com/vsemvamdam/vsem-drive-moscow/actions/runs/53073597347",
-  "commit": "4bdf2a3928794db1e600afc9abb27a9bb498d786",
+  "test": "https://github.com/vsemvamdam/vsem-drive-moscow/actions/runs/53078539476",
+  "commit": "1a22eb3bb68fb58da6d34ef187f0ad9465b22706",
   "browser": "Chrome, Linux, SwiftShader, PAGES_SOFTWARE=1",
   "pass": true,
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 26183,
-  "drivenMetres": 5.004838537861787,
+  "readyMs": 35138,
+  "drivenMetres": 5.072483387067627,
   "build": [
-    "/vsem-drive-moscow/assets/index-k27JGyqC.js"
+    "/vsem-drive-moscow/assets/index-DHdH8j05.js"
   ],
   "render": [
     1100,
@@ -23,7 +23,13 @@
     "k",
     "khodynka",
     "begovaya",
+    "avenue",
+    "field16-metro",
     "arcade"
   ],
-  "survey": 26
+  "survey": 51,
+  "shopfronts": [
+    954,
+    24
+  ]
 }
