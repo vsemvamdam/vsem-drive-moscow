@@ -1,0 +1,29 @@
+name: Проверка сайта
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://vsemvamdam.github.io/vsem-drive-moscow/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Сверка опубликованных файлов
+        shell: bash
+        run: |
+          cd dist
+          for file in index.html assets/* data/*.{bin,json,glb} textures/*.{hdr,jpg}; do
+            curl --fail --retry 2 --silent --show-error --max-time 45 "$SITE$file" -o "$RUNNER_TEMP/received"
+            cmp "$file" "$RUNNER_TEMP/received"
+            echo "OK $file"
+          done
+      - name: Проверка поездки в Chrome
+        env:
+          PAGES_SOFTWARE: 1
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node tools/pages-test.mjs "$SITE"

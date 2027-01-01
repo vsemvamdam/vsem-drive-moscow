@@ -18,16 +18,27 @@ const server=http.createServer(async (req,res)=>{
 const published=process.argv[2]||''
 if(!published)await new Promise(r=>server.listen(0,'127.0.0.1',r))
 const url=published||'http://127.0.0.1:'+server.address().port+'/vsem-drive-moscow/'
-const browser=await chromium.launch({channel:'msedge',headless:true,args:['--enable-gpu','--use-angle=d3d11']})
+const software=process.env.PAGES_SOFTWARE==='1'
+const browser=await chromium.launch(software
+ ?{channel:'chrome',headless:true,args:['--use-gl=angle','--use-angle=swiftshader']}
+ :{channel:'msedge',headless:true,args:['--enable-gpu','--use-angle=d3d11']})
 const result={host:published||'local static preview',pass:false,errors:[],failed:[],writes:[]}
 try{
- const p=await browser.newPage({viewport:{width:1500,height:900}})
- p.setDefaultTimeout(published?90000:20000)
+ const p=await browser.newPage({viewport:software?{width:960,height:600}:{width:1500,height:900}})
+ p.setDefaultTimeout(software?180000:published?90000:30000)
+ if(software)await p.addInitScript(()=>{localStorage.setItem('vsem-drive-moscow:'+location.pathname+':quality','fast')})
  p.on('pageerror',e=>result.errors.push(e.message))
  p.on('response',r=>{if(r.status()>=400)result.failed.push(r.url())})
  p.on('request',r=>{if(!['GET','HEAD'].includes(r.method()))result.writes.push(r.method()+' '+r.url())})
- await p.goto(url+'?dusk&hood')
+ const started=Date.now()
+ await p.goto(software?url+'?hood&demo':url,{timeout:90000})
  await p.waitForFunction(()=>window.drive?.scene&&drive.scene.userData.surfaceCells.ready===9)
+ result.readyMs=Date.now()-started
+ assert(await p.isChecked('#dusk'))
+ if(!software)await p.goto(url+'?dusk&hood&demo',{timeout:90000})
+ await p.waitForFunction(()=>window.drive?.scene&&drive.demo&&drive.view===1)
+ await p.waitForFunction(()=>Math.hypot(drive.car.p.x-drive.home.x,drive.car.p.z-drive.home.z)>5)
+ result.drivenMetres=await p.evaluate(()=>Math.hypot(drive.car.p.x-drive.home.x,drive.car.p.z-drive.home.z))
  result.build=await p.evaluate(()=>[...document.scripts].map(s=>new URL(s.src).pathname))
  result.render=await p.evaluate(()=>[drive.data.yards.length,drive.data.trees.length,drive.renderer.getContext().getError()])
  assert.deepEqual(result.render,[237,8189,0])
@@ -46,10 +57,13 @@ try{
   await p.waitForFunction(()=>!!window.drive?.scene)
   return p.evaluate(()=>Object.keys(drive.data.edits))
  }
- await select()
- await p.click('#move');assert.equal((await update(()=>p.mouse.click(957,450))).length,1)
- await select()
- assert.equal((await update(()=>p.click('#undo'))).length,0)
+ if(!software){
+  await select()
+  await p.click('#move');assert.equal((await update(()=>p.mouse.click(957,450))).length,1)
+  await select()
+  assert.equal((await update(()=>p.click('#undo'))).length,0)
+  result.editUndo=true
+ }
  assert.equal(result.failed.length+result.errors.length+result.writes.length,0)
  result.pass=true
 }finally{
