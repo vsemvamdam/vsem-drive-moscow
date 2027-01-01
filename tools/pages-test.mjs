@@ -62,10 +62,10 @@ try{
   result.places.push(id)
  }
  result.survey=await p.evaluate(()=>drive.data.survey.stats.partial)
- assert(result.survey>=326)
+ assert(result.survey>=435)
  result.shopfronts=await p.evaluate(()=>[drive.scene.userData.osmSigns,drive.scene.userData.avenue.signs,drive.scene.userData.streetSigns])
- assert(result.shopfronts[0]>=543&&result.shopfronts[1]>=24&&result.shopfronts[2]>=590)
- assert(result.shopfronts.reduce((a,b)=>a+b,0)>=1157)
+ assert(result.shopfronts[0]>=455&&result.shopfronts[1]>=24&&result.shopfronts[2]>=763)
+ assert(result.shopfronts.reduce((a,b)=>a+b,0)>=1242)
  await p.evaluate(()=>document.querySelector('#view-avenue').click())
  await p.waitForFunction(()=>drive.mode==='fly'&&Math.abs(drive.pos().x-1093.397)<.1)
  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))
@@ -76,7 +76,7 @@ try{
  await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))))
  assert.equal(await p.evaluate(()=>drive.renderer.getContext().getError()),0)
  result.places.push('field16-metro')
- for(const id of ['opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3','kar-8-entry','kar-8s3','kar-13-s','birnext-31','peski-21-1','lennext-52','rn-14','rn-2','ras-cafe','ryb-18','pes2-3','vol-cheb','vasil-5','south-28','khor-88','vasil-mall']){
+ for(const id of ['opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3','boch-15','zhmore-55-mural','alab-7','kumore-11-2','panf-12-grill','boch-luka','boch-7','alab-12-2','panf-2-centre','kumore-15-2','kumore-19-2','zhmore-10','zhmore-39','zhmore-58','kar-8-entry','kar-8s3','kar-13-s','birnext-31','peski-21-1','lennext-52','rn-14','rn-2','ras-cafe','ryb-18','pes2-3','vol-cheb','vasil-5','south-28','khor-88','vasil-mall']){
   await p.evaluate(id=>document.getElementById('view-'+id).click(),id)
   await p.waitForFunction(id=>{
    const target=drive.data.survey.views.find(v=>v.id===id).p

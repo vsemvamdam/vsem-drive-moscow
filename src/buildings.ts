@@ -505,8 +505,12 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
     const floors=Math.max(1,Math.round((b.levels||1)-(b.minLevel||0)-(b.cut==='upper'?1:0)))
     for(const f of faces){
       if(street.specific(b,f.x,f.z))continue
-      if(b.kind==='church')churchWall(batch,f,groundY)
-      const end=f.length,ds=locations.get(f)||[],key=f.feature||style(b,end,ds.length>0)
+      if(b.id==='w1022092604')timberWall(batch,f,groundY)
+      else if(b.kind==='church')churchWall(batch,f,groundY)
+      const end=f.length,ds=locations.get(f)||[]
+      const blindEnd=(b.id==='w27830652'&&Math.abs(f.x+231.3)<.05)
+        ||(b.id==='w27830650'&&f.length>45)
+      const key=blindEnd?'':f.feature||style(b,end,ds.length>0)
       const a=at(f,0,plinth),z=at(f,end,plinth),ta=at(f,0,eave),tz=at(f,end,eave)
       if(b.base===0){
         const left=ground(a[0],a[2]),right=ground(z[0],z[2])
@@ -619,6 +623,25 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
   return Object.assign(update,{reflect:street.reflect})
 }
 
+function timberWall(g:Batch,f:Face,y:number){
+  const w=f.length
+  block(g,f,w/2,y+1.02,w,2.1,.145,'#773d2c')
+  for(let j=0;j<18;j++)block(g,f,w/2,y+2.09+.21*j,w+.2,.196,.175+j%2*.024,['#874426','#985934','#99542d','#814728'][j%4],-.041)
+  for(const t of [1.99,5.65])block(g,f,w/2,y+t,w+.45,.14,.34,'#b27840')
+  if(w<3.5)return
+  for(const x of w>7?[w*.29,w*.71]:[w*.5]){
+    block(g,f,x,y+3.79,1.026,2.23,.295,'#582f1a')
+    block(g,f,x,y+3.84,.73,1.98,.333,'#414047')
+    block(g,f,x,y+3.84,.056,2.04,.363,'#c09349')
+    block(g,f,x,y+4.1,.75,.055,.363,'#c09349')
+    for(let j=0;j<16;j++){
+      const pt=(i:number,r:number)=>at(f,x+r*Math.cos(i*Math.PI/16),y+4.81+r*Math.sin(i*Math.PI/16),.36)
+      g.tri(at(f,x,y+4.8,.364),pt(j+1,.448),pt(j,.448),'#513a26')
+      g.quad(pt(j+1,.45),pt(j+1,.55),pt(j,.55),pt(j,.45),'#c69355')
+    }
+  }
+}
+
 function churchWall(batch:Batch,f:Face,y:number){
   const w=f.length,count=Math.max(1,Math.round(w/2.9)),light='#eee6d1'
   block(batch,f,w/2,y+5.89,w+.06,.16,.18,light)
@@ -648,7 +671,7 @@ function church(g:Batch,b:Building,base:number){
   // The western bell tower is joined to the eastern nave by the low refectory.
   const [cx,cz]=b.origin
   const ivory='#f4efdd',pink='#d6938a',copper='#38534f',gold='#dca74c'
-  const main={x:cx+4.35,z:cz+1.95,dx:.908,dz:.419,length:9}
+  const main=b.id==='w1022092604'?{x:cx,z:cz,dx:.819152,dz:.573576,length:20}:{x:cx+4.35,z:cz+1.95,dx:.908,dz:.419,length:9}
   function drum(a:number,d:number,y:number,start:number,end:number,h:number,color:string,n=20){
     const vertex=(i:number,r:number,t:number)=>at(main,a+r*Math.sin(2*Math.PI*i/n),base+t,d+r*Math.cos(2*Math.PI*i/n))
     for(let i=0;i<n;i++){
@@ -668,6 +691,98 @@ function church(g:Batch,b:Building,base:number){
     for(let i=0;i<profile.length-1;i++)drum(a,d,y+(1.85+i*.26)*r,profile[i]*r,profile[i+1]*r,r*.26,b.id==='w903837722'?gold:copper)
     drum(a,d,y+3.52*r,.06,.06,1.2*r,gold,8)
     block(g,main,a,base+y+4.32*r,.67*r,.09,d+.047,gold,d-.047)
+  }
+  if(b.id==='w1022092604'){
+    // Деревянная церковь на перекрёстке Бочвара и Новикова.
+    const wood='#874426',trim='#bc7f4c',roof='#414653',dark='#492b22'
+    const gable=(wall:Face,w:number,length:number,h:number,rise:number)=>{
+      const pt=(u:number,d:number,t:number)=>at(wall,u,base+t,d)
+      for(const side of [-1,1]){
+        const a=pt(-length/2,side*w,h),z=pt(length/2,side*w,h)
+        const t=pt(-length/2,0,h+rise),s=pt(length/2,0,h+rise)
+        if(side===1)g.quad(a,t,s,z,roof)
+        else g.quad(t,a,z,s,roof)
+        for(let j=0;j<=16;j++){
+          const x=length*(j/16-.5)
+          g.quad(pt(x-.021,0,h+rise+.02),pt(x-.021,side*w,h+.02),pt(x+.021,side*w,h+.02),pt(x+.021,0,h+rise+.02),'#636773')
+        }
+        const end=side*(length/2-.57)
+        g.tri(pt(end,side*w,h-.31),pt(end,0,h+rise),pt(end,-side*w,h-.31),wood)
+        g.tri(pt(end,-side*w,h-.31),pt(end,0,h+rise),pt(end,side*w,h-.31),wood)
+        for(let i=0;i<28;i++){
+          const d=(i-13.5)*w/14,y=h+rise*(1-Math.abs(d)/w)
+          block(g,wall,side*(length/2-.18),base+y-.18,.37,.36,d+w/28,trim,d-w/28)
+        }
+      }
+    }
+    gable(main,5.63,21.49,5.85,2.46)
+    const center=at(main,2,base,0)
+    gable({x:center[0],z:center[2],dx:main.dz,dz:-main.dx,length:16},4.33,16.33,5.78,2.28)
+    for(let i=0;i<15;i++)drum(2,0,6.79+i*.222,4.28,4.28,.218,[wood,'#88492b','#92502f'][i%3],8)
+    for(let i=0;i<8;i++){
+      const a=Math.PI*(i+.5)/4,pt=at(main,2+3.983*Math.sin(a),0,3.983*Math.cos(a))
+      const f={x:pt[0],z:pt[2],dx:main.dx*Math.cos(a)-main.dz*Math.sin(a),dz:main.dz*Math.cos(a)+main.dx*Math.sin(a),length:3}
+      block(g,f,0,base+8.83,1,1.83,.052,trim,-.055)
+      block(g,f,0,base+8.83,.73,1.56,.084,'#433832')
+      block(g,f,0,base+8.83,.063,1.56,.11,trim)
+      block(g,f,0,base+8.94,.8,.064,.11,trim)
+    }
+    drum(2,0,9.78,4.36,4.92,.45,dark,8)
+    drum(2,0,10.22,5.04,4.88,.22,wood,8)
+    drum(2,0,10.44,5.02,.64,5.35,roof,8)
+    function head(u:number,y:number,r:number){
+      drum(u,0,y,r*.6,r*.56,r*.72,'#5b4630',12)
+      const p=[.61,.96,1,.87,.46,.19,.08]
+      for(let i=0;i<p.length-1;i++)drum(u,0,y+(.6+i*.264)*r,p[i]*r,p[i+1]*r,r*.265,i<2?'#af772a':'#f4c74f',16)
+      drum(u,0,y+2.06*r,.073,.055,1.92,gold,8)
+      const c=at(main,u,0,0),f={x:c[0],z:c[2],dx:main.dz,dz:-main.dx,length:2}
+      for(const [t,w] of [[1.32,1.073],[1.64,.52],[.62,.57]])block(g,f,0,base+y+2.06*r+t,w,.078,.064,gold,-.064)
+    }
+    head(2,15.66,1.02);head(8.84,8.16,.66)
+    const fence=(wall:Face,n:number)=>{
+      const dx=wall.length/n
+      for(let j=0;j<=n;j++){
+        const x=j*dx
+        block(g,wall,x,base+1.12,.52,2.7,.267,ivory,-.267)
+        block(g,wall,x,base+2.46,.74,.13,.37,ivory,-.37)
+        block(g,wall,x,base+2.61,.245,.255,.131,ivory,-.13)
+        if(j===n)break
+        block(g,wall,x+dx/2,base+.055,dx,.56,.21,'#984f3c',-.21)
+        for(let k=1;k<=15;k++){
+          const u=x+dx*k/16,h=2.04+.17*Math.cos(k*Math.PI/8)
+          block(g,wall,u,base+1.24,.032,1.863,.056,'#39393e',-.034)
+          block(g,wall,u,base+h,dx/15,.065,.046,'#444449',-.051)
+        }
+      }
+    }
+    fence(face([-349,-3567],[-362,-3548]),5)
+    fence(face([-374.8,-3586.1],[-349,-3567]),7)
+    // Срезы апсиды, кровля и резной карниз перед восточным фронтоном.
+    const apse={x:cx+main.dx*9.95,z:cz+main.dz*9.95,dx:-main.dz,dz:main.dx,length:6.6}
+    for(let k=0;k<17;k++){
+      const wide=6.48-.16*k
+      block(g,apse,0,base+2.21+k*.212,wide,.207,2.31,wood,-.21)
+    }
+    block(g,apse,0,base+1,6.52,2.21,2.34,'#713729',-.24)
+    for(const x of [-2.73,2.73,-1.04,1.04]){
+      block(g,apse,x,base+3.48,.185,2.731,2.44,trim,2.21)
+      block(g,apse,x,base+1.13,.07,2.31,2.41,wood,2.32)
+    }
+    block(g,apse,0,base+3.431,1.91,2.5,2.45,dark,2.26)
+    block(g,apse,0,base+3.382,1.55,2.121,2.48,'#987038',2.38)
+    for(let j=0;j<15;j++){
+      const w=7.45-j*.393
+      block(g,apse,0,base+5.081+j*.09,w,.143,2.966-j*.144,roof,-.021)
+    }
+    for(const side of [-1,1]){
+      block(g,apse,side*4.323,base+3.82,.54,4.16,.291,dark,-.2)
+      for(let j=0;j<10;j++)block(g,main,7.36-.264*j,base+1.926-.199*j,.31,.19,side*5.15+.84,trim,side*5.15-.84)
+      for(let j=0;j<17;j++){
+        const d=side*(.27+j*.293)
+        block(g,main,10.195,base+7.88-.445*Math.abs(d),.278,.15,d+.179,trim,d-.179)
+      }
+    }
+    return
   }
   if(b.id==='w903837722'){
     // Храм на Авиационной. Одна глава над крещатым сводом.

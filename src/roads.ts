@@ -474,6 +474,13 @@ function roadTiles(data:any,roads:Map<string,Road>){
     if(s.id==='w1376132572'&&s.kind==='wall')continue
     // The gated driveway and the first span at No. 32 have modeled ironwork.
     if(s.id==='w128979007')continue
+    // Вдоль церкви уже построена сквозная ограда. Сохраняем линию коллизии и стены соседнего участка.
+    if(s.id==='w69858615#1'){
+      const start:[number,number]=[-374.8,-3586.1]
+      const rest={...s,pts:[start,...s.pts.slice(2)]}
+      cell(start).barriers.push(rest)
+      continue
+    }
     const line=s.id==='w94711901'?{...s,pts:s.pts.slice(1)}:s
     cell(line.pts[0]).barriers.push(line)
   }

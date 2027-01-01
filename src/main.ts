@@ -28,10 +28,18 @@ async function main(){
  const get=async(n:string)=>fetch('./data/'+n+'.json').then(r=>r.json())
  const [t,bin,roads,blocks,yards,trials,green,parkingLayer,faces,planCheck,carGeometry,edits,skies,survey,retailData]=await Promise.all([get('terrain'),fetch('./data/terrain.bin').then(r=>r.arrayBuffer()),get('roads'),get('buildings'),get('yards'),get('trials'),get('green'),get('parked'),get('facades'),get('check'),loadParked(),readEdits(),daylight(),get('survey'),get('retail')])
  const data:any={t,...roads,...blocks,...yards,...green,...parkingLayer,survey,retail:retailData,planCheck,carGeometry,facades:faces.facades,trials,edits}
+ // Высота по числу видимых этажей. Геометрия OSM содержит временную оболочку в один этаж.
+ for(const b of data.buildings){
+  if(b.parent==='w40687038'&&!b.levels){b.levels=5;b.height=14.25}
+  if(b.id==='w1022092604')b.height=5.79
+ }
  for(const b of data.buildings)if(edits[b.id]?.ring)Object.assign(b,edits[b.id])
  for(const y of data.yards)if(edits[y.id]?.p)y.p=edits[y.id].p
  for(const g of [...data.trees,...data.woods])if(edits[g.id])Object.assign(g,edits[g.id])
  const ground=terrainSampler(t,bin)
+ // На склоне у Новикова западное крыло выходит на более высокий участок двора.
+ const clinic=data.buildings.find(b=>b.id==='w27830650')
+ if(clinic)clinic.height=Math.max(clinic.height,ground(-177,-3573)+7.6-ground(...clinic.origin as P))
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(65,1,.055,4650)
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false})
  const draw=photo(renderer,scene,cam)
@@ -65,7 +73,8 @@ async function main(){
  if(saved&&!w.check(saved)&&!w.sample(saved.x,saved.z,saved.y).off)car=new Car(w,saved)
  function save(){storeOption('vsem-position',JSON.stringify(car.p))}
  let frameWidth=0
- function field(horizontal=0){
+ function field(horizontal=0,zoom=1){
+  cam.zoom=clamp(zoom,1,6)
   frameWidth=horizontal
   cam.fov=horizontal?clamp(360/Math.PI*Math.atan(Math.tan(horizontal*Math.PI/360)/cam.aspect),46,99):65
   cam.updateProjectionMatrix()
@@ -75,7 +84,7 @@ async function main(){
   demo=null;car=new Car(w,p);mode='drive';view=0;yaw=pitch=0;keys.clear();save();hud()
  }
  const api={data,w,scene,cam,renderer,pos,reset,home,keys,toast,get car(){return car},get mode(){return mode},get view(){return view},get yaw(){return yaw},get fast(){return fast},get first(){return first},get pitch(){return pitch},map:false,route:[] as P[],times:[] as number[],manual:false,
-  look(p:Pose,tilt=0){mode='fly';fly={...p};pitch=tilt;yaw=0;hud()},
+  look(p:Pose,tilt=0){field();mode='fly';fly={...p};pitch=tilt;yaw=0;hud()},
   quality,strict,observe,get demo(){return !!demo},startDemo,step:(gas:number,turn:number,brake=false)=>car.tick(gas,turn,brake)}
  const map=atlas(api)
  data.markers=edits.localObservationMarkers||[]
@@ -84,7 +93,7 @@ async function main(){
   const q=$('quality') as HTMLSelectElement;q.value=fast?'fast':'full'
   renderer.setPixelRatio(fast?Math.min(devicePixelRatio,.72):devicePixelRatio)
   renderer.setSize(innerWidth,innerHeight)
-  cam.aspect=innerWidth/innerHeight;field(frameWidth)
+  cam.aspect=innerWidth/innerHeight;field(frameWidth,cam.zoom)
  }
  function startDemo(){
   if(w.strict)strict(false)
@@ -110,7 +119,7 @@ async function main(){
    demo=null;before='drive';api.route=[];car.v=0
    api.look({x,z,y:w.sample(x,z,ground(x,z)).y+2.54,a:v.yaw*Math.PI/180},v.pitch*Math.PI/180)
    field(v.fov)
-   toast((v.id?'Уличный вид · '+(v.year||2026):'Расчётный обзор')+' · F за руль',2100)
+   toast((v.id?'Уличный вид · '+(v.year||2026):'Расчётный обзор')+' · Колесо мыши для приближения · F за руль',3100)
  }
  const views={
    khodynka:{p:[4665,-1703] as P,way:'w132517311',name:'Ходынский бульвар',camera:null},
@@ -137,9 +146,13 @@ async function main(){
    toast(name+(camera?' · F за руль':''),2300)
  }
  for(const id of Object.keys(views) as (keyof typeof views)[])$('view-'+id).onclick=()=>visit(id)
- for(const id of ['arcade','avenue','kar-8-entry','kar-8s3','kar-13-s','birnext-31','peski-21-1','lennext-52','rn-14','rn-2','ras-cafe','ryb-18','pes2-3','vol-cheb','vasil-5','south-28','khor-88','vasil-mall','opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3','field16-metro','field19-biryuzova','avi-67','bir-30-28'])$('view-'+id).onclick=()=>{
+ for(const button of document.querySelectorAll<HTMLButtonElement>('button[id^="view-"]')){
+  const id=button.id.slice(5)
+  if(Object.hasOwn(views,id))continue
+  button.onclick=()=>{
    $('settings').hidden=true
    observe(survey.views.find((v:any)=>v.id===id))
+  }
  }
  $('cross').onclick=cross
  $('north').onclick=north
@@ -206,12 +219,18 @@ async function main(){
  addEventListener('keyup',e=>keys.delete(e.code))
  addEventListener('blur',()=>keys.clear());addEventListener('pagehide',save)
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);$('settings').hidden=true}
+ canvas.onwheel=e=>{
+  if(mode!=='fly'||api.map||e.ctrlKey||e.metaKey)return
+  e.preventDefault()
+  const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
+  field(frameWidth,cam.zoom*Math.exp(-pixels*.002))
+ }
  canvas.ondblclick=()=>canvas.requestPointerLock()?.catch(()=>{})
  addEventListener('mousemove',e=>{
   if(api.map||!(document.pointerLockElement===canvas||e.buttons&&e.target===canvas))return
   if(mode==='drive')yaw=clamp(yaw+e.movementX*.0029,-2.15,2.15)
-  else pos().a+=e.movementX*.0029
-  pitch=clamp(pitch-e.movementY*.0027,mode==='drive'?-.75:-1.57,1.3)
+  else pos().a+=e.movementX*.0029/cam.zoom
+  pitch=clamp(pitch-e.movementY*.0027/cam.zoom,mode==='drive'?-.75:-1.57,1.3)
  })
  function tick(){
   const get=(...codes:string[])=>Number(codes.some(c=>keys.has(c)))
@@ -286,7 +305,11 @@ async function main(){
  addEventListener('resize',quality);quality();hud()
  for(const id of Object.keys(views) as (keyof typeof views)[])if(params.has(id))visit(id)
  const sight=survey.views.find((v:any)=>v.id===params.get('survey'))
- if(sight)observe(sight)
+ if(sight){
+  observe(sight)
+  const zoom=Number(params.get('zoom'))
+  if(Number.isFinite(zoom)&&zoom>1)field(frameWidth,zoom)
+ }
  if(params.has('north'))north()
  if(params.has('demo'))startDemo()
  if(params.has('cross'))cross()
