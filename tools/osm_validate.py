@@ -38,6 +38,7 @@ def run():
     nodes={e["id"]:xy(e["lon"],e["lat"]) for e in data if e["type"]=="node"}
     ways={e["id"]:sh.LineString([nodes[n] for n in e["nodes"]]) for e in data if e["type"]=="way"}
     unresolved=[]
+    warnings=[]
     landmarks=[]
     for obj in data:
         t=obj.get("tags",{})
@@ -49,7 +50,12 @@ def run():
             if t.get("type")!="multipolygon":continue
             lines=[ways[m["ref"]] for m in obj["members"] if m["type"]=="way" and m["role"] in ("outer","inner","")]
             geom,*other=polygonize_full(lines)
-            if geom.is_empty or any(not p.is_empty for p in other):unresolved.append(obj["id"])
+            if geom.is_empty or any(not p.is_empty for p in other):
+                unresolved.append(obj["id"])
+                linework=sh.union_all(lines)
+                warnings.append(dict(relation=obj["id"],distance_to_selection_m=round(linework.distance(area),2) if lines else None,
+                                     category=next((k for k in ("building:part","building","area:highway","landuse") if k in t),"other"),
+                                     polygonized=not geom.is_empty,member_count=len(lines),remaining_metres=round(sum(g.length for g in other),3)))
         street=t.get("addr:street","")
         no=t.get("addr:housenumber","")
         if no in {"Карамышевская набережная":["15","48 к1","48 к2","48 к3","56"],"улица Народного Ополчения":["7А","9А","13"],"улица Саляма Адиля":["2/44","2/44 с4"]}.get(street,[]):
@@ -67,8 +73,7 @@ def run():
         precision="Дата базы и время правки объектов не датируют съёмку. Независимая точность координат не установлена.",
         input_sha256=digest(pbf),input_verified_md5=md5,selection_sha256=digest(folder/"user-aoi.geojson"),output_sha256=digest(raw/"osm.json"),
         valid=True,vertices=len(points)-1,orientation="CCW" if sh.Polygon(points).exterior.is_ccw else "CW",area_m2=area.area,area_geodesic_m2=abs(geod.geometry_area_perimeter(sh.Polygon(points))[0]),local_bounds=area.bounds,raw_bbox=bbox,full_200m_covered=True,
-        max_roundtrip_m=back,max_distance_distortion_m=distortion,zero_missing_references=True,counts=Counter(e["type"] for e in data),ring_warnings=unresolved,landmarks=landmarks,auxiliary_reference_tests=[dict(lonlat=p,inside=area.contains(sh.Point(xy(*p)))) for p in [(37.45676,55.77610),(37.47092,55.77156)]])
+        max_roundtrip_m=back,max_distance_distortion_m=distortion,zero_missing_references=True,counts=Counter(e["type"] for e in data),ring_warnings=unresolved,ring_warning_detail=warnings,landmarks=landmarks,auxiliary_reference_tests=[dict(lonlat=p,inside=area.contains(sh.Point(xy(*p)))) for p in [(37.45676,55.77610),(37.47092,55.77156)]])
     save(root/'reports/osm.json',report)
     print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":run()
-

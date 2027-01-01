@@ -21,7 +21,7 @@ north=feature('north')
 combined=feature('user-aoi')
 (reports/'north-rings.json').write_text(json.dumps({k:[xy(*p) for p in g.exterior.coords] for k,g in [('north',north),('south',south)]},separators=(',',':')),'utf8')
 assert combined.is_valid and combined.geom_type=='Polygon' and not combined.interiors
-expected=south.union(north).union(feature('district'))
+expected=south.union(north).union(feature('district')).union(feature('extension'))
 assert sh.equals(combined,expected)
 assert abs(xy(*origin)[0])+abs(xy(*origin)[1])<1e-6
 for p in combined.exterior.coords:

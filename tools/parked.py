@@ -29,10 +29,16 @@ for p in d['sites']:
 obstacles=STRtree(busy)
 lanes=STRtree(drive)
 placements=[];cars=[]
+# A vehicle's circumscribed radius is 2.45 m. With the 0.35 m clearance
+# only placements from this 6 m cell or its immediate neighbours can overlap.
+cells={}
+def cell(x,z):return math.floor(x/6),math.floor(z/6)
 for lot in d['parking']:
     pad=make_valid(Polygon(lot['pts'],lot.get('holes')))
     if pad.is_empty or not area.intersects(pad) or lot['access'] in ['no','private']:continue
-    pts=list(pad.minimum_rotated_rectangle.exterior.coords)
+    box=pad.minimum_rotated_rectangle
+    if box.geom_type!='Polygon' or box.area==0:continue
+    pts=list(box.exterior.coords)
     i=max([0,1],key=lambda j:math.dist(pts[j],pts[j+1]))
     length=math.dist(pts[i],pts[i+1])
     width=math.dist(pts[i+1],pts[i+2])
@@ -60,14 +66,18 @@ for lot in d['parking']:
             if not pad.covers(body):continue
             if not len(lanes.query(Point(x,z),predicate='dwithin',distance=11)):continue
             if len(obstacles.query(body,predicate='intersects')):continue
-            if any(body.distance(other)<.35 for other in cars):continue
+            cx,cz=cell(x,z)
+            if any(body.distance(other)<.35 for dx in (-1,0,1) for dz in (-1,0,1)
+                   for other in cells.get((cx+dx,cz+dz),())):continue
+            cells.setdefault((cx,cz),[]).append(body)
             placements.append(dict(id=f"P-{lot['id']}-{j}-{k}",p=[round(x,3),round(z,3)],a=round(angle,6),source=lot['id'],paint=index%11))
             cars.append(body)
             total+=1
 assert all(len(obstacles.query(x,predicate='intersects'))==0 for x in cars)
+parked=STRtree(cars)
+assert all(len(parked.query(x,predicate='dwithin',distance=.349999))==1 for x in cars)
 meta=dict(status='illustrative',parkingPads=len(set(x['source'] for x in placements)),cars=len(cars),obstacleConflicts=0,
           basis='Mapped OSM parking polygons, 2026-12-26. Occupancy, orientation and vehicle appearance are illustrative.')
 (folder/'parked.json').write_text(json.dumps(dict(parked=placements,parkedMeta=meta),separators=(',',':')),'utf8')
 (root/'reports/parked.json').write_text(json.dumps(meta,indent=2),'utf8')
 print(meta)
-

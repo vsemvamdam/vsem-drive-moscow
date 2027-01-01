@@ -12,7 +12,8 @@ a=shape(aoi['geometry'])
 # Include the 205 m context band and enough padding for all convolution kernels.
 points=[ll(x,z) for x,z in area.buffer(226).envelope.exterior.coords]
 xs,ys=zip(*points)
-west,south,east,north=min(37.444,*xs),min(55.764,*ys),max(37.481,*xs),max(55.781,*ys)
+# Stable tile windows for the embankment, Shchukino and Khodynka releases.
+west,south,east,north=min(37.435,*xs),min(55.762,*ys),max(37.56,*xs),max(55.825,*ys)
 bbox=west,south,east,north
 print('Requested bounds',bbox,flush=True)
 
@@ -77,6 +78,3 @@ for key in ('1203101010','1201323232'):
         print(src.bounds,arr.shape,arr.min(),arr.max(),arr.mean(),flush=True)
     log.append(dict(source=url,requested_bbox=bbox,metadata=metaurl,access_utc=datetime.datetime.fromtimestamp(out.stat().st_mtime,datetime.timezone.utc).isoformat(),observations=dates,window_sha256=hashlib.sha256(out.read_bytes()).hexdigest(),metadata_sha256=hashlib.sha256(meta.read_bytes()).hexdigest(),license='https://creativecommons.org/licenses/by/4.0/',attribution='Meta and World Resources Institute (WRI) – 2026. Version 2 High Resolution Canopy Height Maps (CHMv2). Source imagery for CHM © 2016 Vantor. https://registry.opendata.aws/dataforgood-fb-forestsv2/'))
 (root/'reports/green-source.json').write_text(json.dumps(log,indent=2,ensure_ascii=False),'utf8')
-
-
-

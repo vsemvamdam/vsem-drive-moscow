@@ -41,7 +41,27 @@ try{
  await key('h');await key('m');await take('map')
  await p.fill('#query','Маршала Василевского')
  assert(await p.locator('#results button').count()>1)
- await key('Escape')
+ await p.fill('#query','')
+ await p.selectOption('#filter','survey')
+ assert.equal(await p.locator('#results button').count(),await p.evaluate(()=>drive.data.survey.stats.partial))
+ await p.fill('#query','w301874547')
+ await p.locator('#results button').first().click()
+ assert.match(await p.locator('#sight').innerText(),/Мясная лавка/)
+ assert.match(await p.locator('#sight a').getAttribute('href'),/37\.475476/)
+ await take('survey')
+ await p.click('#sight button')
+ await key('h')
+ await take('market')
+ assert(Math.abs(result.frames.market.pos.x-623.326)<.02)
+ for(const id of ['school','towers','terraces','garages','crossing','turn','panels','court']){
+  await p.evaluate(id=>drive.observe(drive.data.survey.views.find(v=>v.id===id)),id)
+  await take(id)
+ }
+ for(const id of ['khodynka','grizodubova','begovaya','aviation']){
+  await p.evaluate(id=>document.querySelector('#view-'+id).click(),id)
+  await take(id)
+  assert.equal(result.frames[id].mode,'drive')
+ }
  assert.equal(result.external.length+result.errors.length,0)
  result.pass=true
 }finally{

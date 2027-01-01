@@ -12,7 +12,7 @@ if '--client' in sys.argv or not (root/'data/raw/osm.json').exists():
     run('npm.cmd' if os.name=='nt' else 'npm','run','build')
     sys.exit(0)
 if '--cells' not in sys.argv:
-    for script in ['district','osm_validate','terrain','buildings','roads','north_audit','yards','facade_audit','green','parked','green_test','footprints']:
+    for script in ['district','extension','osm_validate','terrain','buildings','roads','north_audit','yards','facade_audit','green','parked','green_test','footprints','survey']:
         run(sys.executable,'tools/'+script+'.py')
     run('node','tools/car-asset.mjs')
     run('node','tools/trials.mjs')

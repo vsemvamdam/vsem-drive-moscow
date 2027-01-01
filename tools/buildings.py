@@ -5,6 +5,7 @@ from math import atan2, degrees
 import csv, json, re
 from shapely import Polygon, LineString, Point, union_all, make_valid, set_precision, STRtree
 from shapely.ops import polygonize, nearest_points
+from shapely import prepare
 from shapely.geometry.polygon import orient
 from geo import area, xy, ll
 
@@ -13,6 +14,8 @@ REPORTS = ROOT / 'reports'
 DATA = ROOT / 'public/data'
 SCOPE = area.buffer(220)
 EDGE = area.buffer(30)
+for region in (area, SCOPE, EDGE):
+    prepare(region)
 
 def number(val, default=None):
     match = re.match(r'\s*(-?\d+(?:[.,]\d+)?)', str(val))
@@ -106,9 +109,10 @@ def associates(raw,nodes,ways):
     doors,nums,arches,street=[],[],[],[]
     for e in raw['elements']:
         if e['type']!='node':continue
+        t=e.get('tags',{})
+        if not (t.get('entrance','no')!='no' or t.get('building')=='entrance' or t.get('addr:housenumber')):continue
         p=Point(nodes[e['id']])
         if not SCOPE.covers(p):continue
-        t=e.get('tags',{})
         ident='n'+str(e['id'])
         if t.get('entrance','no')!='no' or t.get('building')=='entrance':
             doors.append((ident,t,p))
@@ -139,17 +143,25 @@ def resolve_parts(features,ownership,issues):
         if i in outlines and 'r1759244' in outlines and outlines['r1759244'][1].covers(outlines[i][1]):
             del outlines[i]
             ownership[i]='r1759244'
+    # Existing outlines can be indexed once. Later isolated parts also
+    # become eligible owners in the same extraction order.
+    owner_ids=list(outlines)
+    index=STRtree([outlines[k][1] for k in owner_ids])
+    isolated=[]
     for i,t,g in features:
         if i in outlines:continue
         owner=ownership.get(i)
         if not owner in outlines:
-            candidates=[(g.intersection(s).area/g.area, -s.area, j) for j,(tj,s) in outlines.items() if s.intersects(g)]
+            close=[owner_ids[k] for k in index.query(g,predicate='intersects')]
+            close.extend(k for k in isolated if outlines[k][1].intersects(g))
+            candidates=[(g.intersection(s).area/g.area, -s.area, j) for j in close for s in [outlines[j][1]]]
             owner=max(candidates)[2] if candidates and max(candidates)[0]>.9 else None
         if owner:
             sections[owner].append((i,t,g))
         else:
             issues.append([i,'isolated part',''])
             outlines[i]=(t,g)
+            isolated.append(i)
     return outlines,sections
 
 def floors(tags):
@@ -257,6 +269,10 @@ def produce():
             issues.append([pid,'floor count needs reconciliation','see buildings-sources.md'])
     entries=[]
     assigned_doors=set()
+    door_index=STRtree([p for _,_,p in doors])
+    arch_index=STRtree([a[1] for a in arches])
+    outline_ids=list(outlines)
+    outline_index=STRtree([outlines[k][1] for k in outline_ids])
     objects=[]
     registry=[]
     used=set()
@@ -270,7 +286,8 @@ def produce():
         fragments=[]
         for i,shape,attr in divide(pid,t,poly,sections[pid],issues):
             if t.get('parking')=='underground':continue
-            for mass,specs,cuts in carve(shape,attr,arches):
+            candidates=[arches[k] for k in sorted(arch_index.query(shape))]
+            for mass,specs,cuts in carve(shape,attr,candidates):
                 for j,g in enumerate(pieces(mass)):
                     name=i
                     k=1
@@ -285,8 +302,9 @@ def produce():
                              facade='estimated' if specs['levels'] else 'unknown',**specs)
                     fragments.append((obj,g))
                     objects.append(obj)
-        for did,dt,p in doors:
-            if did in assigned_doors or poly.distance(p)>.7:continue
+        for n in sorted(door_index.query(poly,predicate='dwithin',distance=.7)):
+            did,dt,p=doors[n]
+            if did in assigned_doors:continue
             candidates=[(g.boundary.distance(p),i) for i,(obj,g) in enumerate(fragments) if obj['base']<.5]
             if candidates and min(candidates)[0]<.7:
                 distance,idx=min(candidates)
@@ -309,7 +327,8 @@ def produce():
         if did not in assigned_doors:issues.append([did,'unmatched entrance',point(*p.coords[0])])
     addresses=[]
     for nid,nt,p in nums:
-        hits=[i for i,(t,g) in outlines.items() if g.distance(p)<.1]
+        hits=[outline_ids[k] for k in sorted(outline_index.query(p,predicate='dwithin',distance=.1))
+              if outlines[outline_ids[k]][1].distance(p)<.1]
         status='нет контура' if not hits else 'конфликт'
         if any(outlines[i][0].get('addr:housenumber','').replace('c','с')==nt.get('addr:housenumber','').replace('c','с') for i in hits):
             status='совпадает номер'
@@ -317,10 +336,12 @@ def produce():
     duplicates=Counter(row['address'] for row in registry if row['address'])
     for addr,count in duplicates.items():
         if count>1: issues.append([addr,'more than one outline',[row['id'] for row in registry if row['address']==addr]])
+    shapes=[Polygon(obj['ring'],obj['holes']) for obj in objects]
+    shape_index=STRtree(shapes)
     for i,line,width,h,t in arches:
-        for obj in objects:
+        for k in sorted(shape_index.query(line)):
+            obj,g=objects[k],shapes[k]
             if obj['base']>1.9:continue
-            g=Polygon(obj['ring'],obj['holes'])
             if g.intersection(line).length>.01:issues.append([i,'passage collision',obj['id']])
     for ob in objects:
         assert Polygon(ob['ring'],ob['holes']).is_valid and ob['height']>ob['base'],ob['id']
@@ -338,7 +359,7 @@ def produce():
     write_table('address-nodes',addresses)
     write_table('sections',[{k:v for k,v in ob.items() if k in ('id','parent','osm','date','zone','address','levels','height','base','heightMethod','facade','kind','passages')} for ob in objects])
     write_table('passages',[dict(id=i,zone=zone(line),kind=t['highway'],width=width,height=h,widthOSM=t.get('width',''),
-                                 heightOSM=t.get('maxheight',''),length=round(line.length,1),buildings=','.join(pid for pid,(bt,g) in outlines.items() if line.intersection(g).length>.08)) for i,line,width,h,t in arches])
+                                 heightOSM=t.get('maxheight',''),length=round(line.length,1),buildings=','.join(outline_ids[k] for k in sorted(outline_index.query(line)) if line.intersection(outlines[outline_ids[k]][1]).length>.08)) for i,line,width,h,t in arches])
     (REPORTS/'buildings-issues.json').write_text(json.dumps(dict(summary=stats,issues=issues),ensure_ascii=False,indent=2),encoding='utf8')
     print(stats,Counter(x[1] for x in issues))
     survey_tasks(objects,ways,nodes)
@@ -357,6 +378,7 @@ def survey_tasks(objects,ways,nodes):
             restricted.append(make_valid(Polygon([nodes[n] for n in way['nodes']])))
     if not public:return
     restricted=union_all(restricted)
+    prepare(restricted)
     paths=STRtree([line for k,line in public])
     solids=[Polygon(o['ring'],o['holes']) for o in objects]
     blocks=STRtree(solids)
@@ -403,5 +425,3 @@ def survey_tasks(objects,ways,nodes):
 
 if __name__=='__main__':
     produce()
-
-

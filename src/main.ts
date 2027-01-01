@@ -1,6 +1,6 @@
 import {option,storeOption,readEdits,onPC} from './preferences.ts'
 import * as T from 'three'
-import {terrainSampler,World,at,dist,clamp,inside} from './world.ts'
+import {terrainSampler,World,at,dist,clamp,inside,disputed,streetEdges,roadside2026} from './world.ts'
 import type {Pose,P} from './world.ts'
 import {Car,step,startPose,walk} from './car.ts'
 import {vehicle,positionCamera} from './vehicle.ts'
@@ -25,8 +25,8 @@ function toast(msg:string,ms=2600){
 }
 async function main(){
  const get=async(n:string)=>fetch('./data/'+n+'.json').then(r=>r.json())
- const [t,bin,roads,blocks,yards,trials,green,parkingLayer,faces,planCheck,carGeometry,edits,skies]=await Promise.all([get('terrain'),fetch('./data/terrain.bin').then(r=>r.arrayBuffer()),get('roads'),get('buildings'),get('yards'),get('trials'),get('green'),get('parked'),get('facades'),get('check'),loadParked(),readEdits(),daylight()])
- const data:any={t,...roads,...blocks,...yards,...green,...parkingLayer,planCheck,carGeometry,facades:faces.facades,trials,edits}
+ const [t,bin,roads,blocks,yards,trials,green,parkingLayer,faces,planCheck,carGeometry,edits,skies,survey]=await Promise.all([get('terrain'),fetch('./data/terrain.bin').then(r=>r.arrayBuffer()),get('roads'),get('buildings'),get('yards'),get('trials'),get('green'),get('parked'),get('facades'),get('check'),loadParked(),readEdits(),daylight(),get('survey')])
+ const data:any={t,...roads,...blocks,...yards,...green,...parkingLayer,survey,planCheck,carGeometry,facades:faces.facades,trials,edits}
  for(const b of data.buildings)if(edits[b.id]?.ring)Object.assign(b,edits[b.id])
  for(const y of data.yards)if(edits[y.id]?.p)y.p=edits[y.id].p
  for(const g of [...data.trees,...data.woods])if(edits[g.id])Object.assign(g,edits[g.id])
@@ -36,7 +36,8 @@ async function main(){
  const draw=photo(renderer,scene,cam)
  const canvas=renderer.domElement;$('stage').append(canvas)
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
- const land=landscape(scene,data,bin,skies),updateRoads=buildRoads(scene,data,ground),updateBuildings=buildBuildings(scene,data,ground),updateGreen=buildGreen(scene,data,ground),updateParked=buildParked(scene,data,ground),updateCar=vehicle(scene,renderer)
+ const visible={...data,buildings:data.buildings.filter((b:any)=>b.id!==disputed),barriers:streetEdges(data.barriers),trees:[...data.trees,...roadside2026]}
+ const land=landscape(scene,data,bin,skies),updateRoads=buildRoads(scene,visible,ground),updateBuildings=buildBuildings(scene,visible,ground),updateGreen=buildGreen(scene,visible,ground),updateParked=buildParked(scene,data,ground),updateCar=vehicle(scene,renderer)
  const updateCells=buildCells(scene,data,ground)
  const params=new URLSearchParams(location.search)
  const dusk=$('dusk') as HTMLInputElement
@@ -68,7 +69,7 @@ async function main(){
  }
  const api={data,w,scene,cam,renderer,pos,reset,home,keys,toast,get car(){return car},get mode(){return mode},get view(){return view},get yaw(){return yaw},get fast(){return fast},get first(){return first},get pitch(){return pitch},map:false,route:[] as P[],times:[] as number[],manual:false,
   look(p:Pose,tilt=0){mode='fly';fly={...p};pitch=tilt;yaw=0;hud()},
-  quality,strict,get demo(){return !!demo},startDemo,step:(gas:number,turn:number,brake=false)=>car.tick(gas,turn,brake)}
+  quality,strict,observe,get demo(){return !!demo},startDemo,step:(gas:number,turn:number,brake=false)=>car.tick(gas,turn,brake)}
  const map=atlas(api)
  data.markers=edits.localObservationMarkers||[]
  function quality(){
@@ -94,7 +95,20 @@ async function main(){
   reset(northStart(w));crossing=true;demo=northDrive(car);api.route=demo.route
   $('settings').hidden=true;toast('Маршрут до Живописной · WASD вернёт управление',3000)
  }
+ function observe(v:any){
+   const [x,z]=v.p
+   const spot=w.spawn(v.p,'',v.yaw*Math.PI/180,160,true)
+   if(spot)reset(spot)
+   demo=null;before='drive';api.route=[];car.v=0
+   api.look({x,z,y:w.sample(x,z,ground(x,z)).y+2.54,a:v.yaw*Math.PI/180},v.pitch*Math.PI/180)
+   field(v.fov)
+   toast((v.id?'Уличный вид · 2026':'Расчётный обзор')+' · F за руль',2100)
+ }
  const views={
+   khodynka:{p:[4665,-1703] as P,way:'w132517311',name:'Ходынский бульвар',camera:null},
+   begovaya:{p:[4803,-101] as P,way:'w24746919',name:'Хорошёвское шоссе · Беговая',camera:null},
+   aviation:{p:[-1082,-4029] as P,way:'w27680440',name:'Авиационная улица',camera:null},
+   grizodubova:{p:[3725,-1097] as P,way:'w24403586',name:'Улица Гризодубовой',camera:null},
    berzarina:{p:[409.0765,-1748.5801] as P,way:'w114448326',name:'Берзарина, 30Б',camera:[70.003614,19.249771,109.322273]},
    mural:{p:[148.1067,-3706.1107] as P,way:'w23202399',name:'Маршала Василевского · роспись',camera:[222,-3,111.41]},
    sokol:{p:[2596,-3696] as P,way:'w24403647',name:'Сокол · Волоколамское шоссе',camera:null},
@@ -102,7 +116,7 @@ async function main(){
  }
  function visit(id:keyof typeof views){
    const {p,name,way,camera}=views[id]
-   const h=id==='berzarina'?1.79:id==='sokol'?1.84:2.31
+   const h=({berzarina:1.79,sokol:1.84,mural:2.31,shchukino:2.31,grizodubova:2.08697,begovaya:-1.20661,aviation:1.7705,khodynka:.627})[id]
    const spot=w.spawn(p,way,h,110,true)??w.spawn(p,'',h,150,true)
    if(!spot)return toast('Нет свободного места для машины')
    reset(spot);api.route=[];$('settings').hidden=true
@@ -232,7 +246,7 @@ async function main(){
    api.times.push(elapsed)
    if(now-hudAt>=80){
     hudAt=now;map.render()
-    const zone=p.z< -3200&&p.x>1320?'Сокол':p.z< -1760&&p.x<2150?'Щукино':p.x>1740?'Москва · северо-запад':'Хорошёво-Мнёвники'
+    const zone=p.x>3200&&p.z> -430?'Хорошёвский · Беговая':p.x>2820&&p.z> -2390?'Ходынское поле':p.x>3150?'Ленинградский проспект':p.z< -3200&&p.x>1320?'Сокол':p.z< -1760&&p.x<2150?'Щукино':p.x>1740?'Москва · северо-запад':'Хорошёво-Мнёвники'
     if($('district').textContent!==zone)$('district').textContent=zone
     $('speed').textContent=String(Math.round(Math.abs(car.v)*3.6))
     $('drive').textContent=keys.has('Space')?'P':car.gear<0?'R':'D'
@@ -258,6 +272,8 @@ async function main(){
  $('fold').onclick=()=>{$('radar').hidden=!$('radar').hidden;$('fold').textContent=$('radar').hidden?'⌃':'⌄'}
  addEventListener('resize',quality);quality();hud()
  for(const id of Object.keys(views) as (keyof typeof views)[])if(params.has(id))visit(id)
+ const sight=survey.views.find((v:any)=>v.id===params.get('survey'))
+ if(sight)observe(sight)
  if(params.has('north'))north()
  if(params.has('demo'))startDemo()
  if(params.has('cross'))cross()

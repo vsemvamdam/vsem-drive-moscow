@@ -88,7 +88,7 @@ group('Карамышевская наб., 34 и 36','w332119494 w332119495',(37
  (1033263591,1086989987,345,461),(7441800491,1086989987,439,452))
 
 
-building={i['parent']:i for i in B if i['zone']=='core' and i['kind'] in ('apartments','terrace','house')}
+building={i['parent']:i for i in B if i['zone']=='core' and i['kind'] in ('apartments','terrace','house','residential','semidetached_house','detached','dormitory')}
 covered=set(p for _,bs,*_ in groups for p in bs)
 # Contact points shared in OSM. No planar intersection splitting.
 ways={r['id']:r for r in R['roads']}
@@ -191,8 +191,8 @@ def trip(ident,portal,way,x,z,variant="standard"):
             if end==portal:continue
             if ident.startswith('D24-') and end!='1581683282':continue
             for graph in free,service:
-                g=graph.copy()
-                g.remove_nodes_from(nodes[:-1])
+                omit=set(nodes[:-1])
+                g=nx.subgraph_view(graph,filter_node=lambda n:n not in omit)
                 ex=shortest(g,dest,end)
                 if not ex:continue
                 after,exStreet=approach(end,ex[-2],True)
@@ -252,7 +252,7 @@ def reference(parts):
     if not doors:return Point(parts[0]['origin'])
     return Point(min(doors,key=lambda p:sum(math.dist(p,q) for q in doors)))
 refs={h:reference(parts) for h,parts in byparent.items()}
-# Reuse published N identifiers so that local map corrections stay on the same buildings.
+# Published N and Q identifiers bind existing local corrections to the same addresses.
 legacy=read(root/'data/area/yard-groups.json')
 previous={parent for group in legacy.values() for parent in group}
 assert previous<=refs.keys(), previous-refs.keys()
@@ -295,7 +295,8 @@ def candidates(hs):
     choices=sorted(opts.values())
     return choices
 all_groups=[(k,refs[hs[0]],hs) for k,hs in legacy.items()]
-all_groups.extend((f'Q{n:03d}',center,hs) for n,(center,hs) in enumerate(blocks,1))
+next_e=max((int(k[1:]) for k in legacy if k.startswith('E')),default=0)+1
+all_groups.extend((f'E{n:03d}',center,hs) for n,(center,hs) in enumerate(blocks,next_e))
 for ident,center,hs in all_groups:
     entries=[]
     for cost,params in candidates(hs)[:18]:
@@ -323,31 +324,50 @@ plays={q['id']:Polygon(q['pts']).buffer(0) for q in R['sites']if q['kind']=='pla
 features={q['id']:LineString(q['pts']) for q in R['roads']if q['drive'] and q['kind']in ('service','living_street','track')}
 # Every cell is evaluated by actual footprint intersection, separately from
 # the availability of mapped service lines.
+# Preserve the stable order of source features when querying the spatial index.
+def spatial_query(mapping,predicate='intersects'):
+    ids=list(mapping)
+    index=STRtree(list(mapping.values()))
+    return lambda cell:[ids[j] for j in sorted(index.query(cell,predicate=predicate))]
+shell_query=spatial_query(shells)
+play_query=spatial_query(plays)
+road_query=spatial_query(features)
+door_query=spatial_query({k:Point(p) for k,(p,h) in doors.items()},'covers')
+yard_query=spatial_query({q['id']:Point(q['p']) for q in yards},'covers')
+home_yards=collections.defaultdict(list)
+for q in yards:
+    for h in q['buildings']:home_yards[h].append(q['id'])
 cells=[]
 for x in range(math.floor(area.bounds[0]/100)*100,math.ceil(area.bounds[2]/100)*100,100):
     for z in range(math.floor(area.bounds[1]/100)*100,math.ceil(area.bounds[3]/100)*100,100):
         c=box(x,z,x+100,z+100).intersection(area)
         if c.area<=0:continue
-        homes=[h for h,q in shells.items() if q.intersects(c)]
-        play=[h for h,q in plays.items() if q.intersects(c)]
-        yd=[q['id'] for q in yards if set(q['buildings'])&set(homes) or c.covers(Point(q['p']))]
-        nearDoors=[n for n,(p,_) in doors.items() if c.covers(Point(p))]
-        roads=[w for w,g in features.items() if c.intersects(g)]
+        homes=shell_query(c)
+        play=play_query(c)
+        near_ids=set(yard_query(c))
+        for h in homes:near_ids.update(home_yards[h])
+        yd=[q['id'] for q in yards if q['id'] in near_ids]
+        nearDoors=door_query(c)
+        roads=road_query(c)
         comment='Сверить назначение площадки' if play and not yd else 'Проверить подход из соседней ячейки' if yd and not roads else 'Есть жилая группа' if yd else 'Нет жилого контура в базе'
         cells.append(dict(x=x,z=z,m2=round(c.area,2),homes=homes,yards=yd,doors=nearDoors,playgrounds=play,roads=roads,note=comment))
 assert abs(sum(c['m2']for c in cells)-area.area)<.0051*len(cells)
 table(out/'yards-grid.csv',cells)
 entries=[e for q in yards for e in q['entries']]
 registry=[]
+edge=area.buffer(30)
+housing_ids=list(shells)
+housing_index=STRtree(list(shells.values()))
 for n in sorted(portals):
     p=Point(P[n])
-    if not area.buffer(30).covers(p):continue
+    if not edge.covers(p):continue
+    nearest=housing_ids[min(housing_index.query_nearest(p))]
     directions=sorted(set(d['r']['id'] for _,_,d in service.edges(n,data=True)))
     serving=[e['id'] for e in entries if e['node']==n]
     leaving=[e['id'] for e in entries if e.get('exitNode')==n]
     status='в реестре' if serving else 'выезд' if leaving else 'нет исходящего направления' if not directions else 'кандидат для сверки'
     if not serving and not leaving and directions and all(restricted(ways[w]) for w in directions): status='ограниченная территория'
-    registry.append(dict(node=n,p=P[n],roads=directions,arrivals=serving,departures=leaving,nearest=min(shells,key=lambda h:shells[h].distance(p)),distance=round(min(g.distance(p)for g in shells.values()),1),status=status))
+    registry.append(dict(node=n,p=P[n],roads=directions,arrivals=serving,departures=leaving,nearest=nearest,distance=round(shells[nearest].distance(p),1),status=status))
 table(out/'yards-portals.csv',registry)
 obs=[(q['id'],(Point(q['pts'][0]) if len(q['pts'])==1 else LineString(q['pts'])).buffer(q['radius'])) for q in R['barriers'] if not q.get('virtual') and q.get('radius') and q['layer']==0]
 obs += [(q['id'],Polygon(q['ring'],q['holes']))for q in B if q['base']<1.6]
@@ -356,7 +376,7 @@ def pathclearance(path):
     return [(obs[j][0],round(path.distance(obs[j][1]),2)) for j in obb.query(path,predicate='dwithin',distance=1.1)]
 for q in yards:
     q['doors']=sorted(n for n,(p,h)in doors.items() if h in q['buildings'])
-    q['source']='OSM + оценка по входам' if q['id'][0]=='N' else 'OSM + ручная группировка' 
+    q['source']='OSM + оценка по входам' if q['id'][0]!='D' else 'OSM + ручная группировка'
     q['date']=R['osm']['timestamp_osm_base'][:10]
     for e in q['entries']:
         if not e['free']:continue

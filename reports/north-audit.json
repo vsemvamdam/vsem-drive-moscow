@@ -5,9 +5,9 @@
   },
   "osm_sha256": "c8b8b668585ec106d4a9246c53f3a36913b08a831467fed97c42d3616bb70389",
   "counts": {
-    "node": 197226,
-    "way": 42792,
-    "relation": 3919
+    "node": 465411,
+    "way": 103218,
+    "relation": 10283
   },
   "controls_checked_in_full_pbf": [],
   "all_controls_match": true,
@@ -18,9 +18,9 @@
   "combined_geom_valid": true,
   "combined_equals_union": true,
   "terrain_extent": [
-    -1650.0,
-    -4860.0,
-    3310.0,
+    -1706.0,
+    -5436.0,
+    5698.0,
     1120.0
   ],
   "terrain_step": 4,

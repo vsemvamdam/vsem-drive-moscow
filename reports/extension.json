@@ -1,0 +1,48 @@
+{
+  "closure": "Southern edge cut between pixels 1916 and 2097. Endpoints extended by four rows and joined with a straight line.",
+  "filled_gaps_m2": 0.0,
+  "size": [
+    3179,
+    1829
+  ],
+  "projection": "EPSG:3395",
+  "ground_m_per_pixel": 3.247353400831692,
+  "samples": 34885,
+  "regional_fits": [
+    {
+      "samples": 14196,
+      "median_shift_px": 0.146
+    },
+    {
+      "samples": 20689,
+      "median_shift_px": 0.173
+    },
+    {
+      "samples": 21342,
+      "median_shift_px": 0.084
+    },
+    {
+      "samples": 13543,
+      "median_shift_px": 0.169
+    }
+  ],
+  "old_m2": 13567571.952359298,
+  "outline_m2": 25879931.005583726,
+  "union_m2": 26004506.149799097,
+  "added_m2": 12436934.1974398,
+  "union_xz": [
+    -1352.4240948806253,
+    -5082.515115498086,
+    5347.66925539132,
+    705.1765844665342
+  ],
+  "bbox": [
+    37.44398363,
+    55.76702627,
+    37.55079223,
+    55.81900877
+  ],
+  "valid": true,
+  "retained": true,
+  "holes": 0
+}

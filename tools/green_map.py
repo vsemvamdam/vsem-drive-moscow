@@ -1,4 +1,4 @@
-"""Coverage by 100 m cells and a map of the sampled crowns in the two polygons."""
+"""Coverage by 100 m cells and a map of sampled crowns across the district."""
 from green import *
 from geo import ll
 from shapely.ops import transform
@@ -55,7 +55,7 @@ def coverage(data):
     shape=path(area.exterior.coords)+'Z'
     view=f'{left-65} {top-175} {right-left+1040} {bottom-top+345}'
     out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" font-family="Segoe UI,Arial,sans-serif"><rect x="{left-65}" y="{top-175}" width="{right-left+1040}" height="{bottom-top+345}" fill="#101d29"/>',
-        text(left,top-73,'Москва · Хорошёво-Мнёвники, Щукино и Сокол',59,'#f5f9fb'),
+        text(left,top-73,'Москва · от Щукина и Карамышевской набережной до Ходынки и Беговой',59,'#f5f9fb'),
         text(left,top-17,'Оценка по высотам крон 2019 года и карте на 26 декабря 2026 года',31),
         f'<defs><clipPath id="area"><path d="{shape}"/></clipPath></defs>',
         '<g clip-path="url(#area)" fill-rule="evenodd">',f'<path d="{shape}" fill="#20363f"/>']
@@ -74,9 +74,11 @@ def coverage(data):
         if t['zone']!='core':continue
         color='#93da95' if t['date']=='2019-05-16' else '#7eddf0'
         if t['estimated']:out.append(f'<circle cx="{x}" cy="{z}" r="2.6" fill="{color}"><title>{t["id"]}, {t["date"]}, {t["height"]} м</title></circle>')
+        elif any(t['id']==c[0] and c[1]=='building' for c in st['conflicts']):
+            out.append(f'<circle cx="{x}" cy="{z}" r="6" fill="#ff8622" stroke="#fef5df" stroke-width="2"><title>{t["id"]} · проверить положение стройки и дерева</title></circle>')
         else:out.append(f'<circle cx="{x}" cy="{z}" r="5" fill="#ffd25c" stroke="#001924" stroke-width="1.5"><title>{t["id"]}</title></circle>')
     out.extend(['</g>',f'<path d="{shape}" fill="none" stroke="#add5d6" stroke-width="1.6"/>'])
-    for g in [original,north_area()]:out.append(f'<path d="{path(g.exterior.coords)}Z" fill="none" stroke="#dce2f3" stroke-width="1.6" stroke-dasharray="9 9"/>')
+    for g in [original,north_area(),district_area()]:out.append(f'<path d="{path(g.exterior.coords)}Z" fill="none" stroke="#dce2f3" stroke-width="1.6" stroke-dasharray="9 9"/>')
     counts=zones['combined']['acquisitions']
     legend=[
         (f"Сводка  ·  {area.area/1e6:.3f} км²".replace('.',','),'#f5fafc'),
@@ -87,9 +89,9 @@ def coverage(data):
         ('▬  Линейный ряд без отдельных стволов','#e3a95c'),
         ('▩   Древесный покров по OSM','#73ad91'),
         ('',''),('Точки внутри контуров','#f5fafc'),
-        (f"Участок N    {zones['north']['all']}",'#c2d6d7'),
-        (f"Участок D    {zones['original']['all']}",'#c2d6d7'),
-        (f"Пересечение    {zones['overlap']['all']}",'#c2d6d7'),
+        (f"В прежней границе    {zones['prior_district']['all']}",'#c2d6d7'),
+        (f"В расширении    {zones['east']['all']}",'#c2d6d7'),
+        ('●  Проверить контур стройки','#ff8622'),
         (f"Всего без повторов    {zones['combined']['all']}",'#c2d6d7'),
         ('',''),('Границы проверки','#f5fafc'),
         (f"Изгороди OSM   {st['hedge_m']} м",'#c2d6d7'),
@@ -99,7 +101,7 @@ def coverage(data):
         ('состоянием на 2026 год нет.','#c2d6d7')]
     for j,(title,color) in enumerate(legend):
         if title:out.append(text(right+45,top+135+j*65,title,43 if j in (0,8,14) else 33,color))
-    out.extend([text(left,bottom+52,'© OpenStreetMap contributors · ODbL 1.0 · База 26.12.2026'),text(left,bottom+106,'WRI / Meta CHMv2 · CC BY 4.0 · Vantor · Отбор локальных максимумов высот по карте 2026 года'),'</svg>'])
+    out.extend([text(left,bottom+52,'© OpenStreetMap contributors · ODbL 1.0 · База 26.12.2026'),text(left,bottom+106,'WRI / Meta CHMv2 · CC BY 4.0 · Vantor · Отбор локальных максимумов высот по съёмке 2019 года'),'</svg>'])
     xml=''.join(out)
     ET.fromstring(xml)
     (rep/'green-coverage.svg').write_text(xml,'utf8')

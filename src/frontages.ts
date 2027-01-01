@@ -9,7 +9,7 @@ const wall='#dfd6bf',oxide='#272729'
 const signs=[
  ['ВИНЛАБ','#d1a189'],['ВКУСВИЛЛ','#7ec27b'],['АПТЕКИ','#fafafa'],['✚ ГОРЗДРАВ','#c0e899'],
  ['БУЛОЧНАЯ','#ffce83'],['BAZAR','#fafafa'],['НАПИТКИ','#ffb365'],['ТАБАК','#eae8e7'],['ФРУКТЫ','#fc6c50'],
- ['АРБУЗЫ','#eef1da'],['АВС-МЕДИЦИНА','#fafafa'],['ПЯТЁРОЧКА','#edece8']
+ ['АРБУЗЫ','#eef1da'],['АВС-МЕДИЦИНА','#fafafa'],['ПЯТЁРОЧКА','#edece8'],['МЯСНАЯ ЛАВКА','#ffffff'],['Верный','#ffffff'],['универсам','#ffffff']
 ]
 function signMap(){
  const sheet=document.createElement('canvas')
@@ -18,6 +18,7 @@ function signMap(){
  c.fillStyle='#242426';c.fillRect(0,0,512,1024)
  c.font='bold 49px Arial';c.textAlign='center';c.textBaseline='middle'
  signs.forEach(([name,col],i)=>{
+   if(i>=12){c.fillStyle='#ba1522';c.fillRect(0,64*i,512,64)}
    c.fillStyle=col;c.shadowColor=col;c.shadowBlur=3
    c.fillText(name,256,64*i+34,487)
  })
@@ -54,6 +55,41 @@ export function streetDetails(scene:T.Scene,buildings:Elevation[],ground:Ground)
  const sidewalk=new T.MeshStandardMaterial({map:pavement(),roughness:.88})
  const byId=new Map(buildings.map(b=>[b.id,b]))
  const fronts=new Map<string,Set<number>>()
+ // Transparent screen between the sports grounds and the road on Berzarina.
+ // The centreline is from OSM, the heights and spacing are estimates.
+ const screen=new T.Group()
+ const screenGlass=new T.MeshStandardMaterial({roughness:.2,metalness:.25,color:0x91b6c3,opacity:.21,transparent:true,depthWrite:false})
+ const length=Math.hypot(96.834,21.192),count=Math.round(length/2.5),spacing=length/count
+ const posts=new T.InstancedMesh(box,stone,count*10),panes=new T.InstancedMesh(box,screenGlass,count)
+ screen.position.set(267.795,0,-1787.426);screen.rotation.y=-Math.atan2(21.192,96.834)
+ screen.name='Берзарина · прозрачный экран';screen.add(posts,panes);group.add(screen)
+ let beams=0
+ for(let i=0;i<count;i++){
+   const u=(i+.5)*spacing,y=ground(267.795+96.834*u/length,-1787.426+21.192*u/length)
+   function beam(x:number,h:number,z:number,w:number,l:number,d:number,tone:string){
+     posts.setMatrixAt(beams,matrix.makeScale(w,l,d).setPosition(x,y+h,z))
+     posts.setColorAt(beams++,color.set(tone))
+   }
+   panes.setMatrixAt(i,matrix.makeScale(spacing-.05,5.02,.038).setPosition(u,y+2.91,0))
+   beam(u,.16,0,spacing,.57,.31,'#948d81')
+   beam(u-spacing/2,2.73,0,.116,5.56,.174,'#8d9393')
+   for(const h of [.48,2.03,3.72,5.4])beam(u,h,0,spacing,.068,.124,'#a5a6a3')
+   beam(u-spacing/2,1.02,-1.35,.061,2.1,.062,'#235444')
+   for(const h of [.12,1.21,2.03])beam(u,h,-1.35,spacing,.043,.044,'#38624c')
+ }
+ posts.castShadow=posts.receiveShadow=true
+ // Two column-shaped crowns at the edge of the grass opposite 28A.
+ const shrubs=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshLambertMaterial(),1440)
+ let twig=0
+ for(const [x,z,h] of [[604.46,-1716.4,4.62],[607.83,-1714.85,4.31]]){
+   const y=ground(x,z)
+   for(let i=0;i<720;i++){
+     const k=i/720,a=i*2.39996,r=.68*(1-k*k)*(.7+.21*Math.cos(7*a))
+     shrubs.setMatrixAt(twig,matrix.makeScale(.145-.082*k,.36-.17*k,.146-.08*k).setPosition(x+r*Math.cos(a),y+.52+k*(h-.65),z+r*Math.sin(a)))
+     shrubs.setColorAt(twig++,color.set(i%3?'#375429':'#526e37').multiplyScalar(.76+.48*Math.abs(Math.cos(a*2.5))))
+   }
+ }
+ shrubs.castShadow=shrubs.receiveShadow=true;group.add(shrubs)
  const face=new T.Plane()
  const mirror=planarReflection(scene,face)
  const retail=windowMat.clone()
@@ -79,7 +115,7 @@ export function streetDetails(scene:T.Scene,buildings:Elevation[],ground:Ground)
      #include <opaque_fragment>`)
  }
  const muralMaterials= murals.map((_,i)=>new T.MeshStandardMaterial({map:landscapePainting(i),roughness:.95}))
- function span(id:string,start:number,stop:number,kind:'main'|'link'|'podium'|'dark'|'wall'|'shop'|'rear'){
+ function span(id:string,start:number,stop:number,kind:'main'|'link'|'podium'|'dark'|'wall'|'shop'|'rear'|'butcher'|'grocer'|'school'|'annex'|'depots'){
   const b=byId.get(id)
   if(!b||!b.ring[start]||!b.ring[stop])return
   const a=b.ring[start],end=b.ring[stop]
@@ -102,8 +138,8 @@ export function streetDetails(scene:T.Scene,buildings:Elevation[],ground:Ground)
    if(!store.has(mat))store.set(mat,[])
    store.get(mat)!.push([u,h,d,w,l,depth,tone])
   }
-  function sign(i:number,x:number,w:number,top:number,depth=.28){
-   const geo=new T.PlaneGeometry(w,.43),uv=geo.getAttribute('uv')
+  function sign(i:number,x:number,w:number,top:number,depth=.28,h=.43){
+   const geo=new T.PlaneGeometry(w,h),uv=geo.getAttribute('uv')
    for(let j=0;j<4;j++)uv.setY(j,1-(i+.98-.96*uv.getY(j))/16)
    const m=new T.Mesh(geo,signage);m.position.set(x,top,depth);m.receiveShadow=true;plane.add(m)
   }
@@ -143,6 +179,72 @@ export function streetDetails(scene:T.Scene,buildings:Elevation[],ground:Ground)
     solid((u+v)/2,lo-.34,-.04,v-u,.8,.18,'#88837b')
    }
    path(3.42)
+  }else if(kind==='depots'){
+   const bays=Math.round(size/5.1),step=size/bays
+   solid(size/2,1.31,-.13,size,4.04,.25,'#e1dcd6')
+   solid(size/2,3.32,0,size,.1,.38,'#604949')
+   for(let j=0;j<bays;j++){
+    const u=step*(j+.5)
+    if(j%3===1){
+     solid(u,2.18,.025,1.21,.33,.11,'#464947',windowMat)
+     continue
+    }
+    for(const side of [-1,1])solid(u+side*.812,1.49,.033,1.601,2.82,.077,'#942f35')
+    solid(u,2.97,.09,3.39,.13,.27,'#aeb3b3')
+    for(const dx of [-.14,.14])solid(u+dx,1.31,.09,.04,.17,.055,'#343333')
+   }
+  }else if(kind==='school'||kind==='annex'){
+   const pale=kind==='annex',base=pale?'#f0ede3':'#54565a'
+   const n=Math.round(size/6.8),wide=size/n,rise=(height-.9)/4
+   solid(size/2,height/2-.55,-.18,size,height+1.1,.3,base)
+   solid(size/2,height,.035,size,.15,.38,'#abafb4')
+   for(let i=0;i<n;i++){
+    const x=(i+.5)*wide,col=pale?'#e7e3dc':(i===1||i===4?'#00aabd':'#e04c26')
+    if(pale&&i===0)solid(.47,height*.5,.05,.93,height,.17,'#e45424')
+    for(let j=0;j<4;j++){
+     const h=.35+(j+.5)*rise,w=wide*.77
+     solid(x,h,-.002,w+.46,2.85,.07,col)
+     solid(x,h,.06,w,2.32,.13,'#3f505f',windowMat)
+     for(let k=0;k<=6;k++)solid(x-w/2+w*k/6,h,.145,k%3?.038:.09,2.32,.06,'#dadad7')
+     for(const dh of [-1.16,.55,1.16])solid(x,h+dh,.15,w,.057,.084,'#dddcd7')
+     for(const dx of [-1,1])solid(x+dx*(w/2+.116),h,.105,.224,2.78,.255,col)
+     for(const dy of [-1,1])solid(x,h+dy*1.29,.125,w,.25,.3,col)
+     solid(x,h-1.18,.17,w,.035,.37,'#8d9395')
+     solid(x,h-rise*.5,.002,wide,.027,.1,pale?'#b5b1a5':'#343639')
+     solid(x-wide*.5,h,.002,.026,rise,.1,pale?'#b5b1a5':'#343639')
+    }
+   }
+  }else if(kind==='butcher'||kind==='grocer'){
+   const small=kind==='butcher',red='#ba1522',ivory='#f1f0ec'
+   solid(size/2,1.37,-.145,size,4.45,.25,ivory)
+   solid(size/2,.13,.02,size,.73,.12,'#d67636')
+   solid(size/2,3.17,.22,size,.94,.54,red)
+   solid(size/2,3.7,.1,size,.09,.75,'#828485')
+   const n=small?6:9,wide=size/n
+   for(let i=0;i<n;i++){
+    const u=wide*(i+.5),door=small?i===4:i===3||i===4
+    solid(u,1.53,.046,wide-.22,2.24,.108,'#38444a',windowMat)
+    if(small&&!door)solid(u,1.03,.122,wide-.25,1.19,.048,red)
+    for(const dx of [-.5,0,.5])solid(u+dx*(wide-.22),1.55,.153,.063,2.32,.112,ivory)
+    for(const h of [.44,1.61,2.24,2.64])solid(u,h,.15,wide-.2,.06,.1,ivory)
+    if(door)solid(u+.136,1.3,.23,.034,.62,.061,'#bdc3bc')
+   }
+   if(small){
+    sign(12,size/2,9.9,3.19,.50,.84)
+    solid(1.6,5.26,0,.044,3.25,.044,'#636568')
+    for(const h of [6.7,6.4,6.2])solid(1.6,h,0,1.15,.028,.03,'#85878a')
+   }else{
+    sign(13,size*.4,9,3.23,.5,.89);sign(14,size*.73,3.97,3.21,.5,.45)
+    for(const [w,h] of [[.92,.31],[.31,.92]])solid(size-1.03,3.15,.54,w,h,.19,'#38da5e')
+    for(let i=0;i<4;i++)solid(size*.435,.4-i*.122,.82+i*.281,5.6,.14,1.55,'#a8a193')
+    const ramp=new T.Mesh(new T.BoxGeometry(6.35,.14,1.63),stone)
+    ramp.position.set(14.15,.18,1.1);ramp.rotation.z=-.073;ramp.castShadow=ramp.receiveShadow=true;plane.add(ramp)
+    for(let j=0;j<8;j++)solid(11+j*.89,.88-j*.066,1.92,.05,1.05,.05,'#979ea2')
+    for(const h of [.92,1.2]){
+     const rail=new T.Mesh(new T.BoxGeometry(6.35,.05,.05),stone)
+     rail.position.set(14.15,h,1.92);rail.rotation.z=-.073;plane.add(rail)
+    }
+   }
   }else{
    const main=kind==='main',dark=kind==='dark',rear=kind==='rear'
    const cols=Math.max(1,Math.round(size/(main?3.33:dark?3.03:rear?3.05:kind==='link'?3.24:3.72)))
@@ -271,6 +373,13 @@ export function streetDetails(scene:T.Scene,buildings:Elevation[],ground:Ground)
  span('r14388344',9,8,'rear')
  span('w301874546',5,4,'shop')
  span('w301874546',3,2,'shop')
+ span('w1463787916',3,2,'depots')
+ span('w301874547',0,7,'butcher')
+ span('w301874547',6,5,'grocer')
+ span('w109065613',9,8,'school')
+ span('w109065613',8,7,'school')
+ span('w109065613',0,9,'school')
+ span('w109065613',7,6,'annex')
  span(murals[0],0,4,'wall')
  span(murals[1],0,3,'wall')
  span(murals[2],0,3,'wall')

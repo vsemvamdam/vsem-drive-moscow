@@ -27,19 +27,50 @@ function color(v:number){
   return palette.get(v)!
 }
 
-// Indexed static batches per area. No draw per horizontal marking, post or kerbstone.
+// Reuse the same staging buffers across tiles. Only finish() creates permanent,
+// exact-size attributes. Large arrays are bounded by the busiest single tile.
+function grow(a:Float32Array){
+  const larger=new Float32Array(a.length*2)
+  larger.set(a)
+  return larger
+}
 class Batch {
-  pos:number[]=[]; rgb:number[]=[]; uv:number[]=[]; indices:number[]=[]
-  layer:number[]=[]
-  pavement:boolean
-  constructor(pavement=false){this.pavement=pavement}
+  count=0
+  private pos=new Float32Array(3072)
+  private rgb=new Float32Array(3072)
+  private uv=new Float32Array(2048)
+  private layer:Float32Array
+  private indices=new Uint32Array(3072)
+  private used=0
+  constructor(pavement=false){
+    if(pavement)this.layer=new Float32Array(4096)
+  }
   vertex(a:V,c:number,shade=1,u=a[0]/7.5,v=a[2]/7.5,lateral=0,along=0,half=50,kind=0) {
+    const i=this.count++,j=i*3
+    if(j===this.pos.length){
+      this.pos=grow(this.pos);this.rgb=grow(this.rgb);this.uv=grow(this.uv)
+      if(this.layer)this.layer=grow(this.layer)
+    }
     const col=color(c)
-    this.pos.push(a[0],a[1],a[2])
-    this.rgb.push(col.r*shade,col.g*shade,col.b*shade)
-    this.uv.push(u,v)
-    if(this.pavement)this.layer.push(lateral,along,half,kind)
-    return this.pos.length/3-1
+    this.pos[j]=a[0];this.pos[j+1]=a[1];this.pos[j+2]=a[2]
+    this.rgb[j]=col.r*shade;this.rgb[j+1]=col.g*shade;this.rgb[j+2]=col.b*shade
+    this.uv[2*i]=u;this.uv[2*i+1]=v
+    if(this.layer){
+      this.layer[4*i]=lateral;this.layer[4*i+1]=along
+      this.layer[4*i+2]=half;this.layer[4*i+3]=kind
+    }
+    return i
+  }
+  tri(a:number,b:number,c:number){
+    if(this.used===this.indices.length){
+      const next=new Uint32Array(this.used*2)
+      next.set(this.indices)
+      this.indices=next
+    }
+    this.indices[this.used++]=a;this.indices[this.used++]=b;this.indices[this.used++]=c
+  }
+  face(a:number,b:number,c:number,d:number){
+    this.tri(a,b,c);this.tri(a,c,d)
   }
   quad(a:V,b:V,c:V,d:V,col:number,shade=1){
     if(col===paint){
@@ -49,12 +80,12 @@ class Batch {
       this.vertex(b,col,shade,undefined,undefined,half,0,half,2)
       this.vertex(c,col,shade,undefined,undefined,half,len,half,2)
       this.vertex(d,col,shade,undefined,undefined,-half,len,half,2)
-      this.indices.push(n,n+1,n+2,n,n+2,n+3)
+      this.face(n,n+1,n+2,n+3)
       return
     }
     const n=this.vertex(a,col,shade)
     this.vertex(b,col,shade); this.vertex(c,col,shade); this.vertex(d,col,shade)
-    this.indices.push(n,n+1,n+2,n,n+2,n+3)
+    this.face(n,n+1,n+2,n+3)
   }
   // Closed rectangular beam, bottom open on the ground.
   bar(a:V,b:V,w:number,h:number,c:number){
@@ -70,19 +101,21 @@ class Batch {
     this.bar([p[0]-w/2,p[1],p[2]],[p[0]+w/2,p[1],p[2]],w,h,c)
   }
   finish(parent:T.Object3D,mat:T.Material,cast=false){
-    if(!this.pos.length)return
+    const n=this.count
+    if(!n)return
     const geo=new T.BufferGeometry()
-    geo.setAttribute('position',new T.Float32BufferAttribute(this.pos,3))
-    geo.setAttribute('color',new T.Float32BufferAttribute(this.rgb,3))
-    geo.setAttribute('uv',new T.Float32BufferAttribute(this.uv,2))
-    if(this.pavement)geo.setAttribute('roadLayer',new T.Float32BufferAttribute(this.layer,4))
-    geo.setIndex(this.indices)
+    geo.setAttribute('position',new T.BufferAttribute(this.pos.slice(0,n*3),3))
+    geo.setAttribute('color',new T.BufferAttribute(this.rgb.slice(0,n*3),3))
+    geo.setAttribute('uv',new T.BufferAttribute(this.uv.slice(0,n*2),2))
+    if(this.layer)geo.setAttribute('roadLayer',new T.BufferAttribute(this.layer.slice(0,n*4),4))
+    const indices=this.indices.subarray(0,this.used)
+    geo.setIndex(new T.BufferAttribute(n>65535?indices.slice():new Uint16Array(indices),1))
+    this.used=0;this.count=0
     geo.computeVertexNormals()
     geo.computeBoundingSphere()
     const mesh=new T.Mesh(geo,mat)
     mesh.castShadow=cast;mesh.receiveShadow=true;mesh.matrixAutoUpdate=false
     parent.add(mesh)
-    this.pos=[]; this.rgb=[]; this.uv=[]; this.layer=[]; this.indices=[]
     return mesh
   }
 }
@@ -117,7 +150,7 @@ function ribbons(r:Road,b:Batch,ground:Ground,degree:Map<string,number>){
     }
     for(let j=0;j<count;j++){
       const ta=j/count,tb=(j+1)/count
-      const start=b.pos.length/3
+      const start=b.count
       for(let k=0;k<=divisions;k++){
         const side=k*width/divisions-half
         const edge=drive&&(k===0 || k===divisions)
@@ -126,7 +159,7 @@ function ribbons(r:Road,b:Batch,ground:Ground,degree:Map<string,number>){
         b.vertex(surface(tb,side),col,tone,undefined,undefined,side,length+tb*len,half,kind)
         if(k>0){
           const n=start+2*k
-          b.indices.push(n-2,n,n+1,n-2,n+1,n-1)
+          b.face(n-2,n,n+1,n-1)
         }
       }
       const h=mix(h0,h1,(j+.5)/count)
@@ -218,7 +251,7 @@ function patch(b:Batch,site:any,ground:Ground,h:number,c:number){
       const s=p.clone().lerp(q,.5)
       add(p,s,r,depth+1);add(s,q,r,depth+1)
     }else{
-      b.indices.push(index(a),index(y),index(x))
+      b.tri(index(a),index(y),index(x))
     }
   }
   for(const [i,j,k] of indices)add(pts[i],pts[j],pts[k])
@@ -231,7 +264,7 @@ function kerb(points:P[],b:Batch,ground:Ground){
   let last=-1,along=0
   const section=(x:number,z:number,nx:number,nz:number,t:number)=>{
     const y=ground(x,z)
-    const n=b.pos.length/3
+    const n=b.count
     const point=(s:number,h:number,c:number,v:number)=>b.vertex(
       [x+s*nx,y+h,z+s*nz],c,1,v*.30,t*.30,v,t,.084,6)
     point(-.084,.012,0x575551,-.229)
@@ -240,7 +273,7 @@ function kerb(points:P[],b:Batch,ground:Ground){
     point(.071,.170,0xb4b1aa,.071)
     point(.084,.155,0x8c8b84,.087)
     point(.084,.012,0x575551,.229)
-    if(last>=0)for(let k=0;k<5;k++)b.indices.push(last+k,n+k,n+k+1,last+k,n+k+1,last+k+1)
+    if(last>=0)for(let k=0;k<5;k++)b.face(last+k,n+k,n+k+1,last+k+1)
     last=n
   }
   for(let i=1;i<points.length;i++){
@@ -289,7 +322,7 @@ function objects(s:any,b:Batch,f:Batch,gates:Batch[],ground:Ground,roads:Map<str
           f.vertex(y,0x44504f,1,end,1)
           f.vertex(up(y,height),0x44504f,1,end,0)
           f.vertex(up(v,height),0x44504f,1,u,0)
-          f.indices.push(n,n+1,n+2,n,n+2,n+3)
+          f.face(n,n+1,n+2,n+3)
           u=end
         }else if(kind==='chain'||kind==='guard_rail'||kind==='handrail'){
           b.bar(up(v,height-.12),up(y,height-.12),.085,.12,steel)
@@ -375,69 +408,100 @@ function crossings(s:any,b:Batch,ground:Ground,roads:Map<string,Road>){
   }else if(kind==='stop')b.quad(pt(0,-.17),pt(half,-.17),pt(half,.17),pt(0,.17),paint)
 }
 
+// Every tunnel mouth needs a short apron over the end of the terrain cut.
+// For a clipped ramp, close the off-map section instead.
+function apron(r:Road,i:number,b:Batch,ground:Ground){
+  const p=r.pts[i],q=r.pts[i?i-1:1],w=r.width/2+4.6
+  const [dx,dz]=dir(p,q)
+  const point=(d:number,t:number):V=>{
+    const x=p[0]+dx*t-dz*d,z=p[1]+dz*t+dx*d
+    return [x,ground(x,z)-.069,z]
+  }
+  const len=w+1, sign=r.tunnel?1:-1
+  for(let k=0;k<4;k++)for(let m=0;m<4;m++){
+    const a=w*(k/2-1),b1=w*((k+1)/2-1)
+    const t=len*m*.25*sign,t1=len*(m+1)*.25*sign
+    b.quad(point(a,t),point(b1,t),point(b1,t1),point(a,t1),0x95928a)
+  }
+  const left=point(-r.width/2,0),right=point(r.width/2,0)
+  const dy=r.tunnel?r.offset[i]+(r.drive?5.23:2.73):r.offset[i]
+  b.quad(left,right,up(right,dy),up(left,dy),0xb4b1aa)
+}
+
+type RoadTile={
+  x:number,z:number,ways:Road[],kerbs:P[][],fills:P[][],aprons:[Road,number][],
+  parking:any[],sites:any[],crossings:any[],barriers:any[]
+}
+function roadTiles(data:any,roads:Map<string,Road>){
+  const cells=new Map<number,RoadTile>()
+  const size=300
+  function cell(p:P){
+    const x=Math.floor(p[0]/size),z=Math.floor(p[1]/size),k=x+100*z
+    if(!cells.has(k))cells.set(k,{
+      x:(x+.5)*size,z:(z+.5)*size,ways:[],kerbs:[],fills:[],parking:[],sites:[],aprons:[],crossings:[],barriers:[]
+    })
+    return cells.get(k)!
+  }
+  // Group input references only. Keep the same tile ownership and draw order
+  // within each material as the original street, crossing and prop passes.
+  for(const r of roads.values())cell(r.pts[r.pts.length>>1]).ways.push(r)
+  for(const pts of data.curbs||[])cell(pts[pts.length>>1]).kerbs.push(pts)
+  for(const pts of data.fills||[])cell(pts[0]).fills.push(pts)
+  for(const s of data.parking||[])cell(s.pts[0]).parking.push(s)
+  for(const s of data.sites||[])cell(s.pts[0]).sites.push(s)
+  for(const r of roads.values()){
+    if(!r.tunnel&&r.offset.every(h=>h>-.14))continue
+    for(const i of [0,r.pts.length-1]){
+      if(r.tunnel||r.nodes[i].startsWith('-'))cell(r.pts[i]).aprons.push([r,i])
+    }
+  }
+  for(const s of data.crossings||[])cell(s.pts[0]).crossings.push(s)
+  for(const s of data.barriers||[]){
+    // Berzarina 30V has a separate transparent screen. Its original barrier
+    // remains in data.barriers for collisions, navigation and the map.
+    if(s.id==='w1376132572'&&s.kind==='wall')continue
+    cell(s.pts[0]).barriers.push(s)
+  }
+  return cells.values()
+}
+
+function roadMeshes(group:T.Group,data:any,ground:Ground,roadMat:T.Material,plain:T.Material,fenceMat:T.Material){
+  const gates=[new Batch(),new Batch()]
+  const roads=new Map<string,Road>()
+  const degree=new Map<string,number>()
+  for(const r of data.roads as Road[]){
+    roads.set(r.id,r)
+    if(r.drive)r.nodes.forEach((n,i)=>degree.set(n,(degree.get(n)||0)+(i===0||i===r.nodes.length-1?1:2)))
+  }
+  const base=new Batch(true),curbs=new Batch(true),props=new Batch(),fences=new Batch()
+  const batches=Array.from(roadTiles(data,roads),tile=>{
+    for(const r of tile.ways)ribbons(r,base,ground,degree)
+    for(const pts of tile.kerbs)kerb(pts,curbs,ground)
+    for(const pts of tile.fills)patch(base,{pts},ground,.046,asphalt)
+    for(const s of tile.parking)patch(base,s,ground,.037,0x898a88)
+    for(const s of tile.sites){
+      const sports=s.kind==='pitch',play=s.kind==='playground',walk=s.kind==='footway'||s.kind==='pedestrian'
+      patch(base,s,ground,.033,sports?0x78987c:play?0xb87b61:walk?0xaca8a1:asphalt)
+    }
+    for(const [r,i] of tile.aprons)apron(r,i,base,ground)
+    for(const s of tile.crossings)crossings(s,base,ground,roads)
+    for(const s of tile.barriers)objects(s,s.kind==='bridge_pier'?base:props,fences,gates,ground,roads)
+    return {
+      x:tile.x,z:tile.z,street:base.finish(group,roadMat),
+      k:curbs.finish(group,roadMat,true),p:props.finish(group,plain,true),f:fences.finish(group,fenceMat)
+    }
+  })
+  const mobile=gates.map(b=>b.finish(group,plain,true))
+  return {batches,mobile}
+}
+
 export function buildRoads(scene:T.Scene,data:any,ground:Ground){
   prepareDecks(data.roads)
   const group=new T.Group();group.name='Улицы и проезды';scene.add(group)
   const surface=roadMaterial(),roadMat=surface.material
   const plain=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
   const fenceMat=new T.MeshLambertMaterial({map:fenceTexture(),vertexColors:true,side:T.DoubleSide,alphaTest:.35})
-  const gates=[new Batch(),new Batch()]
-  const roads=new Map<string,Road>()
-  const degree=new Map<string,number>()
-  const cells=new Map<number,{x:number,z:number,base:Batch,props:Batch,fences:Batch,curbs:Batch}>()
-  const size=300
-  function cell(p:P){
-    const x=Math.floor(p[0]/size),z=Math.floor(p[1]/size),k=x+100*z
-    if(!cells.has(k))cells.set(k,{x:(x+.5)*size,z:(z+.5)*size,base:new Batch(true),props:new Batch(),fences:new Batch(),curbs:new Batch(true)})
-    return cells.get(k)!
-  }
-  for(const r of data.roads as Road[]){
-    roads.set(r.id,r)
-    if(r.drive)r.nodes.forEach((n,i)=>degree.set(n,(degree.get(n)||0)+(i===0||i===r.nodes.length-1?1:2)))
-  }
-  for(const r of roads.values())ribbons(r,cell(r.pts[r.pts.length>>1]).base,ground,degree)
-  for(const pts of data.curbs||[])kerb(pts,cell(pts[pts.length>>1]).curbs,ground)
-  for(const pts of data.fills||[])patch(cell(pts[0]).base,{pts},ground,.046,asphalt)
-  for(const s of data.parking||[])patch(cell(s.pts[0]).base,s,ground,.037,0x898a88)
-  for(const s of data.sites||[]){
-    const sports=s.kind==='pitch',play=s.kind==='playground',walk=s.kind==='footway'||s.kind==='pedestrian'
-    patch(cell(s.pts[0]).base,s,ground,.033,sports?0x78987c:play?0xb87b61:walk?0xaca8a1:asphalt)
-  }
-  // Every tunnel mouth needs a short apron over the end of the terrain cut.
-  // For a clipped ramp, close the off-map section instead.
-  for(const r of roads.values()){
-    if(!r.tunnel&&r.offset.every(h=>h>-.14)) continue
-    for(const i of [0,r.pts.length-1]){
-      if(!r.tunnel&&!r.nodes[i].startsWith('-'))continue
-      const p=r.pts[i],q=r.pts[i?i-1:1],w=r.width/2+4.6
-      const [dx,dz]=dir(p,q)
-      const b=cell(p).base
-      const point=(d:number,t:number):V=>{
-        const x=p[0]+dx*t-dz*d,z=p[1]+dz*t+dx*d
-        return [x,ground(x,z)-.069,z]
-      }
-      const len=w+1, sign=r.tunnel?1:-1
-      for(let k=0;k<4;k++)for(let m=0;m<4;m++){
-        const a=w*(k/2-1),b1=w*((k+1)/2-1)
-        const t=len*m*.25*sign,t1=len*(m+1)*.25*sign
-        b.quad(point(a,t),point(b1,t),point(b1,t1),point(a,t1),0x95928a)
-      }
-      const left=point(-r.width/2,0),right=point(r.width/2,0)
-      const dy=r.tunnel?r.offset[i]+(r.drive?5.23:2.73):r.offset[i]
-      b.quad(left,right,up(right,dy),up(left,dy),0xb4b1aa)
-    }
-  }
-  for(const s of data.crossings||[])crossings(s,cell(s.pts[0]).base,ground,roads)
-  for(const s of data.barriers||[]){
-    const c=cell(s.pts[0])
-    objects(s,s.kind==='bridge_pier'?c.base:c.props,c.fences,gates,ground,roads)
-  }
-  const mobile=gates.map(b=>b.finish(group,plain,true))
-  const batches=[...cells.values()].map(({x,z,base,props,fences,curbs})=>{
-    const street=base.finish(group,roadMat)
-    return {x,z,street,k:curbs.finish(group,roadMat,true),p:props.finish(group,plain,true),f:fences.finish(group,fenceMat)}
-  })
-  cells.clear()
+  const {batches,mobile}=roadMeshes(group,data,ground,roadMat,plain,fenceMat)
   function update(x:number,z:number,fast:boolean,strict=false,evening=false){
     surface.update(evening,fast)
     if(mobile[0])mobile[0].visible=!strict

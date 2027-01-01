@@ -17,6 +17,9 @@ MODLOG.md
 tools/dev-visual.mjs
 reports/*
 !reports/district.json
+!reports/extension.json
+!reports/survey.json
+!reports/survey.csv
 !reports/district/
 reports/district/*
 !reports/district/*.jpg

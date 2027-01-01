@@ -89,7 +89,7 @@ function reflectedSkyline(buildings:Piece[],ground:(x:number,z:number)=>number){
  const c=canvas.getContext('2d')!,datum=ground(0,0)-50
  c.fillStyle='#000';c.fillRect(0,0,2048,2048)
  // Enclose both banks and all approaches to Volokolamskoye highway.
- c.setTransform(1/3,0,0,1/3,1024-800/3,1024+1850/3)
+ c.setTransform(.25,0,0,.25,1024-2000/4,1024+2100/4)
  const blocks=buildings.map(b=>({b,y:ground(...b.origin)+b.height-datum})).sort((p,q)=>p.y-q.y)
  for(const {b,y} of blocks){
    c.beginPath()
@@ -213,7 +213,7 @@ const finish=`
      for(int i=0;i<11;i++){
       float k=float(i);
       vec3 ray=wallPoint+reflected*(5.+k*(2.5+.64*k));
-      float roof=textureLod(roofMask,(ray.xz-vec2(800.,-1850.))/6144.+.5,0.).r*255.+roofDatum;
+      float roof=textureLod(roofMask,(ray.xz-vec2(2000.,-2100.))/8192.+.5,0.).r*255.+roofDatum;
       masked=max(masked,smoothstep(-2.2,2.2,roof-ray.y));
      }
      vec2 rim=abs(wallPoint.xz+vec2(0.,750.));

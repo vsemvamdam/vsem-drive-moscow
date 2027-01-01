@@ -1,4 +1,6 @@
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs'
+import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'
+import {availableParallelism,totalmem} from 'node:os'
 import {trial} from '../src/pilot.ts'
 import {World,terrainSampler,dist,angle} from '../src/world.ts'
 import {walk} from '../src/car.ts'
@@ -9,10 +11,11 @@ const w=new World(data,terrainSampler(t,raw.buffer.slice(raw.byteOffset,raw.byte
 const hints=JSON.parse(readFileSync('data/area/pilot-hints.json'))
 const rows=[],verbose=!!process.argv[2]
 mkdirSync('reports/tracks',{recursive:true})
-for(const strict of [false,true]){
- w.strict=strict
- for(const y of data.yards)for(const e of y.entries){
-  if(verbose&&!e.id.startsWith(process.argv[2]))continue
+const entries=data.yards.flatMap(y=>y.entries)
+function one(index){
+  const strict=index>=entries.length,e=entries[index%entries.length]
+  w.strict=strict
+  if(verbose&&!e.id.startsWith(process.argv[2]))return
   const hint=hints[e.id]
   let r=trial(w,e)
   if(!r.ok&&hint&&e[strict?'strict':'free']){
@@ -33,13 +36,38 @@ for(const strict of [false,true]){
   if(!verbose){
    const {trace,...record}=r
    writeFileSync('reports/tracks/'+(strict?'city-':'free-')+e.id+'.json',JSON.stringify(trace))
-   rows.push({...record,allowed:e[strict?'strict':'free'],street:e.street})
+   return {...record,allowed:e[strict?'strict':'free'],street:e.street}
   }
+}
+// Independent worlds per worker. Index by entry and mode so the reports
+// retain their original order even when a difficult route takes longer.
+const jobs=entries.length*2
+if(!isMainThread){
+ const cursor=new Int32Array(workerData)
+ for(let i=Atomics.add(cursor,0,1);i<jobs;i=Atomics.add(cursor,0,1)){
+  parentPort.postMessage([i,one(i)])
  }
+}else if(!verbose&&process.env.VSEM_TRIALS_SERIAL!=='1'&&availableParallelism()>3&&totalmem()>8*1024**3){
+ const count=Math.min(12,Math.floor(availableParallelism()/2),Math.floor(totalmem()/(2*1024**3)))
+ const cursor=new SharedArrayBuffer(4)
+ await Promise.all(Array.from({length:count},()=>new Promise((resolve,reject)=>{
+  const worker=new Worker(new URL(import.meta.url),{workerData:cursor})
+  worker.on('message',([i,row])=>{rows[i]=row})
+  worker.once('error',reject)
+  worker.once('exit',code=>code?reject(new Error('Trial worker exit '+code)):resolve())
+ })))
+}else{
+ for(let i=0;i<jobs;i++){
+  const row=one(i)
+  if(row)rows.push(row)
+ }
+}
+if(isMainThread&&!verbose){
+ if(rows.filter(Boolean).length!==jobs)throw new Error('Missing trial results')
+ for(const strict of [false,true]){
  const ok=rows.filter(r=>r.strict===strict&&r.ok),allowed=ok.filter(r=>r.allowed)
  console.log('OK',ok.length,'permitted',allowed.length,'yards',new Set(allowed.map(r=>r.id.split('-')[0])).size)
-}
-if(!verbose){
+ }
  const points=data.yards.find(y=>y.id==='D22').walk.path
  const [x,z]=points[0],p={x,z,y:w.ground(x,z),a:0}
  let walkLog=[]

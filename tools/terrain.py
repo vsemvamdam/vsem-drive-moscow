@@ -47,7 +47,12 @@ for e in els:
         if group is waters: print('water',e['id'],round(geom.area),np.round(geom.bounds))
 water=sh.union_all(waters)
 # Keep the phase of the previous grid unchanged across extensions.
-x0=-1650;z0=-4860;step=4;w=1241;h=1496
+step=4
+west,north,east,south=scope.bounds
+x0=-1650+min(0,int(np.floor((west+1650)/step)))*step
+z0=-4860+min(0,int(np.floor((north+4860)/step)))*step
+w=int(np.ceil((max(east,3310)-x0)/step))+1
+h=int(np.ceil((max(south,1120)-z0)/step))+1
 assert sh.box(x0,z0,x0+(w-1)*step,z0+(h-1)*step).covers(scope)
 x,z=np.meshgrid(x0+np.arange(w)*step,z0+np.arange(h)*step)
 lon,lat=ll(x,z)
@@ -55,7 +60,9 @@ with rasterio.open(raw/'dem.tif') as src:
     col,row=~src.transform*(lon,lat)
     img=src.read(1)
     r,c=int(row.min())-10,int(col.min())-10
+    assert r>=0 and c>=0 and row.max()+10<img.shape[0] and col.max()+10<img.shape[1]
     part=img[r:int(row.max())+10,c:int(col.max())+10]
+    if src.nodata is not None:assert not np.any(part==src.nodata)
     low=percentile_filter(part,percentile=22,size=4,origin=-1)
     smooth=gaussian_filter(low,1.6)
     ground=map_coordinates(smooth,[row-r-1,col-c-1],order=3)-124.

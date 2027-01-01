@@ -10,6 +10,9 @@ type Building={id:string,parent:string,ring:P[],holes:P[][],kind:string,house:st
   series:string,color:string,roof:string,roofColor:string,roofH:number,zone:string}
 type Style={wall:string,frame:string,w:number,h:number,pitch:number,brick?:boolean,panel?:boolean,band?:string,loggia?:boolean}
 const styles:Record<string,Style>={
+  ochre:{wall:'#d9b77f',frame:'#f9f4e8',w:.49,h:.54,pitch:3.06,brick:true,loggia:true},
+  limestone:{wall:'#e2cbaa',frame:'#443c36',w:.53,h:.71,pitch:2.71},
+  apricot:{wall:'#da9873',frame:'#faf4e7',w:.5,h:.57,pitch:3.1,loggia:true,brick:true},
   ivory:{wall:'#d5c7aa',frame:'#353537',w:.54,h:.67,pitch:3.25},
   graphite:{wall:'#3b3c40',frame:'#222933',w:.65,h:.62,pitch:3.1},
   russet:{wall:'#b65d4a',frame:'#f0ebe2',w:.44,h:.53,pitch:3.26,brick:true},
@@ -35,9 +38,21 @@ const styles:Record<string,Style>={
 }
 const river=new Set(['r6574622','r6552080','r6575532','r6566123','r6575531','r6578046'])
 const towers=new Set(['r10017968','r10017969','r10017970','r14468987'])
+const surveyed:Record<string,string>={
+  w48673236:'ochre',w48673239:'ochre',w737356421:'limestone',w737356422:'limestone',
+  w737356423:'limestone',r14388781:'limestone',r18971596:'ivory',
+  w27528620:'panel',w27528621:'panel',w27541252:'apricot',w27541251:'recess',w425286979:'panel'
+}
+const tones:Record<string,string>={
+  r18971596:'#6d5144;#f8f4ed',r18902758:'#36373c;#f7f5f1',
+  w27528620:'#a9a9a7',w27528621:'#f0eeeb;#903932',w27541252:'#e19a78;#ab5338;#f7eedc',
+  w27541251:'#e0d0b7',w425286979:'#e0dfda'
+}
 function style(b:Building,length:number,main:boolean){
   if(river.has(b.parent)&&b.levels>2&&length>.38&&length<=1.65)return 'bay'
   if(!b.levels || b.kind==='roof'|| b.kind==='church' || b.cut==='lower' || length<1.65 || b.height-b.base<2.15) return ''
+  if(['w27528620','w27528621'].includes(b.parent)&&length<14&&!main)return ''
+  if(surveyed[b.parent])return surveyed[b.parent]
   if(b.parent==='r17738090'||b.id==='r14388344')return 'ivory'
   if(b.id==='r14388344-p1'||b.parent==='r18902758')return 'graphite'
   if(b.parent==='r2611413')return 'russet'
@@ -383,7 +398,16 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
   function elevation(b:Building,key:string,f:Face,n:number,floors:number,low:number,high:number,shade:number,u0=0,v0=0){
     if(!walls.has(key))walls.set(key,new Batch())
     const m=walls.get(key)!,s=styles[key],end=f.length,pitch=end/n,rise=(high-low)/floors
-    const swatches=b.color?b.color.split(';').map(tint):[]
+    const coatColors=tones[b.parent]||b.color
+    const swatches=coatColors?coatColors.split(';').map(tint):[]
+    if(key==='limestone'||b.parent==='r18902758'){
+      const ivory=key==='limestone'
+      for(let j=ivory?2:4;j<=floors;j+=ivory?2:4){
+        const y=low+rise*j
+        strip(batch,f,0,end,y,y-.17,ivory?'#f4daba':'#efefef',.2)
+        strip(batch,f,0,end,y-.17,y-.23,ivory?'#8d7256':'#5d5c5a',.12)
+      }
+    }
     const nominal=tint(s.wall)
     const seed=(Math.round(f.x*200)+Math.round(f.z*136)+Math.round(low*876))%3307
     const depth=['garage','recess','spa'].includes(key)?0:key==='bay'||s.w>.8?.046:.121
@@ -394,7 +418,7 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
         '#ffffff',u0+c/pitch/4,v0+(t-low)/rise/4,1,u0+a/pitch/4,v0+(y-low)/rise/4)
       const iy=m.colors.length-12,l=shade+(1-shade)*(y-low)/(high-low),h=shade+(1-shade)*(t-low)/(high-low)
       const column=Math.floor((a+c)*.5/pitch)
-      const secondary=swatches.length>1&&column%5===1?1+Math.floor(column/5)%(swatches.length-1):0
+      const secondary=key==='apricot'?[0,1,1,2,0,1,2,1][column%8]:swatches.length>1&&column%5===1?1+Math.floor(column/5)%(swatches.length-1):0
       const coat=swatches[secondary]
       for(let k=0;k<12;k++){
         const component=k%3===0?'r':k%3===1?'g':'b'
@@ -476,7 +500,15 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
       }
       if(!key){
         const c=b.kind==='church'?(f.x<-552?'#e8b5ae':'#efe9d9'):b.color||(river.has(b.parent)?'#d5906f':b.cut==='lower'?'#aea798':'#c4bdb1')
-        batch.quad(a,ta,tz,z,c,1,1,.76)
+        batch.quad(a,ta,tz,z,tones[b.parent]?.split(';')[0]||c,1,1,.76)
+        if(['w27528620','w27528621'].includes(b.parent)&&end>4){
+          for(let j=1;j<floors;j++){
+            const y=plinth+(eave-plinth)*j/floors
+            strip(batch,f,0,end,y+.025,y-.025,'#f9f6f0')
+          }
+          for(let u=end/4;u<end-.1;u+=end/4)strip(batch,f,u,u+.044,eave,plinth,'#f9f6f0')
+          if(b.parent==='w27528621')for(const u of [0,end-.7])strip(batch,f,u,u+.7,eave,plinth,'#91372e',.04)
+        }
       }else{
         if(!walls.has(key))walls.set(key,new Batch())
         const n=key==='recess'?1:Math.max(1,Math.round(end/styles[key].pitch))

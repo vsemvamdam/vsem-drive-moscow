@@ -6,7 +6,7 @@ mkdirSync(dir,{recursive:true})
 const trials=load('reports/trials.json'),{yards}=load('public/data/yards.json'),{buildings}=load('public/data/buildings.json')
 const shots=[],dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),angle=(p,q)=>Math.atan2(q[0]-p[0],p[1]-q[1])
 function view(id,name,p,q,tilt=.12,extra={}){shots.push({id,name,x:p[0],z:p[1],a:typeof q==='number'?q:angle(p,q),tilt,strict:false,comparison:'Нет геопривязанного эталона с совпадающей камерой',...extra})}
-view('top','Основной полигон с окружением',[811,-1846],0,-Math.PI/2,{y:1640,fov:118})
+view('top','Основной полигон с окружением',[2000,-2180],0,-Math.PI/2,{y:1940,fov:118})
 const landmarks=[
  ['Карамышевский пр., 7',[-795,-539],[-738,-465]],
  ['Троицкий храм с набережной',[-500.496,-334.799],[-550,-305]],
@@ -61,7 +61,7 @@ try{
  p.on('pageerror',e=>errors.push(String(e)))
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,256))})
  await p.goto('http://127.0.0.1:47831/?day')
- await p.waitForFunction(()=>!!window.drive?.scene)
+ await p.waitForFunction(()=>!!window.drive?.scene,null,{timeout:120000})
  await p.keyboard.press('h')
  await p.waitForTimeout(600)
  const meta=await p.evaluate(()=>({fov:drive.cam.fov,version:[...document.scripts].map(s=>s.src),fast:drive.fast}))

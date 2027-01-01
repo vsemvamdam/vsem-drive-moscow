@@ -1,6 +1,8 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 const dir='reports/views/'
 const data=JSON.parse(readFileSync(dir+'frames.json'))
+const firstE=data.shots.findIndex(s=>s.id.startsWith('E'))
+const east=firstE>=0?firstE:data.ends
 const firstQ=data.shots.findIndex(s=>s.id.startsWith('Q'))
 const extension=firstQ>=0?firstQ:data.ends
 const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -17,7 +19,7 @@ input{width:min(100%,470px);margin-top:8px;padding:12px;color:#eff4f6;background
 [hidden]{display:none!important}
 @media(max-width:740px){#yards,#north,#extension{grid-template-columns:1fr}body{padding:16px}}
 </style>
-<body><nav><a href="#top">Сверху</a><a href="#eye">Улицы</a><a href="#yards">Дворы</a><a href="#north">Кварталы N</a><a href="#extension">Кварталы Q</a><a href="#stops">Остановки</a><a href="frames.json">Координаты</a></nav>
+<body><nav><a href="#top">Сверху</a><a href="#eye">Улицы</a><a href="#yards">Дворы</a><a href="#north">Кварталы N</a><a href="#extension">Кварталы Q</a><a href="#east">Кварталы E</a><a href="#stops">Остановки</a><a href="frames.json">Координаты</a></nav>
 <h1>От набережной до Сокола</h1>
 <p>В галерее собраны виды улиц, въездов и точек остановки. Кадры с одной буквой и номером относятся к одной дворовой группе.</p>
 <p><a href="../district/berzarina.jpg">Берзарина днём</a> · <a href="../district/shops.jpg">Вечерние витрины</a> · <a href="../district/mural.jpg">Роспись на Василевского</a> · <a href="../district/map.jpg">Карта</a></p>
@@ -30,7 +32,8 @@ for(const [id,title,description,start,end] of [
  ['eye','Четырнадцать точек у земли','Высота камеры 1,69 м над рельефом. Видимые дворовые ограды и деревья местами перекрывают фасады.',1,15],
  ['yards','Тридцать дворовых групп','В каждой паре показаны въезд и место остановки в свободном режиме. Для D22 показан пеший путь. Для D25 оба вида сняты снаружи, частная крыша недоступна.',15,75],
  ['north','Северные подъезды','Подъезды к группам входов на добавленном участке. Проезд к точке проверен в симуляции. Отдельная группа может обслуживать несколько домов и не подтверждает границы двора.',75,extension],
- ['extension','От Берзарина до Сокола','Въезды и дворовые виды групп Q. Выберите нужный адрес через поиск.',extension,data.ends],
+ ['extension','От Берзарина до Сокола','Въезды и дворовые виды групп Q. Выберите нужный адрес через поиск.',extension,east],
+ ['east','Ходынка и Беговая','Въезды и дворовые виды групп E.',east,data.ends],
  ['stops','Где остановился автомобиль','Камера на высоте 1,18 м в точке остановки симуляции. Метка city обозначает режим «Как в городе», free — свободный осмотр. Один и тот же въезд может обслуживать несколько адресов.',data.ends,data.shots.length]
 ]){
  html.push('<h2>'+title+'</h2><p>'+description+'</p><section id="'+id+'">')

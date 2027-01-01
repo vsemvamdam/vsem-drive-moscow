@@ -6,7 +6,7 @@ from geo import root
 raw=Path(os.environ.get('VSEM_SNAPSHOT',root/'data/raw'))
 os.chdir(raw)
 filename='Moscow.osm.pbf'
-bbox=37.437,55.760,37.523,55.822
+bbox=37.433,55.754,37.584,55.833
 s,w,r={},{},{}
 typ={'n':'node','w':'way','r':'relation'}
 def item(x,**props):

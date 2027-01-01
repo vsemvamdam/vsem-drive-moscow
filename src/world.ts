@@ -1,6 +1,20 @@
 import {prepareDecks,roadway} from './grading.ts'
 export type P=[number,number]
 export type Pose={x:number,z:number,y:number,a:number}
+// The footprint is retained on the survey map. Three street views show open
+// grass at the site. Keep the source geometry available for a future recheck.
+export const disputed='w48673226'
+export const roadside2026=[
+ {id:'berzarina-west',p:[593.1,-1716.5] as P,height:7.5,radius:.12,crown:3.01,estimated:true},
+ {id:'berzarina-east',p:[596.7,-1716.9] as P,height:6.1,radius:.11,crown:2.4,estimated:true}
+]
+export function streetEdges(edges:any[]){
+ return edges.map(b=>{
+   if(b.id==='w1376132572')return {...b,height:5.4}
+   if(['w1081401328','w1081401329','w114449204'].includes(b.id))return {...b,kind:'fence',height:1.45}
+   return b
+ })
+}
 export const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v))
 export const lerp=(v:number,w:number,t:number)=>v+(w-v)*t
 export const dist=(a:P,b:P)=>Math.hypot(a[0]-b[0],a[1]-b[1])
@@ -61,6 +75,7 @@ export class World {
    this.lines.add([a,b],{a,b,r,i,angle:angle(a,b)},r.width*.5+8)
   }
   for(const b of data.buildings){
+   if(b.id===disputed)continue
    const origin=b.origin||b.ring[0], y=ground(...origin as P)
    this.walls.add(b.ring,{id:b.id,b,y,y0:b.base>0?y+b.base:-1e3,y1:y+b.height})
   }
@@ -85,7 +100,7 @@ export class World {
    const a=at(p,-1.36),c=at(p,1.36)
    this.walls.add([a,c],{a,c,rad:.91,id:car.id,layer:0,parked:true})
   }
-  for(const tree of data.trees||[]){
+  for(const tree of [...(data.trees||[]),...roadside2026]){
    const a=tree.p
    this.walls.add([a],{a,c:a,rad:tree.radius||.16,id:tree.id,layer:0})
   }
@@ -165,4 +180,3 @@ export class World {
   return null
  }
 }
-

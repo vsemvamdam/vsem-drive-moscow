@@ -1,5 +1,5 @@
 import {onPC,saveEdits} from './preferences.ts'
-import {World,angle,near,at,dist,inside,covers,clamp,gate} from './world.ts'
+import {World,disputed,angle,near,at,dist,inside,covers,clamp,gate} from './world.ts'
 import type {Pose,P} from './world.ts'
 import {navigate} from './navigate.ts'
 const $=(s:string)=>document.getElementById(s)!
@@ -46,15 +46,37 @@ export function atlas(api:any){
   return w.spawn(item.p,'',undefined,240,true)
  }
  function status(text:string){$('status').textContent=text}
+ const surveying=()=>audit.checked&&filter.value==='survey'
+ const records=d.survey.records
+ const views=new Map<string,any>(d.survey.views.map((v:any)=>[v.id,v]))
+ function showViews(parent:string,r:any){
+  const sights=$('sight')
+  const options=[...r.seen.map((key:string)=>views.get(key)),...r.points]
+  if(!options.length)return
+  const picker=document.createElement('select'),detail=document.createElement('p'),row=document.createElement('div')
+  picker.ariaLabel='Ракурс'
+  options.forEach((v,i)=>picker.add(new Option((v.id?'Съёмка 2026':'Расчётная точка')+' · '+Math.round(v.yaw)+'°',String(i))))
+  const go=document.createElement('button'),link=document.createElement('a')
+  go.textContent='Вид в 3D';go.onclick=()=>{toggle(false);api.observe(options[picker.selectedIndex])}
+  link.target='_blank';link.rel='noopener noreferrer';link.textContent='Яндекс Карты ↗'
+  const select=()=>{
+    const v=options[picker.selectedIndex]
+    detail.textContent=v.id?v.houses[parent]+(v.approximate?' Ракурс приблизительный.':''):'Доступность съёмки за 2026 год неизвестна.'
+    link.href='https://yandex.ru/maps/213/moscow/?'+new URLSearchParams({l:'stv,sta',z:'17','panorama[point]':[v.lon,v.lat].join(','),'panorama[direction]':[v.yaw,v.pitch].join(','),'panorama[span]':v.fov+',60','panorama[full]':'true'})
+  }
+  picker.onchange=select;select()
+  row.append(go,link);sights.append(picker,detail,row,'В Яндекс Картах проверьте год и точку съёмки.')
+ }
  function inspect(item:Item|null,focus=false){
   selected=item;editing='';node=-1
-  $('actions').hidden=!item||item.kind==='missing';$('edit').hidden=!item||!audit.checked||item.kind==='missing'
-  $('info').textContent='';status('')
-  if(!item){if(audit.checked)status('Сетка 100 м. Наземных наблюдений 2026 года нет.'+(filter.value==='tree'?' Зелёные точки — вершины крон в мае и июне 2019 года. Светлые — точки OSM. Данных по кустам нет.':' Розовый пунктир — объекты Microsoft, которые стоит проверить. Оранжевые точки — дворы без успешного проезда.'));draw();return}
+  $('actions').hidden=!item||item.kind==='missing';$('edit').hidden=!item||!audit.checked||surveying()||item.kind==='missing'
+  $('info').textContent='';$('sight').replaceChildren();status('')
+  if(!item&&surveying()){status('Частично сверено '+d.survey.stats.partial+' из '+d.survey.stats.buildings+' объектов. Зелёный — есть наблюдение, охра — расчётный ракурс, серый — ракурс не найден. Выберите дом на карте или в списке.');draw();return}
+  if(!item){if(audit.checked)status('Сетка 100 м. В фильтре «Панорамы 2026» доступны уличные ракурсы.'+(filter.value==='tree'?' Зелёные точки — вершины крон в мае и июне 2019 года. Светлые — точки OSM. Данных по кустам нет.':' Розовый пунктир — объекты Microsoft, которые стоит проверить. Оранжевые точки — дворы без успешного проезда.'));draw();return}
   if(focus){center=[...item.p];zoom=Math.max(zoom,3.5)}
   const b=item.b,y=yardFor(item)
   let desc=item.label
-  if(y){
+  if(y&&!surveying()){
    if(!y.id.startsWith('D'))desc+='\nГруппа входов определена приблизительно.'
    const ok=resultFor(y)
    desc+='\n'+(y.pedestrian?y.notes.join(' '):'Пройдено в модели '+ok.length+' из '+y.entries.length+' вариантов подъезда')
@@ -63,12 +85,18 @@ export function atlas(api:any){
    desc+='\nПраво проезда на месте не проверено.'
   }
   if(item.kind==='house'){
-   if(b.parent==='r17738090'||b.parent==='r14388344'||b.parent==='r2611413'||b.id==='w301874546')desc+='\nС улицы частично сверено по панораме 2026 года.'
-   else if(['w105733205','w105733218','w105733220'].includes(b.id))desc+='\nПейзажная роспись · 2026. Рисунок приблизительный.'
+   const r=records[b.parent]
+   if(r?.seen.length)desc+='\nЧастично сверено · панорамы 2026'
    else if(b.color)desc+='\nПалитра стен по данным OpenStreetMap.'
    else desc+='\nЦвет отделки оценочный.'
   }
-  if(audit.checked){
+   if(item.kind==='house'&&records[b.parent]){
+    const r=records[b.parent]
+    if(audit.checked)desc+='\nРасчётный обзор с дорожек · '+r.open+' из '+r.total+' участков стен.'+(r.seen.length?'':' Сверки за 2026 год нет.')
+    if(r.seen.length||audit.checked)showViews(b.parent,r)
+   }
+  if(b.parent===disputed)desc+='\nПо трём уличным видам 2026 года здесь газон. Контур OSM сохранён для проверки. В 3D строение скрыто.'
+  if(audit.checked&&!surveying()){
    desc+='\n\n'+item.id+'  ·  '+(b.date?.slice(0,10)||b.sourceTime?.slice(0,10)||(b.estimated?'16.05.2019':'26.12.2026'))
    if(item.kind==='house')desc+='\nOSM · '+(b.levels?b.levels+' эт.':'этажность неизвестна')+' · '+b.height.toFixed(1)+' м\nФасад и высоты требуют проверки. Контур на местности не измерен.'
    if(item.kind==='missing')desc+='\nMicrosoft Global ML · слабое пересечение с моделью. Возможны снос, смещение и ложное распознавание. Дата съёмки неизвестна.'
@@ -87,13 +115,13 @@ export function atlas(api:any){
   $('info').textContent=desc
   draw()
  }
- const keywords=items.map(o=>norm(o.label+' '+o.id+' '+(o.b.name||'')+' '+(o.b.addresses||[]).join(' ')))
+ const keywords=items.map(o=>norm(o.label+' '+(o.b.parent||'')+' '+o.id+' '+(o.b.name||'')+' '+(o.b.addresses||[]).join(' ')))
  function results(){
-  const field=norm(q.value),matches=field?items.filter((o,i)=>(audit.checked||o.kind!=='missing')&&keywords[i].includes(field)):yards
+  const field=norm(q.value),matches=surveying()?items.filter((o,i)=>o.kind==='house'&&records[o.b.parent]&&(field?keywords[i].includes(field):records[o.b.parent].seen.length)):field?items.filter((o,i)=>(audit.checked||o.kind!=='missing')&&keywords[i].includes(field)):yards
   const list=$('results');list.replaceChildren()
   if(!matches.length)list.textContent='Совпадений нет'
   for(const m of matches.slice(0,field?85:yards.length)){
-   let el=document.createElement('button');el.textContent=m.label;el.onclick=()=>{inspect(m,true);list.replaceChildren()};list.append(el)
+   let el=document.createElement('button');el.textContent=(surveying()&&records[m.b.parent]?.seen.length?'✓ ':'')+m.label;el.onclick=()=>{inspect(m,true);list.replaceChildren()};list.append(el)
   }
  }
  function size(canvas:HTMLCanvasElement,ww:number,hh:number){
@@ -144,9 +172,10 @@ export function atlas(api:any){
   for(const b of d.t.water)paint(b,'#2c6c86')
   if(!mini)paint({ring:d.t.aoi},'#ffffff06','#97cfc29c',1.45)
   for(const b of houses){
-   if(!show(b.p,180))continue
+   if(!show(b.p,180)||b.b.id===disputed&&(mini||!audit.checked))continue
    const check=!mini&&audit.checked&&['all','house'].includes(filter.value)
-   paint(b.b,check?b.b.address?'#867258':'#8a524b':'#495964','#637681',.6)
+   const record=!mini&&surveying()&&records[b.b.parent]
+   paint(b.b,record?record.seen.length?'#4be8b3':record.open?'#ad8749':'#636576':check?b.b.address?'#867258':'#8a524b':'#495964','#637681',.6)
   }
   for(const p of d.parking)if(show(p.pts[0],90))paint(p,'#46555d')
   for(const rd of d.roads){
@@ -162,6 +191,7 @@ export function atlas(api:any){
   if(!mini&&audit.checked){
    ctx.strokeStyle='#f3ffed28';ctx.lineWidth=.8/scale
    for(const cell of d.cells)ctx.strokeRect(cell.x,cell.z,100,100)
+   if(surveying())for(const v of d.survey.views)if(show(v.p))dot(v.p,'#75ffda',3.5)
    for(const mark of d.markers||[]){
     dot(mark.p,'#d891ff',5);ctx.fillStyle='white';ctx.font='12px Segoe UI'
     ctx.save();ctx.translate(mark.p[0],mark.p[1]);ctx.scale(1/scale,1/scale);ctx.fillText(mark.id.slice(0,6),9,4);ctx.restore()
@@ -277,7 +307,7 @@ export function atlas(api:any){
    const shift=([x,z]:P)=>[x+p[0]-selected!.p[0],z+p[1]-selected!.p[1]]
    save({ring:b.ring.map(shift),holes:b.holes?.map((h:P[])=>h.map(shift)),origin:p,doors:b.doors?.map((door:any)=>({...door,p:shift(door.p)}))});return
   }
-  const eligible=(kind:string)=>!audit.checked||[kind,'all'].includes(filter.value)
+  const eligible=(kind:string)=>!audit.checked||kind==='house'&&surveying()||[kind,'all'].includes(filter.value)
   let found=eligible('house')?(houses.find(h=>covers(h.b,...p))||(audit.checked?missing.find(h=>covers(h.b,...p)):null)):null
   if(!found){
    const search=[...(eligible('yard')?yards:[]),...(audit.checked&&eligible('tree')?gardens:[])]
@@ -292,7 +322,8 @@ export function atlas(api:any){
  $('plus').onclick=()=>scaleBy(1.5);$('minus').onclick=()=>scaleBy(1/1.5);$('fit').onclick=fit
  q.oninput=results;q.onfocus=results
  q.onkeydown=e=>{if(e.key==='Enter')($('results').firstElementChild as HTMLElement)?.click()}
- audit.onchange=filter.onchange=()=>{if(document.activeElement===filter)audit.checked=true;inspect(selected)}
+ audit.onchange=()=>{inspect(selected);if(!selected)results()}
+ filter.onchange=()=>{audit.checked=true;inspect(null);results()}
  $('jump').onclick=()=>{
   if(!selected)return
   const goal=destination(selected)

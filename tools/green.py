@@ -21,6 +21,8 @@ def north_area():
     data=load(root/'data/area/north.geojson')
     feature=data.get('geometry',data)
     return sh.Polygon([xy(*p) for p in feature['coordinates'][0]])
+def district_area():
+    return sh.Polygon([xy(*p) for p in load(root/'data/area/district.geojson')['geometry']['coordinates'][0]])
 def stable_id(t,r,c):
     # Stable across crop expansion. Old IDs refer to the previous pixel-space
     # origin in EPSG:3857. N and W encode negative rows and columns.
@@ -154,16 +156,20 @@ def make():
             continue
         h=int(chm[r,c])
         data['trees'].append(dict(id=stable_id(transform,int(r),int(c)),source='CHMv2',zone='core' if core[i] else 'context',date=dates[i],estimated=True,p=[round(p.x,3),round(p.y,3)],height=h,crown=round(float(radius[i]),2),radius=round(min(.26,.015*h),3),error=None))
-    stats=dict(core_m2=round(area.area,1),osm_points_core=sum(b['zone']=='core' and not b['estimated'] for b in data['trees']),independent_trunks_confirmed=0,estimated_core=int(np.sum(valid&core)),estimated_context=int(np.sum(valid&~core)),shrubs=len(data['shrubs']),hedge_m=sum(b['coreLength'] for b in data['hedges']),tree_row_m=sum(b['coreLength'] for b in data['rows']),forest_approx_m2=0,procedural=0,rejected_core=dict(Counter(x[-1] for x in excluded)),conflicts=conflicts,dated_field_survey_m2=0,control_n=0,median_m=None,p95_m=None,clearance_m=margins)
+    stats=dict(core_m2=round(area.area,1),osm_points_core=sum(b['zone']=='core' and not b['estimated'] for b in data['trees']),independent_trunks_confirmed=0,estimated_core=int(np.sum(valid&core)),estimated_context=int(np.sum(valid&~core)),shrubs=len(data['shrubs']),hedge_m=round(sum(b['coreLength'] for b in data['hedges']),2),tree_row_m=round(sum(b['coreLength'] for b in data['rows']),2),forest_approx_m2=0,procedural=0,rejected_core=dict(Counter(x[-1] for x in excluded)),conflicts=conflicts,dated_field_survey_m2=0,control_n=0,median_m=None,p95_m=None,clearance_m=margins)
     north=north_area()
+    previous=original.union(north).union(district_area())
+    roots=sh.points([t['p'] for t in data['trees']])
     def totals(region):
-        listed=[t for t in data['trees'] if region.intersects(sh.Point(*t['p']))]
+        sh.prepare(region)
+        listed=[data['trees'][i] for i in np.flatnonzero(sh.intersects(region,roots))]
         return dict(m2=round(region.area,1),osm=sum(not t['estimated'] for t in listed),
                     candidates=sum(t['estimated'] for t in listed),all=len(listed),
                     acquisitions=dict(Counter(t['date'] for t in listed if t['estimated'])))
     stats['zones']={k:totals(g) for k,g in dict(original=original,north=north,
         overlap=north.intersection(original),added=area.difference(original),
-        extension=area.difference(north.union(original)),
+        extension=previous.difference(north.union(original)),
+        prior_district=previous,east=area.difference(previous),
         combined=area,with_context=scope).items()}
     stats['osm_snapshot']=load(raw/'osm.json')['osm3s']['timestamp_osm_base']
     stats['excluded_by_source']=dict(Counter(r for r in reasons if r))
@@ -171,5 +177,5 @@ def make():
     save(dest/'green.json',data)
     save(rep/'green-audit.json',stats)
     save(rep/'green-excluded.json',dict(fields=['row','col','x','z','reason'],candidates=excluded))
-    print(stats,flush=True)
+    print({k:v for k,v in stats.items() if k!='conflicts'},flush=True)
 if __name__=='__main__': make()
