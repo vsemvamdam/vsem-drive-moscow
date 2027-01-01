@@ -1,16 +1,16 @@
 {
   "host": "https://vsemvamdam.github.io/vsem-drive-moscow/",
-  "test": "https://github.com/vsemvamdam/vsem-drive-moscow/actions/runs/53086594484",
-  "commit": "99b915d8c6a585c25b1d8fc43b3cfaec6e8ec13e",
+  "test": "https://github.com/vsemvamdam/vsem-drive-moscow/actions/runs/53090961215",
+  "commit": "88ab11f01724293552b8e88f19851e5e74d75d44",
   "browser": "Chrome, Linux, SwiftShader, PAGES_SOFTWARE=1",
   "pass": true,
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 21897,
+  "readyMs": 27508,
   "drivenMetres": 5.004838537861787,
   "build": [
-    "/vsem-drive-moscow/assets/index-CTIUkYKd.js"
+    "/vsem-drive-moscow/assets/index-J0nSz9e-.js"
   ],
   "render": [
     1100,
@@ -34,6 +34,17 @@
     "kuus-7-2",
     "zhiv-medical",
     "len-77-3",
+    "kar-8-entry",
+    "kar-8s3",
+    "kar-13-s",
+    "birnext-31",
+    "peski-21-1",
+    "lennext-52",
+    "rn-14",
+    "rn-2",
+    "ras-cafe",
+    "ryb-18",
+    "pes2-3",
     "vol-cheb",
     "vasil-5",
     "south-28",
@@ -41,10 +52,10 @@
     "vasil-mall",
     "arcade"
   ],
-  "survey": 183,
+  "survey": 326,
   "shopfronts": [
-    680,
+    543,
     24,
-    394
+    590
   ]
 }
