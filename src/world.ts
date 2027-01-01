@@ -5,6 +5,9 @@ export type Pose={x:number,z:number,y:number,a:number}
 // grass at the site. Keep the source geometry available for a future recheck.
 export const disputed='w48673226'
 export const roadside2026=[
+ {id:'aviation-1',p:[-1036.6,-4004.2] as P,height:6.1,radius:.12,crown:2.64,estimated:true},
+ {id:'aviation-2',p:[-1031.3,-4004.4] as P,height:6.6,radius:.12,crown:2.9,estimated:true},
+ {id:'aviation-3',p:[-1025.7,-4004.8] as P,height:6.3,radius:.11,crown:2.5,estimated:true},
  {id:'berzarina-west',p:[593.1,-1716.5] as P,height:7.5,radius:.12,crown:3.01,estimated:true},
  {id:'berzarina-east',p:[596.7,-1716.9] as P,height:6.1,radius:.11,crown:2.4,estimated:true}
 ]
@@ -62,7 +65,13 @@ class Index {
  get(x:number,z:number){return this.db.get(key(x,z))||empty}
 }
 export const gate=(b:any)=>['gate','lift_gate','swing_gate','chain'].includes(b.kind)
-export const accessible=(r:any,strict:boolean)=>r.drive&&!r.restrictedZone&&!['no','private','military','emergency','permit'].includes(r.access)&&!(strict&&['customers','delivery','agricultural'].includes(r.access))
+// Confirmed residential drives inside the two arches at 79 s1. Only the
+// fictional free-exploration mode opens this loop. Keep OSM access unchanged.
+const aviationLoop=new Set(['w1173763912','w1174404717','w1173763925','w1173763923','w1174404706'])
+export const accessible=(r:any,strict:boolean)=>r.drive&&!r.restrictedZone&&
+ !['no','military','emergency','permit'].includes(r.access)&&
+ (r.access!=='private'||!strict&&aviationLoop.has(r.id))&&
+ !(strict&&['customers','delivery','agricultural'].includes(r.access))
 export class World {
  ground:(x:number,z:number)=>number
  data:any

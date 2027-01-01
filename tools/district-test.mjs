@@ -53,7 +53,7 @@ try{
  await key('h')
  await take('market')
  assert(Math.abs(result.frames.market.pos.x-623.326)<.02)
- for(const id of ['school','towers','terraces','garages','crossing','turn','panels','court']){
+ for(const id of ['school','towers','terraces','garages','crossing','arcade','gate','oriel','turn','panels','court']){
   await p.evaluate(id=>drive.observe(drive.data.survey.views.find(v=>v.id===id)),id)
   await take(id)
  }

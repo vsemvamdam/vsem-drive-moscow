@@ -1,10 +1,10 @@
 {
   "year": 2026,
   "buildings": 5143,
-  "views": 20,
-  "partial": 23,
+  "views": 24,
+  "partial": 26,
   "full": 0,
-  "unchecked": 5120,
+  "unchecked": 5117,
   "withoutPathView": 1057,
   "segments": 54993,
   "withLineOfSight": 31918,

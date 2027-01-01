@@ -46,4 +46,21 @@ for(const strict of [false,true]){
  }
 }
 assert(report.cases.every(r=>r.metres>0&&r.nodes>1))
+report.arches=[]
+for(const gate of data.barriers.filter(b=>['n1426167589','n10912501915'].includes(b.id))){
+ const [x,z]=gate.pts[0],dx=Math.abs(gate.dx),dz=Math.abs(gate.dz)
+ for(const strict of [false,true]){
+  world.strict=strict
+  const start={x:x-8*dx,z:z-8*dz,a:Math.atan2(dx,-dz),y:0}
+  start.y=world.sample(start.x,start.z,world.ground(start.x,start.z)).y
+  const car=new Car(world,{...start})
+  for(let i=0;i<332&&!car.block;i++)car.tick(1,0,false)
+  const distance=dist([car.p.x,car.p.z],[start.x,start.z])
+  if(strict)assert(car.block.includes(gate.id)&&distance<8)
+  else assert(!car.block&&!car.grass&&distance>16)
+  report.arches.push({id:gate.id,strict,drivenM:+distance.toFixed(2),block:car.block||null})
+ }
+}
+
+assert.equal(report.arches.length,4)
 writeFileSync('reports/district/routes.json',JSON.stringify(report,null,2)+'\n')

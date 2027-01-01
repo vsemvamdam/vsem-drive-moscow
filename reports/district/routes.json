@@ -278,5 +278,31 @@
       "outside": 7,
       "maxNodeOffset": 27.6
     }
+  ],
+  "arches": [
+    {
+      "id": "n1426167589",
+      "strict": false,
+      "drivenM": 16.53,
+      "block": null
+    },
+    {
+      "id": "n1426167589",
+      "strict": true,
+      "drivenM": 5.53,
+      "block": "Препятствие n1426167589"
+    },
+    {
+      "id": "n10912501915",
+      "strict": false,
+      "drivenM": 16.53,
+      "block": null
+    },
+    {
+      "id": "n10912501915",
+      "strict": true,
+      "drivenM": 5.53,
+      "block": "Препятствие n10912501915"
+    }
   ]
 }

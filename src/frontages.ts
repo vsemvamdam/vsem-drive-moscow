@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {aviation} from './aviation.ts'
 import {planarReflection} from './river.ts'
 import {landscapePainting,murals} from './mural.ts'
 
@@ -90,6 +91,7 @@ export function streetDetails(scene:T.Scene,buildings:Elevation[],ground:Ground)
    }
  }
  shrubs.castShadow=shrubs.receiveShadow=true;group.add(shrubs)
+ const north=aviation()
  const face=new T.Plane()
  const mirror=planarReflection(scene,face)
  const retail=windowMat.clone()
@@ -115,7 +117,7 @@ export function streetDetails(scene:T.Scene,buildings:Elevation[],ground:Ground)
      #include <opaque_fragment>`)
  }
  const muralMaterials= murals.map((_,i)=>new T.MeshStandardMaterial({map:landscapePainting(i),roughness:.95}))
- function span(id:string,start:number,stop:number,kind:'main'|'link'|'podium'|'dark'|'wall'|'shop'|'rear'|'butcher'|'grocer'|'school'|'annex'|'depots'){
+ function span(id:string,start:number,stop:number,kind:'main'|'link'|'podium'|'dark'|'wall'|'shop'|'rear'|'butcher'|'grocer'|'school'|'annex'|'depots'|'arcade'|'gatehouse'){
   const b=byId.get(id)
   if(!b||!b.ring[start]||!b.ring[stop])return
   const a=b.ring[start],end=b.ring[stop]
@@ -162,7 +164,17 @@ export function streetDetails(scene:T.Scene,buildings:Elevation[],ground:Ground)
    geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(ind);geo.computeVertexNormals()
    const m=new T.Mesh(geo,sidewalk);m.receiveShadow=true;plane.add(m)
   }
-  if(kind==='wall'){
+  if(kind==='gatehouse'){
+    plane.translateX(size*.5)
+    north.gate(plane,solid)
+  }else if(kind==='arcade'){
+    const n=id==='w112957611'?5:3
+    for(let i=0;i<n;i++){
+      const u=size*(i+.5)/n,lo=Math.min(-1,ground(...at(u,0))-y-.65)
+      solid(u,lo/2,-.135,size/n,-lo,.24,'#754536')
+    }
+    north.face(plane,size,height,solid,n)
+  }else if(kind==='wall'){
    // The bottom follows the slope and the top steps with each concrete section.
    const count=Math.ceil(size/3.1)
    for(let i=0;i<count;i++){
@@ -360,7 +372,7 @@ export function streetDetails(scene:T.Scene,buildings:Elevation[],ground:Ground)
       plane.updateWorldMatrix(true,false)
       mirror.surfaces.push(mesh)
     }
-    mesh.receiveShadow=true;mesh.castShadow=mat===stone;plane.add(mesh)
+    mesh.receiveShadow=true;mesh.castShadow=mat===stone||kind==='arcade'||kind==='gatehouse';plane.add(mesh)
   }
  }
  span('r17738093',11,3,'main')
@@ -373,6 +385,9 @@ export function streetDetails(scene:T.Scene,buildings:Elevation[],ground:Ground)
  span('r14388344',9,8,'rear')
  span('w301874546',5,4,'shop')
  span('w301874546',3,2,'shop')
+ span('r15878920',3,2,'gatehouse')
+ span('w112957611',1,0,'arcade')
+ span('w112957597',1,0,'arcade')
  span('w1463787916',3,2,'depots')
  span('w301874547',0,7,'butcher')
  span('w301874547',6,5,'grocer')
@@ -387,6 +402,7 @@ export function streetDetails(scene:T.Scene,buildings:Elevation[],ground:Ground)
   reflect:mirror.update,
   specific:(b:Elevation,x:number,z:number)=>fronts.has(b.id)&&fronts.get(b.id)!.has(b.ring.findIndex(p=>p[0]===x&&p[1]===z)),
   update:(evening:boolean)=>{
+   north.bulb.emissive.setRGB(evening?2.65:.12,evening?1.71:.09,evening?.67:.045)
    late.value=+evening
    nightGlass.emissive.setRGB(evening?1.65:0,evening?.86:0,evening?.34:0)
    signage.emissive.setScalar(evening?2.15:.32)

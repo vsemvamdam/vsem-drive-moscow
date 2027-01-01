@@ -10,6 +10,7 @@ type Building={id:string,parent:string,ring:P[],holes:P[][],kind:string,house:st
   series:string,color:string,roof:string,roofColor:string,roofH:number,zone:string}
 type Style={wall:string,frame:string,w:number,h:number,pitch:number,brick?:boolean,panel?:boolean,band?:string,loggia?:boolean}
 const styles:Record<string,Style>={
+  sails:{wall:'#c98e69',frame:'#316071',w:.58,h:.7,pitch:2.78,brick:true,band:'#a55536'},
   ochre:{wall:'#d9b77f',frame:'#f9f4e8',w:.49,h:.54,pitch:3.06,brick:true,loggia:true},
   limestone:{wall:'#e2cbaa',frame:'#443c36',w:.53,h:.71,pitch:2.71},
   apricot:{wall:'#da9873',frame:'#faf4e7',w:.5,h:.57,pitch:3.1,loggia:true,brick:true},
@@ -39,11 +40,13 @@ const styles:Record<string,Style>={
 const river=new Set(['r6574622','r6552080','r6575532','r6566123','r6575531','r6578046'])
 const towers=new Set(['r10017968','r10017969','r10017970','r14468987'])
 const surveyed:Record<string,string>={
+  w38027550:'sails',w1181094174:'sails',r15878922:'sails',
   w48673236:'ochre',w48673239:'ochre',w737356421:'limestone',w737356422:'limestone',
   w737356423:'limestone',r14388781:'limestone',r18971596:'ivory',
   w27528620:'panel',w27528621:'panel',w27541252:'apricot',w27541251:'recess',w425286979:'panel'
 }
 const tones:Record<string,string>={
+  w38027550:'#d0a17c;#bb6547;#efdabd',w1181094174:'#c96a46;#d99066',r15878922:'#eed5b9;#bb6041',
   r18971596:'#6d5144;#f8f4ed',r18902758:'#36373c;#f7f5f1',
   w27528620:'#a9a9a7',w27528621:'#f0eeeb;#903932',w27541252:'#e19a78;#ab5338;#f7eedc',
   w27541251:'#e0d0b7',w425286979:'#e0dfda'
@@ -381,6 +384,9 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
   const shared=new Map<string,T.Material>()
   const groups=new Map<number,Building[]>()
   for(const b of data.buildings as Building[]){
+    // The gatehouse keeps its road passages and is detailed separately.
+    // The main 79A tower has a coincident OSM part. Use the explicit height.
+    if(b.parent==='r15878920'||b.id==='w1181094174')continue
     const id=Math.floor(b.origin[0]/512)*1000+Math.floor(b.origin[1]/512)
     if(!groups.has(id))groups.set(id,[])
     groups.get(id)!.push(b)
@@ -400,6 +406,13 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
     const m=walls.get(key)!,s=styles[key],end=f.length,pitch=end/n,rise=(high-low)/floors
     const coatColors=tones[b.parent]||b.color
     const swatches=coatColors?coatColors.split(';').map(tint):[]
+    if(key==='sails'&&floors>10){
+      for(let j=6;j<floors;j+=6){
+        const y=low+rise*j
+        strip(batch,f,0,end,y+.173,y-.23,'#b36541',.38)
+        strip(batch,f,0,end,y+.222,y+.174,'#ebc38d',.41)
+      }
+    }
     if(key==='limestone'||b.parent==='r18902758'){
       const ivory=key==='limestone'
       for(let j=ivory?2:4;j<=floors;j+=ivory?2:4){
@@ -529,6 +542,19 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
           const mid=at(f,end/2,0),x=Math.floor(mid[0]/size),z=Math.floor(mid[2]/size),id=x+'_'+z
           if(!cells.has(id))cells.set(id,{x:(x+.5)*size,z:(z+.5)*size,items:[]})
           cells.get(id)!.items.push({f,lo:plinth,n,floors,rise:(eave-plinth)/floors,style:key,doors:ds.map(v=>v.d)})
+        }
+        if(b.id==='r15878925'&&end>7){
+          const podium=groundY+13.4,cols=Math.max(2,Math.round(end/4.67)),step=end/cols
+          strip(batch,f,0,end,podium,plinth,'#ad5239',.16)
+          strip(batch,f,0,end,plinth+2.75,plinth,'#5d4443',.195)
+          strip(batch,f,0,end,podium,podium-.3,'#9c4a36',.57)
+          for(let i=0;i<cols;i++){
+            const u=(i+.5)*step,w=step*.225
+            strip(batch,f,u-w,u+w,podium-1.66,plinth+.5,'#275063',.21)
+            for(const v of [-1,0,1])strip(batch,f,u+v*w-.051,u+v*w+.051,podium-1.66,plinth+.5,'#198391',.23)
+            for(const y of [2.8,5.6,8.7])strip(batch,f,u-w,u+w,plinth+y+.08,plinth+y-.14,'#147682',.25)
+            strip(batch,f,u-step*.5,u-step*.5+.51,podium,plinth+2.75,'#b75e43',.48)
+          }
         }
         if(key==='campus'&&end>7){
           for(let i=1;i<n;i++)block(batch,f,i*end/n,(plinth+eave)*.5,.33,eave-plinth,.42,'#d4c29b')

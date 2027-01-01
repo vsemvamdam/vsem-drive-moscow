@@ -62,7 +62,13 @@ try{
   result.places.push(id)
  }
  result.survey=await p.evaluate(()=>drive.data.survey.stats.partial)
- assert(result.survey>=22)
+ assert(result.survey>=26)
+ await p.evaluate(()=>document.querySelector('#view-arcade').click())
+ await p.waitForFunction(()=>drive.mode==='fly'&&Math.abs(drive.pos().x+1083.258)<.1)
+ await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))))
+ assert.equal(await p.evaluate(()=>drive.renderer.getContext().getError()),0)
+ result.places.push('arcade')
+ await p.keyboard.press('f')
  const select=async()=>{
   await p.keyboard.press('m');await p.fill('#query','48 корпус 2')
   await p.locator('#results button').filter({hasText:'Карамышевская набережная, 48 к2'}).first().click()
