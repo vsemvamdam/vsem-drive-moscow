@@ -2,8 +2,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17232b"><title>VSEM Drive · Москва — Хорошёво-Мнёвники, Щукино и Сокол</title>
 <link rel="icon" href="./v.svg">
-  <script type="module" crossorigin src="./assets/index-ZeHl_jRi.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Chb91LMg.css">
+  <script type="module" crossorigin src="./assets/index-CfSzF1R2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-f2Nc8uET.css">
 </head><body>
 <div id="stage"></div>
 <div id="hud">
@@ -20,6 +20,10 @@
 <button id="view-mural" class="quick">Щукино · стена с росписью <kbd>G</kbd></button>
 <button id="view-sokol" class="quick">Сокол · Волоколамское шоссе <kbd>K</kbd></button>
 <button id="view-shchukino" class="quick">Щукинская · за руль</button>
+<button id="view-khodynka" class="quick">Ходынский бульвар</button>
+<button id="view-grizodubova" class="quick">Улица Гризодубовой</button>
+<button id="view-begovaya" class="quick">Хорошёвское шоссе · Беговая</button>
+<button id="view-aviation" class="quick">Авиационная улица</button>
 <button id="north" class="quick">Север · Маршала Тухачевского <kbd>N</kbd></button>
 <button id="cross" class="quick">Через проспект на Живописную</button>
 <button id="demo" class="quick">Заезд во двор 48 к2</button>
@@ -36,8 +40,8 @@
 <aside id="searchbox"><div class="row"><img src="./v.svg" width="30" height="30"><h2>Карта района</h2><button id="close" aria-label="Закрыть">×</button></div>
 <input id="query" placeholder="Улица, дом, корпус или двор" autocomplete="off" spellcheck="false">
 <div id="results"></div>
-<div class="row check"><label><input id="audit" type="checkbox"> Проверка</label><select id="filter"><option value="all">Все объекты</option><option value="house">Дома</option><option value="yard">Дворы</option><option value="tree">Зелень</option></select></div>
-<div id="info"></div><div id="actions" hidden><button id="route">Путь</button><button id="jump">Переместиться</button></div>
+<div class="row check"><label><input id="audit" type="checkbox"> Проверка</label><select id="filter"><option value="all">Все объекты</option><option value="survey">Панорамы 2026</option><option value="house">Дома</option><option value="yard">Дворы</option><option value="tree">Зелень</option></select></div>
+<div id="info"></div><div id="sight"></div><div id="actions" hidden><button id="route">Путь</button><button id="jump">Переместиться</button></div>
 <div id="edit" hidden><button id="move">Позиция</button><button id="shape">Контур</button><button id="undo">Сброс</button></div>
 <div id="status"></div></aside>
 <div id="zoom"><button id="plus">+</button><button id="minus">−</button><button id="fit" title="Весь район">⤢</button></div>
