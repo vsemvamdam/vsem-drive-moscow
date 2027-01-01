@@ -58,6 +58,7 @@ npm.cmd start
 ```powershell
 npm.cmd test
 node tools/district-test.mjs
+node tools/district-routes.mjs
 node tools/check-north.mjs
 node tools/north-cross.mjs
 node tools/pages-test.mjs

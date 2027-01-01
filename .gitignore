@@ -21,6 +21,7 @@ reports/*
 reports/district/*
 !reports/district/*.jpg
 !reports/district/checks.json
+!reports/district/routes.json
 !reports/north.md
 !reports/north-map.png
 !reports/north-cross.json
