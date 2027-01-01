@@ -17,6 +17,8 @@ export function streetEdges(edges:any[]){
  return edges.map(b=>{
    // Granite parapets around the metro stairs between the two shopping centres.
    if(b.kind==='wall'&&/^w(46019636[689]|46019637[012]|14281663(6[5-9]|7[0-4]))$/.test(b.id))return {...b,height:.76,style:'granite'}
+   // Невысокие парапеты лестницы и борта вдоль открытого въезда в тоннель.
+   if(['w725350096','w1427792840','w1427792841','w189893268','w762096406'].includes(b.id))return {...b,height:.87,style:'granite'}
    if(b.id==='w1376132572')return {...b,height:5.4}
    if(['w1081401328','w1081401329','w114449204'].includes(b.id))return {...b,kind:'fence',height:1.45}
    return b

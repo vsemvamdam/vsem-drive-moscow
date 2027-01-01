@@ -137,7 +137,7 @@ async function main(){
    toast(name+(camera?' · F за руль':''),2300)
  }
  for(const id of Object.keys(views) as (keyof typeof views)[])$('view-'+id).onclick=()=>visit(id)
- for(const id of ['arcade','avenue','opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3','field16-metro','field19-biryuzova','avi-67','bir-30-28'])$('view-'+id).onclick=()=>{
+ for(const id of ['arcade','avenue','vol-cheb','vasil-5','south-28','khor-88','vasil-mall','opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3','field16-metro','field19-biryuzova','avi-67','bir-30-28'])$('view-'+id).onclick=()=>{
    $('settings').hidden=true
    observe(survey.views.find((v:any)=>v.id===id))
  }

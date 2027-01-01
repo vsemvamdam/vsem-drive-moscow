@@ -5,7 +5,7 @@ permissions:
 jobs:
   pages:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       SITE: https://vsemvamdam.github.io/vsem-drive-moscow/
     steps:

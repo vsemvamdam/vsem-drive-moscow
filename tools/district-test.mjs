@@ -65,7 +65,7 @@ try{
  for(const id of ['school','towers','terraces','garages','crossing','arcade','gate','oriel','turn','panels','court','avenue',...await p.evaluate(()=>drive.data.survey.views.filter(v=>v.id.includes('-')).map(v=>v.id))]){
   await p.evaluate(id=>drive.observe(drive.data.survey.views.find(v=>v.id===id)),id)
   await take(id)
-  if(['opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','kuus-7-2'].includes(id)){
+  if(['opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','kuus-7-2','vol-cheb','vasil-5','south-28','khor-88','vasil-mall'].includes(id)){
    await key('l');await take(id+'-night');await key('l')
   }
   if(id==='avenue'){
@@ -77,9 +77,9 @@ try{
        years:d.survey.stats.byYear,retail:d.retail.length}
     })
     assert.equal(result.shopfronts.osmSigns,result.shopfronts.retail)
-    assert(result.shopfronts.avenue.signs>=24&&result.shopfronts.osmSigns>=790)
-    assert(result.shopfronts.streetSigns>=260)
-    assert(result.shopfronts.streetSigns+result.shopfronts.osmSigns+result.shopfronts.avenue.signs>=1080)
+    assert(result.shopfronts.avenue.signs>=24&&result.shopfronts.osmSigns>=680)
+    assert(result.shopfronts.streetSigns>=394)
+    assert(result.shopfronts.streetSigns+result.shopfronts.osmSigns+result.shopfronts.avenue.signs>=1098)
     await p.evaluate(()=>document.querySelector('#retail').click())
     await p.waitForFunction(()=>drive.scene.children.every(o=>o.name!=='Витрины · OSM'||!o.visible))
     await p.evaluate(()=>document.querySelector('#retail').click())

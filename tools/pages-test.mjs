@@ -62,10 +62,10 @@ try{
   result.places.push(id)
  }
  result.survey=await p.evaluate(()=>drive.data.survey.stats.partial)
- assert(result.survey>=115)
+ assert(result.survey>=183)
  result.shopfronts=await p.evaluate(()=>[drive.scene.userData.osmSigns,drive.scene.userData.avenue.signs,drive.scene.userData.streetSigns])
- assert(result.shopfronts[0]>=790&&result.shopfronts[1]>=24&&result.shopfronts[2]>=260)
- assert(result.shopfronts.reduce((a,b)=>a+b,0)>=1080)
+ assert(result.shopfronts[0]>=680&&result.shopfronts[1]>=24&&result.shopfronts[2]>=394)
+ assert(result.shopfronts.reduce((a,b)=>a+b,0)>=1098)
  await p.evaluate(()=>document.querySelector('#view-avenue').click())
  await p.waitForFunction(()=>drive.mode==='fly'&&Math.abs(drive.pos().x-1093.397)<.1)
  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))
@@ -76,7 +76,7 @@ try{
  await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))))
  assert.equal(await p.evaluate(()=>drive.renderer.getContext().getError()),0)
  result.places.push('field16-metro')
- for(const id of ['opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3']){
+ for(const id of ['opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3','vol-cheb','vasil-5','south-28','khor-88','vasil-mall']){
   await p.evaluate(id=>document.getElementById('view-'+id).click(),id)
   await p.waitForFunction(id=>{
    const target=drive.data.survey.views.find(v=>v.id===id).p

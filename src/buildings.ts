@@ -665,9 +665,23 @@ function church(g:Batch,b:Building,base:number){
     }
     drum(a,d,y+1.65*r,r*.85,r*.85,.22*r,ivory)
     const profile=[.71,.93,1,.93,.71,.34,.09,0]
-    for(let i=0;i<profile.length-1;i++)drum(a,d,y+(1.85+i*.26)*r,profile[i]*r,profile[i+1]*r,r*.26,copper)
+    for(let i=0;i<profile.length-1;i++)drum(a,d,y+(1.85+i*.26)*r,profile[i]*r,profile[i+1]*r,r*.26,b.id==='w903837722'?gold:copper)
     drum(a,d,y+3.52*r,.06,.06,1.2*r,gold,8)
     block(g,main,a,base+y+4.32*r,.67*r,.09,d+.047,gold,d-.047)
+  }
+  if(b.id==='w903837722'){
+    // Храм на Авиационной. Одна глава над крещатым сводом.
+    const f={x:cx,z:cz,dx:.9985,dz:-.056,length:20}
+    for(let i=0;i<20;i++){
+      const x=(i-9.5)*.72
+      const y=6.44+Math.sqrt(7.2**2-x*x)*.92
+      block(g,f,x,base+(y+6.21)/2,.735,y-6.21,7.99,ivory,-7.99)
+      block(g,f,x,base+y,.76,.24,7.73,'#434954',-7.73)
+      block(g,f,0,base+(y+6.21)/2,18.32,y-6.21,x+.37,ivory,x-.37)
+      block(g,f,0,base+y+.04,17.92,.29,x+.38,'#434954',x-.38)
+    }
+    dome(-4.76,.04,12.13,2.87)
+    return
   }
   for(const lateral of [-6.4,0,6.4]){
     const k=lateral===0?1:.55,y=lateral===0?11.9:9.4

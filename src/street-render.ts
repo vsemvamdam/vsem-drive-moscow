@@ -121,13 +121,18 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
  const kit:Tools={
   box:(x,z,y,...args)=>block(x,z,ground(x,z)+y,...args),
   sign:(x,z,y,...args)=>plaque(x,z,ground(x,z)+y,...args),
-  span(id,start,end,draw){
+  span(id,start,end,draw,followGrade=false){
    const b=byId.get(id)
    if(!b?.ring[start]||!b.ring[end])return
    const [x,z]=b.ring[start],dx=b.ring[end][0]-x,dz=b.ring[end][1]-z,L=Math.hypot(dx,dz)
    if(L<.05)return
    const a=-Math.atan2(dz,dx),base=ground(b.origin[0],b.origin[1])
-   const pos=(u:number,y:number,d:number):[number,number,number]=>[x+(dx*u-dz*d)/L,z+(dz*u+dx*d)/L,base+y]
+   // Sample the paving along the wall. Leave the roof on the building datum.
+   const pos=(u:number,y:number,d:number):[number,number,number]=>{
+    const sx=x+dx*u/L,sz=z+dz*u/L
+    const slope=followGrade&&y<9?ground(sx-dz*1.4/L,sz+dx*1.4/L)-base:0
+    return [sx-dz*d/L,sz+dx*d/L,base+y+slope*Math.min(1,(9-y)/4)]
+   }
    draw(L,b.height,(u,y,d,w,h,t,c,r,da=0)=>block(...pos(u,y,d),w,h,t,a+da,c,r),
      (u,y,d,w,h,name,bg,fg)=>{
       if(!estimated&&/[а-яa-zё]{2}/i.test(name)){
@@ -142,10 +147,13 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
   for(const s of streets)s.detail?.(kit)
  }else{
   const reserved=new Set([mallId,...Object.keys(observedFacades),...data.survey.views.flatMap((v:any)=>Object.keys(v.houses))])
+  // Keep map-only shops switchable on streets where the shopfront was obscured.
+  const unseen=Object.assign({},...streets.map(s=>s.estimatedRetail??{}))
   const rendered=[]
   for(const t of data.retail){
    const b=byId.get(t.building)
-   if(!b||reserved.has(b.parent)||reserved.has(b.id)||b.base>0)continue
+   if(!b||b.base>0)continue
+   if((reserved.has(b.parent)||reserved.has(b.id))&&!unseen[b.id]?.includes(t.edge))continue
    const {u,width:w,edge:e}=t
    kit.span(t.building,e,(e+b.ring.length-1)%b.ring.length,(l,height,put,label)=>{
     const [x,z]=b.ring[e],q=b.ring[(e+b.ring.length-1)%b.ring.length]
