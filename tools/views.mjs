@@ -6,7 +6,7 @@ mkdirSync(dir,{recursive:true})
 const trials=load('reports/trials.json'),{yards}=load('public/data/yards.json'),{buildings}=load('public/data/buildings.json')
 const shots=[],dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),angle=(p,q)=>Math.atan2(q[0]-p[0],p[1]-q[1])
 function view(id,name,p,q,tilt=.12,extra={}){shots.push({id,name,x:p[0],z:p[1],a:typeof q==='number'?q:angle(p,q),tilt,strict:false,comparison:'Нет геопривязанного эталона с совпадающей камерой',...extra})}
-view('top','Основной полигон с окружением',[16,-752],0,-Math.PI/2,{y:2460})
+view('top','Основной полигон с окружением',[811,-1846],0,-Math.PI/2,{y:1640,fov:118})
 const landmarks=[
  ['Карамышевский пр., 7',[-795,-539],[-738,-465]],
  ['Троицкий храм с набережной',[-500.496,-334.799],[-550,-305]],
@@ -60,7 +60,7 @@ try{
  const errors=[]
  p.on('pageerror',e=>errors.push(String(e)))
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,256))})
- await p.goto('http://127.0.0.1:47831/')
+ await p.goto('http://127.0.0.1:47831/?day')
  await p.waitForFunction(()=>!!window.drive?.scene)
  await p.keyboard.press('h')
  await p.waitForTimeout(600)
@@ -71,17 +71,18 @@ try{
   if(select.length&&!select.includes(shot.id)&&old.find(f=>f.id===shot.id)){Object.assign(shot,old.find(f=>f.id===shot.id));continue}
   const pose=await p.evaluate(async s=>{
    const d=window.drive
+   d.cam.fov=s.fov??65;d.cam.updateProjectionMatrix()
    d.manual=true
    if(d.w.strict!==s.strict)d.strict(s.strict)
    const base=d.w.ground(s.x,s.z)
    const y=s.y??base+1.69
    d.look({x:s.x,z:s.z,y,a:s.a},s.tilt)
    for(let i=0;i<6;i++)await new Promise(done=>requestAnimationFrame(done))
-   const coll=d.w.hit(s.x,s.z,base,.1,true)
+   const coll=s.id==='top'?null:d.w.hit(s.x,s.z,base,.1,true)
    return {y,base,camera:d.cam.position.toArray(),coll}
   },shot)
   Object.assign(shot,pose)
-  if(shot.coll)console.log('near',shot.id,shot.coll)
+  if(shot.coll)console.log('near',shot.id,String(shot.coll).slice(0,85))
   await p.screenshot({path:dir+shot.id+'.jpg',type:'jpeg',quality:91})
   if(shots.indexOf(shot)%15===0)console.log(shot.id)
  }

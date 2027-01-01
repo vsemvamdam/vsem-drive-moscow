@@ -65,6 +65,8 @@ node tools/pages-test.mjs
 node tools/performance.mjs
 ```
 
+Для локальной галереи нужны траектории поездок. `node tools/trials.mjs` сохраняет их в `reports/tracks`. При запущенной игре выполните `node tools/views.mjs`, затем `node tools/views-gallery.mjs`. Откройте `reports/views/index.html` и введите улицу или номер двора в поиске.
+
 ## Размещение сайта
 
 Ветка `gh-pages` содержит статические файлы из корня `dist`, включая `.nojekyll`. В GitHub Pages выбран источник `gh-pages` и папка `/`. Сборка использует относительные пути. Её можно разместить в подкаталоге статического сервера с поддержкой JavaScript и Web Workers. Отдельный сервер для записи правок сайту не нужен.
