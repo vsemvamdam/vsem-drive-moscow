@@ -1,0 +1,18 @@
+{
+  "source": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N55_00_E037_00_DEM/Copernicus_DSM_COG_10_N55_00_E037_00_DEM.tif",
+  "checksum": "027a31311fd198c54d08d7f6025835fa34b24c3e08ddc43023b485ee63f21320",
+  "retrieved": "2026-12-31T23:17:52.706875+00:00",
+  "license": "Copernicus DEM GLO-30, see NOTICE.md",
+  "bounds": [
+    -1650,
+    -2620,
+    1670,
+    1100
+  ],
+  "metres": [
+    -0.85,
+    39.62
+  ],
+  "water_m2": 909315,
+  "status": "estimated, filtered DSM, no surveyed road heights"
+}

@@ -1,0 +1,26 @@
+{
+  "source": "https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv",
+  "license": "CDLA-Permissive-2.0",
+  "publication": "2026-11-12",
+  "imagery": "2014–2024 global range, date at site unknown",
+  "tiles": [
+    {
+      "url": "https://bfppub.z5.web.core.windows.net/2026-11-12/global-buildings.geojsonl/RegionName=Russia/quadkey=120132323/part-00145-4b4e6876-7466-49a9-940f-834dab87ccde.c000.csv.gz",
+      "retrieved": "2026-12-31T23:41:28.064501+00:00",
+      "sha256": "44ccc2a2379716b91d4b720510b7541b46ec06ad85cadc2da0e258bb0c78a307"
+    },
+    {
+      "url": "https://bfppub.z5.web.core.windows.net/2026-11-12/global-buildings.geojsonl/RegionName=Russia/quadkey=120310101/part-00035-4b4e6876-7466-49a9-940f-834dab87ccde.c000.csv.gz",
+      "retrieved": "2026-12-31T23:42:14.151247+00:00",
+      "sha256": "1b39cfb09b84aa6642df597aa8f7fc192b6218694236042773807538d65d2068"
+    }
+  ],
+  "total": 694,
+  "independent_shapes": 1279,
+  "summary": {
+    "слабое перекрытие": 339,
+    "нет перекрытия": 132,
+    "перекрытие ≥ 50%": 223
+  },
+  "unmatched": 392
+}

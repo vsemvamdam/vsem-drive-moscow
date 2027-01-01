@@ -1,0 +1,15 @@
+{
+  "host": "local static preview",
+  "pass": true,
+  "errors": [],
+  "failed": [],
+  "writes": [],
+  "build": [
+    "/vsem-drive-moscow/assets/index-yGSktzD-.js"
+  ],
+  "render": [
+    237,
+    8189,
+    0
+  ]
+}

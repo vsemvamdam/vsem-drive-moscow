@@ -1,0 +1,12 @@
+* text=auto
+*.cmd text eol=crlf
+*.js text eol=lf
+*.ts text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.glb binary
+*.bin binary
+*.hdr binary
+*.jpg binary
+*.png binary
+*.webp binary

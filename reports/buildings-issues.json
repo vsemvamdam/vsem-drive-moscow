@@ -1,0 +1,335 @@
+{
+  "summary": {
+    "core": {
+      "outlines": 694,
+      "aboveGround": 693,
+      "addresses": 557,
+      "levels": 660,
+      "entrances": 1118,
+      "volumes": 905,
+      "fullFacadeVerification": 0
+    },
+    "edge": {
+      "outlines": 23,
+      "aboveGround": 23,
+      "addresses": 18,
+      "levels": 20,
+      "entrances": 20,
+      "volumes": 27,
+      "fullFacadeVerification": 0
+    },
+    "context": {
+      "outlines": 292,
+      "aboveGround": 292,
+      "addresses": 200,
+      "levels": 269,
+      "entrances": 176,
+      "volumes": 343,
+      "fullFacadeVerification": 0
+    }
+  },
+  "issues": [
+    [
+      "r6529646",
+      "cannot polygonize",
+      [
+        439059951,
+        439059947
+      ]
+    ],
+    [
+      "r1822777",
+      "isolated part",
+      ""
+    ],
+    [
+      "r6575531",
+      "floor count needs reconciliation",
+      "see buildings-sources.md"
+    ],
+    [
+      "r6575532",
+      "floor count needs reconciliation",
+      "see buildings-sources.md"
+    ],
+    [
+      "r6566123",
+      "floor count needs reconciliation",
+      "see buildings-sources.md"
+    ],
+    [
+      "r7565015",
+      "floor count needs reconciliation",
+      "see buildings-sources.md"
+    ],
+    [
+      "w523731664",
+      "floor count needs reconciliation",
+      "see buildings-sources.md"
+    ],
+    [
+      "r6544957",
+      "overlap with upper section, cap below",
+      "r6544954"
+    ],
+    [
+      "n1353883315",
+      "unmatched entrance",
+      [
+        -256.066,
+        -898.915
+      ]
+    ],
+    [
+      "n1353883354",
+      "unmatched entrance",
+      [
+        -274.406,
+        -904.06
+      ]
+    ],
+    [
+      "n1353883370",
+      "unmatched entrance",
+      [
+        -292.972,
+        -909.283
+      ]
+    ],
+    [
+      "n1353883385",
+      "unmatched entrance",
+      [
+        -312.479,
+        -914.762
+      ]
+    ],
+    [
+      "n4202611787",
+      "unmatched entrance",
+      [
+        597.008,
+        434.944
+      ]
+    ],
+    [
+      "n4202611788",
+      "unmatched entrance",
+      [
+        598.698,
+        446.445
+      ]
+    ],
+    [
+      "n4318031208",
+      "unmatched entrance",
+      [
+        -26.997,
+        -206.543
+      ]
+    ],
+    [
+      "n4339746548",
+      "unmatched entrance",
+      [
+        10.13,
+        458.99
+      ]
+    ],
+    [
+      "n4406169785",
+      "unmatched entrance",
+      [
+        -303.649,
+        -128.405
+      ]
+    ],
+    [
+      "n9959763118",
+      "unmatched entrance",
+      [
+        247.801,
+        -165.165
+      ]
+    ],
+    [
+      "n10793573237",
+      "unmatched entrance",
+      [
+        501.819,
+        -72.287
+      ]
+    ],
+    [
+      "n10793573238",
+      "unmatched entrance",
+      [
+        559.895,
+        -60.838
+      ]
+    ],
+    [
+      "n10793573239",
+      "unmatched entrance",
+      [
+        571.848,
+        18.712
+      ]
+    ],
+    [
+      "n13129073663",
+      "unmatched entrance",
+      [
+        1101.277,
+        -1372.768
+      ]
+    ],
+    [
+      "n13129073665",
+      "unmatched entrance",
+      [
+        1042.162,
+        -1387.071
+      ]
+    ],
+    [
+      "n13129731736",
+      "unmatched entrance",
+      [
+        987.414,
+        -1016.047
+      ]
+    ],
+    [
+      "n13129731771",
+      "unmatched entrance",
+      [
+        1002.305,
+        -1059.161
+      ]
+    ],
+    [
+      "n13129731774",
+      "unmatched entrance",
+      [
+        942.568,
+        -1032.203
+      ]
+    ],
+    [
+      "n13129731775",
+      "unmatched entrance",
+      [
+        955.139,
+        -1075.171
+      ]
+    ],
+    [
+      "n14155464824",
+      "unmatched entrance",
+      [
+        607.779,
+        -1179.488
+      ]
+    ],
+    [
+      "n14155477211",
+      "unmatched entrance",
+      [
+        601.077,
+        -1142.601
+      ]
+    ],
+    [
+      "n14267077667",
+      "unmatched entrance",
+      [
+        371.529,
+        -1258.478
+      ]
+    ],
+    [
+      "n14267077668",
+      "unmatched entrance",
+      [
+        329.12,
+        -1220.108
+      ]
+    ],
+    [
+      "проспект Маршала Жукова, 78",
+      "more than one outline",
+      [
+        "r1392918",
+        "r1392920"
+      ]
+    ],
+    [
+      "улица Генерала Глаголева, 19",
+      "more than one outline",
+      [
+        "r6322372",
+        "r6322373"
+      ]
+    ],
+    [
+      "улица Паршина, 25 к1 с1",
+      "more than one outline",
+      [
+        "w105348489",
+        "w105348491"
+      ]
+    ],
+    [
+      "улица Рогова",
+      "more than one outline",
+      [
+        "w105462131",
+        "w105462148",
+        "w105462161"
+      ]
+    ],
+    [
+      "бульвар Генерала Карбышева, 10 к4",
+      "more than one outline",
+      [
+        "w119917731",
+        "w27527994"
+      ]
+    ],
+    [
+      "улица Маршала Тухачевского, 23 к2",
+      "more than one outline",
+      [
+        "w1327581131",
+        "w27527993"
+      ]
+    ],
+    [
+      "улица Берзарина, 23",
+      "more than one outline",
+      [
+        "w27541251",
+        "w425286979"
+      ]
+    ],
+    [
+      "улица Маршала Тухачевского",
+      "more than one outline",
+      [
+        "w27546317",
+        "w81550271",
+        "w95528212",
+        "w95528253"
+      ]
+    ],
+    [
+      "Живописная улица, 21 к2",
+      "more than one outline",
+      [
+        "w43103499",
+        "w66860782"
+      ]
+    ]
+  ]
+}

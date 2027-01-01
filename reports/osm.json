@@ -1,0 +1,164 @@
+{
+  "source": "https://download.bbbike.org/osm/bbbike/Moscow/Moscow.osm.pbf",
+  "license": "© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright · https://opendatacommons.org/licenses/odbl/1-0/",
+  "attempts": [
+    "https://overpass-api.de/api/interpreter HTTP 406",
+    "https://overpass.private.coffee/api/interpreter HTTP 504"
+  ],
+  "target": "2026-12-31T20:59:59Z",
+  "base": "2026-12-26T00:00:00Z",
+  "download": "2026-12-31T23:17:00+00:00",
+  "observation_date": null,
+  "precision": "Дата базы и время правки объектов не датируют съёмку. Независимая точность координат не установлена.",
+  "input_sha256": "c8b8b668585ec106d4a9246c53f3a36913b08a831467fed97c42d3616bb70389",
+  "input_verified_md5": "45b7593d514fbaa64e75a97f52dbcd7f",
+  "selection_sha256": "1f69ca84c4ed2f40e0a41f6114f27ab7767ed0f8cb3bf1b9724fd6239bbb00b5",
+  "output_sha256": "ed5fee4d6c3a1dc64bf3cf26b67912b45258f6086c71a5e74e5e7adf88bb0b2a",
+  "valid": true,
+  "vertices": 129,
+  "orientation": "CW",
+  "area_m2": 4123756.1099810484,
+  "area_geodesic_m2": 4123756.0852687494,
+  "local_bounds": [
+    -1226.1413565177734,
+    -2187.189978242033,
+    1262.5230357997052,
+    684.7145238488506
+  ],
+  "raw_bbox": [
+    37.4411,
+    55.7644,
+    37.4906,
+    55.7958
+  ],
+  "full_200m_covered": true,
+  "max_roundtrip_m": 2.1683929207659113e-09,
+  "max_distance_distortion_m": 3.5879836559615796e-05,
+  "zero_missing_references": true,
+  "counts": {
+    "node": 64950,
+    "way": 14517,
+    "relation": 1725
+  },
+  "ring_warnings": [
+    6529646
+  ],
+  "landmarks": [
+    {
+      "address": "Карамышевская набережная 15",
+      "id": "way/52450066",
+      "inside": true,
+      "centroid_lonlat": [
+        37.45674676186047,
+        55.77610517754461
+      ],
+      "edit": "2025-09-15T21:45:59Z"
+    },
+    {
+      "address": "улица Народного Ополчения 9А",
+      "id": "way/523731664",
+      "inside": true,
+      "centroid_lonlat": [
+        37.471012744757665,
+        55.77156764726172
+      ],
+      "edit": "2025-11-11T18:18:29Z"
+    },
+    {
+      "address": "улица Народного Ополчения 7А",
+      "id": "way/1450636830",
+      "inside": true,
+      "centroid_lonlat": [
+        37.47082682846928,
+        55.77071453457864
+      ],
+      "edit": "2025-12-01T05:41:03Z"
+    },
+    {
+      "address": "улица Саляма Адиля 2/44",
+      "id": "relation/1317287",
+      "inside": true,
+      "centroid_lonlat": [
+        37.46541411990765,
+        55.772341545914614
+      ],
+      "edit": "2023-08-25T13:43:31Z"
+    },
+    {
+      "address": "Карамышевская набережная 48 к3",
+      "id": "relation/6552080",
+      "inside": true,
+      "centroid_lonlat": [
+        37.46492127500576,
+        55.77306787517517
+      ],
+      "edit": "2026-12-21T22:38:31Z"
+    },
+    {
+      "address": "Карамышевская набережная 56",
+      "id": "relation/6566123",
+      "inside": true,
+      "centroid_lonlat": [
+        37.46216522879618,
+        55.7739426754985
+      ],
+      "edit": "2024-04-16T13:04:39Z"
+    },
+    {
+      "address": "Карамышевская набережная 48 к1",
+      "id": "relation/6574622",
+      "inside": true,
+      "centroid_lonlat": [
+        37.46409362217411,
+        55.77270225811471
+      ],
+      "edit": "2016-09-09T19:29:14Z"
+    },
+    {
+      "address": "Карамышевская набережная 48 к2",
+      "id": "relation/6575532",
+      "inside": true,
+      "centroid_lonlat": [
+        37.46357445045465,
+        55.77319224941406
+      ],
+      "edit": "2026-12-21T22:38:31Z"
+    },
+    {
+      "address": "улица Саляма Адиля 2/44 с4",
+      "id": "relation/7565015",
+      "inside": true,
+      "centroid_lonlat": [
+        37.46889418027008,
+        55.76963341054927
+      ],
+      "edit": "2026-02-26T11:00:59Z"
+    },
+    {
+      "address": "улица Народного Ополчения 13",
+      "id": "relation/14468985",
+      "inside": true,
+      "centroid_lonlat": [
+        37.47298030648401,
+        55.7729888011571
+      ],
+      "edit": "2024-06-20T01:46:46Z"
+    }
+  ],
+  "auxiliary_reference_tests": [
+    {
+      "lonlat": [
+        37.45676,
+        55.7761
+      ],
+      "inside": true
+    },
+    {
+      "lonlat": [
+        37.47092,
+        55.77156
+      ],
+      "inside": true
+    }
+  ]
+}

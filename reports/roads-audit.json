@@ -1,0 +1,77 @@
+{
+  "core": {
+    "ways": 2902,
+    "driveWays": 1038,
+    "footWays": 1864,
+    "archedCarLinks": 18,
+    "driveKm": 110.602,
+    "driveKmInside": 103.632,
+    "widthSource": {
+      "OSM lanes": 192,
+      "class estimate": 842,
+      "OSM width": 4
+    },
+    "access": {
+      "untagged": 1011,
+      "private": 19,
+      "permissive": 2,
+      "no": 3,
+      "permit": 3
+    },
+    "restrictedZone": 62
+  },
+  "context": {
+    "ways": 733,
+    "driveWays": 292,
+    "footWays": 441,
+    "archedCarLinks": 7,
+    "driveKm": 24.125,
+    "driveKmInside": 0.0,
+    "widthSource": {
+      "class estimate": 234,
+      "OSM lanes": 58
+    },
+    "access": {
+      "untagged": 258,
+      "private": 34
+    },
+    "restrictedZone": 41
+  },
+  "graph": {
+    "nodes": 6785,
+    "directedArcs": 12624,
+    "weakComponents": 32,
+    "largestWeakComponent": 6590,
+    "restrictions": 119,
+    "note": "Geometric links only. Apply access, gates and turn restrictions at runtime."
+  },
+  "parking": 138,
+  "curb_km": 215.13,
+  "obstacles": {
+    "gate": 192,
+    "bus_stop": 82,
+    "block": 4,
+    "lift_gate": 47,
+    "waste_disposal": 39,
+    "waste_basket": 65,
+    "street_lamp": 24,
+    "jersey_barrier": 1,
+    "bollard": 63,
+    "bench": 75,
+    "bicycle_parking": 11,
+    "yes": 1,
+    "chain": 7,
+    "retaining_wall": 28,
+    "fence": 569,
+    "wall": 161,
+    "guard_rail": 5,
+    "bridge_pier": 81
+  },
+  "virtualGates": 133,
+  "clippedEnds": 186,
+  "source": {
+    "timestamp_osm_base": "2026-12-26T00:00:00Z",
+    "copyright": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "limitations": "Map snapshot, not observation date. Relative elevations, markings, fillets, piers, inferred widths and kerb profiles are estimates. Untagged access and fence openings need field checks."
+}

@@ -1,0 +1,56 @@
+import {chromium} from 'playwright'
+import {writeFileSync,mkdirSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'msedge',headless:true,args:['--enable-gpu','--use-angle=d3d11']})
+const report={browser:browser.version(),errors:[],external:[],tested:[]}
+const url='http://127.0.0.1:47831/'
+try{
+ const p=await browser.newPage({viewport:{width:1620,height:914}})
+ p.setDefaultTimeout(9000)
+ p.on('pageerror',e=>report.errors.push(String(e)))
+ p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text().slice(0,900))})
+ await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith(url)||u.startsWith('blob:')||u.startsWith('data:'))return r.continue();report.external.push(u);return r.abort()})
+ const evaluate=fn=>p.evaluate(fn),press=k=>p.keyboard.press(k),wait=n=>p.waitForTimeout(n)
+ const record=(ok,name)=>{assert.ok(ok,name);report.tested.push(name);console.log('ok',name)}
+ const snap=async name=>{await wait(220);await p.screenshot({path:'reports/'+name+'.jpg',quality:93})}
+ await p.goto(url);await p.waitForFunction(()=>window.drive?.scene!==undefined)
+ const start=await evaluate(()=>drive.car.p)
+ await wait(500);await snap('cockpit')
+ record(await evaluate(()=>drive.mode==='drive'&&drive.view===0&&drive.data.yards.filter(y=>y.id.startsWith('D')).length===30&&drive.data.yards.some(y=>y.id.startsWith('N'))&&document.getElementById('street').innerText.length>3),'водительская камера, улица и карта')
+ await p.keyboard.down('w');await wait(1450);await p.keyboard.up('w');await p.keyboard.down('Space');await wait(850);await p.keyboard.up('Space')
+ const moved=await evaluate(()=>drive.car.p)
+ record(Math.hypot(start.x-moved.x,start.z-moved.z)>1&&await evaluate(()=>!drive.car.v),'разгон и ручник')
+ await press('v');record(await evaluate(()=>drive.view===1),'капот')
+ await press('v');record(await evaluate(()=>drive.view===2),'камера сзади')
+ await press('e');record(await evaluate(()=>drive.mode==='walk'),'выход')
+ await press('f');record(await evaluate(()=>drive.mode==='fly'),'свободный полёт')
+ await press('f');await press('e');record(await evaluate(()=>drive.mode==='drive'),'возврат из полёта и посадка')
+ await press('r');await press('h');record(await p.locator('#hud').isHidden(),'восстановление и скрытие панели')
+ await press('h');await press('m');await wait(180)
+ record(await p.locator('#query').inputValue()==='','ввод M не попал в поле')
+ await p.fill('#query','48 корпус 2');await wait(120)
+ const result=p.locator('#results button').filter({hasText:'Карамышевская набережная, 48 к2'}).first()
+ record(await result.count()===1,'поиск корпуса')
+ await result.click();await p.locator('#audit').check();await snap('address')
+ record((await p.locator('#info').innerText()).includes('Этажи'),'режим сверки')
+ await p.click('#route');await wait(150);report.routeMessage=await p.locator('#status').innerText()
+ record(await evaluate(()=>drive.route.length>1),'маршрут во двор')
+ await p.click('#jump');await wait(200)
+ const inYard=await evaluate(()=>drive.car.p)
+ record(Math.hypot(inYard.x+144.237,inYard.z-32.56)<3,'безопасная точка у 48 к2')
+ await snap('yard48')
+ await p.reload();await p.waitForFunction(()=>!!window.drive?.scene)
+ record(await p.evaluate(p=>Math.hypot(drive.car.p.x-p.x,drive.car.p.z-p.z)<.05,inYard),'позиция после перезапуска')
+ await p.click('#access');record(await evaluate(()=>drive.w.strict),'ограничения')
+ await p.click('#access');await p.click('#gear');await p.click('#restart')
+ await p.click('#gear');await p.locator('#dusk').check();await p.click('#gear');await wait(1300);await snap('evening')
+ await p.click('#gear');await p.locator('#parked').uncheck()
+ record(await evaluate(()=>!drive.w.parked),'слой парковки')
+ await p.locator('#quality').selectOption('fast')
+ record(await evaluate(()=>drive.fast&&drive.renderer.domElement.width<innerWidth),'режим быстро')
+ await press('Escape');await press('m');await wait(170);await snap('plan');await press('Escape')
+ record(await p.locator('#atlas').isHidden(),'закрытие карты')
+ record(!report.external.length,'внешние сетевые обращения отсутствуют')
+ record(!report.errors.length,'нет ошибок браузера')
+ report.ok=true
+}finally{writeFileSync('reports/browser.json',JSON.stringify(report,null,2));await browser.close()}

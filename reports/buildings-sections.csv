@@ -1,0 +1,1276 @@
+﻿id;parent;osm;date;zone;address;passages;facade;kind;height;base;levels;heightMethod
+r10017968;r10017968;r10017968;2023-04-07T18:11:14Z;core;улица Народного Ополчения, 15 к3;[];estimated;apartments;183.0;14.0;53.0;height
+r10017969;r10017969;r10017969;2023-04-07T18:11:14Z;core;улица Народного Ополчения, 15 к1;[];estimated;apartments;166.0;14.0;48.0;height
+r10017970;r10017970;r10017970;2023-04-07T18:11:14Z;core;улица Народного Ополчения, 15 к2;[];estimated;apartments;199.0;14.0;58.0;height
+r1284231;r1284231;r1284231;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 22 к4;[];estimated;school;13.35;0.0;3.0;estimated from levels
+r1284236;r1284236;r1284236;2023-08-25T13:43:31Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1284237;r1284237;r1284237;2023-08-25T13:43:31Z;context;;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+r1284244;r1284244;r1284244;2023-08-25T13:43:31Z;context;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1284250;r1284250;r1284250;2023-08-25T13:43:31Z;context;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1284255;r1284255;r1284255;2023-08-25T13:43:31Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1284274;r1284274;r1284274;2023-08-25T13:43:31Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1284298;r1284279;r1284298;2023-08-25T13:43:31Z;context;проспект Маршала Жукова, 26;[];estimated;commercial;3.8;0.0;1.0;estimated from levels
+r1284299;r1284279;r1284299;2023-08-25T13:43:31Z;context;проспект Маршала Жукова, 26;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+r1284288;r1284288;r1284288;2023-08-25T13:43:31Z;context;улица Маршала Тухачевского, 17 к3;[];estimated;school;13.35;0.0;3.0;estimated from levels
+r1284249;r1284293;r1284249;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 20 к1;['w82672479'];estimated;apartments;3.6;0.0;9.0;estimated from levels
+r1284249-p1;r1284293;r1284249;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 20 к1;['w82672479'];estimated;apartments;3.6;0.0;9.0;estimated from levels
+r1284249-p2;r1284293;r1284249;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 20 к1;['w82672479'];estimated;apartments;25.65;3.6;9.0;estimated from levels
+r1284260;r1284293;r1284260;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 20 к1;[];estimated;retail;3.8;0.0;1.0;estimated from levels
+r1284294;r1284293;r1284294;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 20 к1;[];estimated;retail;3.8;0.0;1.0;estimated from levels
+r1284295;r1284295;r1284295;2023-08-25T13:43:31Z;context;проспект Маршала Жукова, 24 к4;[];unknown;yes;3.25;0.0;;temporary envelope
+r1284305;r1284305;r1284305;2023-08-25T13:43:31Z;context;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1285656;r1285656;r1285656;2023-08-25T13:43:31Z;context;Карамышевская набережная, 22 к2 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1285663;r1285663;r1285663;2023-08-25T13:43:31Z;context;Карамышевская набережная, 22 к2;[];estimated;yes;16.25;0.0;5.0;estimated from levels
+r1285698;r1285684;r1285698;2023-08-25T13:43:31Z;context;Карамышевская набережная, 26 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+r1285715;r1285684;r1285715;2024-09-24T07:40:40Z;context;Карамышевская набережная, 26 к1;[];estimated;commercial;3.8;0.0;1.0;estimated from levels
+r1285704;r1285704;r1285704;2023-09-17T22:42:45Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1285730;r1285730;r1285730;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 16 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r1285744;r1285751;r1285744;2023-08-25T13:43:31Z;context;Карамышевская набережная, 32/2;[];estimated;commercial;3.8;0.0;1.0;estimated from levels
+r1285748;r1285751;r1285748;2023-08-25T13:43:31Z;context;Карамышевская набережная, 32/2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+r1315573;r1315575;r1315573;2023-08-25T13:43:31Z;context;Карамышевская набережная, 26 к2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1315574;r1315575;r1315574;2023-08-25T13:43:31Z;context;Карамышевская набережная, 26 к2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1315577;r1315575;r1315577;2023-08-25T13:43:31Z;context;Карамышевская набережная, 26 к2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1316132;r1316134;r1316132;2023-08-25T13:43:31Z;core;Карамышевская набережная, 38;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+r1316142;r1316134;r1316142;2023-08-25T13:43:31Z;core;Карамышевская набережная, 38;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1316135;r1316135;r1316135;2023-08-25T13:43:31Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+r1316136;r1316136;r1316136;2023-08-25T13:43:31Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+r1316138;r1316138;r1316138;2023-08-25T13:43:31Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+r1316143;r1316143;r1316143;2023-08-25T13:43:31Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+r1316146;r1316146;r1316146;2024-12-27T07:28:43Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+r1316148;r1316148;r1316148;2023-08-25T13:43:31Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+r1317309;r1317275;r1317309;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с8;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+r1317310;r1317275;r1317310;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с8;[];estimated;hospital;26.6;0.0;7.0;estimated from levels
+r1317292;r1317277;r1317292;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2 с28;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1317313;r1317277;r1317313;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2 с28;[];estimated;yes;29.25;0.0;9.0;estimated from levels
+r1317279;r1317279;r1317279;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с10;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+r1317282;r1317282;r1317282;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с22;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+r1317285;r1317285;r1317285;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с5;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+r1317287;r1317287;r1317287;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+r1317293;r1317288;r1317293;2023-08-25T13:43:31Z;core;Карамышевская набережная, 44;[];estimated;office;22.8;0.0;6.0;estimated from levels
+r1317298;r1317288;r1317298;2023-08-25T13:43:31Z;core;Карамышевская набережная, 44;[];estimated;office;34.2;0.0;9.0;estimated from levels
+r1317314;r1317288;r1317314;2023-08-25T13:43:31Z;core;Карамышевская набережная, 44;[];estimated;office;3.8;0.0;1.0;estimated from levels
+r1973594;r1317288;r1973594;2018-04-29T21:35:50Z;core;Карамышевская набережная, 44;[];estimated;office;3.8;0.0;1.0;estimated from levels
+r1973595;r1317288;r1973595;2018-04-29T21:35:50Z;core;Карамышевская набережная, 44;[];estimated;office;3.8;0.0;1.0;estimated from levels
+r1317295;r1317295;r1317295;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с6;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+r1317296;r1317296;r1317296;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с30;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+r1317301;r1317301;r1317301;2023-08-25T13:43:31Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1317284;r1317304;r1317284;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с1;[];estimated;hospital;19.0;0.0;5.0;estimated from levels
+r1317294;r1317304;r1317294;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с1;[];estimated;hospital;22.8;0.0;6.0;estimated from levels
+r1317316;r1317304;r1317316;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с1;[];estimated;hospital;19.0;0.0;5.0;estimated from levels
+r1317278;r1317306;r1317278;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с2;[];estimated;hospital;22.8;0.0;6.0;estimated from levels
+r1317283;r1317306;r1317283;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с2;[];estimated;hospital;19.0;0.0;5.0;estimated from levels
+r1317299;r1317306;r1317299;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с2;[];estimated;hospital;19.0;0.0;5.0;estimated from levels
+r1317307;r1317307;r1317307;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с28;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+r1317311;r1317311;r1317311;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с23;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+r1317312;r1317312;r1317312;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2 с32;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1317317;r1317317;r1317317;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 2/44 с32;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+r1376274;r1376274;r1376274;2026-09-30T22:20:54Z;context;проспект Маршала Жукова, 31 к2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1392918;r1392918;r1392918;2025-05-04T23:26:22Z;core;проспект Маршала Жукова, 78;[];estimated;apartments;170.0;0.0;48.0;height
+r1392919;r1392919;r1392919;2024-04-22T15:04:55Z;core;проспект Маршала Жукова, 78 к5;[];estimated;apartments;76.32;0.0;24.0;estimated from levels
+r1392920;r1392920;r1392920;2023-09-16T23:04:43Z;core;проспект Маршала Жукова, 78;[];unknown;yes;3.25;0.0;;temporary envelope
+r1392922;r1392922;r1392922;2024-04-19T12:45:02Z;core;проспект Маршала Жукова, 78 к4;[];estimated;apartments;44.52;0.0;14.0;estimated from levels
+r14325268;r14325270;r14325268;2022-07-06T21:07:45Z;core;бульвар Генерала Карбышева, 13А;[];estimated;apartments;98.58;0.0;31.0;estimated from levels
+r14325269;r14325270;r14325269;2022-07-06T21:07:45Z;core;бульвар Генерала Карбышева, 13А;[];estimated;apartments;98.58;0.0;31.0;estimated from levels
+r14325271;r14325272;r14325271;2022-07-05T16:15:48Z;core;бульвар Генерала Карбышева, 15;[];estimated;commercial;3.8;0.0;1.0;estimated from levels
+r14325273;r14325272;r14325273;2022-07-05T16:15:48Z;core;бульвар Генерала Карбышева, 15;[];estimated;apartments;98.58;0.0;31.0;estimated from levels
+r14325275;r14325275;r14325275;2023-11-03T06:54:14Z;core;бульвар Генерала Карбышева, 13 к1;[];estimated;retail;7.6;0.0;2.0;estimated from levels
+r14325276;r14325276;r14325276;2022-07-05T16:15:48Z;core;бульвар Генерала Карбышева, 17 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r14329295;r14328740;r14329295;2022-07-06T19:51:52Z;core;бульвар Генерала Карбышева, 11;[];estimated;apartments;99.9;0.0;28.0;estimated from levels
+r14329296;r14328740;r14329296;2022-07-06T19:51:52Z;core;бульвар Генерала Карбышева, 11;[];estimated;commercial;3.568;0.0;1.0;estimated from levels
+r14389123;r14388343;r14389123;2022-07-26T16:05:32Z;context;улица Берзарина, 30;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r14389124;r14388343;r14389124;2022-07-26T16:05:32Z;context;улица Берзарина, 30;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r14388344;r14388344;r14388344;2022-07-26T15:14:08Z;core;улица Берзарина, 30А;[];estimated;apartments;69.96;0.0;22.0;estimated from levels
+r14388344-p1;r14388344;r14388344;2022-07-26T15:14:08Z;core;улица Берзарина, 30А;[];estimated;apartments;69.96;0.0;22.0;estimated from levels
+r14388780;r14388780;r14388780;2022-07-26T16:05:32Z;context;улица Берзарина, 28А;[];unknown;kindergarten;3.25;0.0;;temporary envelope
+r14388781;r14388781;r14388781;2024-04-19T13:22:36Z;context;улица Берзарина, 28А к1;[];estimated;apartments;76.32;0.0;24.0;estimated from levels
+r14468984;r14468985;r14468984;2024-02-18T20:42:02Z;core;улица Народного Ополчения, 13;[];estimated;apartments;7.139;0.0;2.0;estimated from levels
+r14468986;r14468985;r14468986;2024-06-20T01:46:46Z;core;улица Народного Ополчения, 13;[];estimated;apartments;74.96;0.0;21.0;height
+r17233740;r14468985;r17233740;2024-02-18T20:42:02Z;core;улица Народного Ополчения, 13;[];estimated;apartments;10.709;0.0;3.0;estimated from levels
+r14468987;r14468987;r14468987;2025-04-10T16:50:44Z;core;улица Народного Ополчения, 15 с5;[];estimated;yes;14.0;0.0;2.0;height
+r14469862;r14469864;r14469862;2022-08-17T16:36:10Z;core;проспект Маршала Жукова, 39 к6;['w144647207'];estimated;apartments;3.6;0.0;20.0;estimated from levels
+r14469862-p1;r14469864;r14469862;2022-08-17T16:36:10Z;core;проспект Маршала Жукова, 39 к6;['w144647207'];estimated;apartments;3.6;0.0;20.0;estimated from levels
+r14469862-p2;r14469864;r14469862;2022-08-17T16:36:10Z;core;проспект Маршала Жукова, 39 к6;['w144647207'];estimated;apartments;63.6;3.6;20.0;estimated from levels
+r14474253;r14474255;r14474253;2022-08-18T19:30:17Z;core;улица Народного Ополчения, вл33;[];estimated;commercial;11.4;0.0;3.0;estimated from levels
+r14474254;r14474255;r14474254;2022-08-18T19:30:17Z;core;улица Народного Ополчения, вл33;[];estimated;construction;74.75;0.0;23.0;estimated from levels
+r14524488;r14524488;r14524488;2026-01-03T15:19:26Z;core;улица Народного Ополчения, 32;[];estimated;university;16.25;0.0;5.0;estimated from levels
+r1470752;r1470752;r1470752;2024-04-19T12:17:37Z;core;улица Маршала Тухачевского, 41 к1;[];estimated;apartments;69.96;0.0;22.0;estimated from levels
+r15036424;r15036423;r15036424;2024-11-13T03:33:17Z;core;улица Паршина, 10;[];estimated;apartments;60.42;0.0;19.0;estimated from levels
+r15036425;r15036423;r15036425;2022-12-23T16:05:24Z;core;улица Паршина, 10;[];estimated;apartments;41.34;0.0;13.0;estimated from levels
+r15036426;r15036423;r15036426;2022-12-23T16:05:24Z;core;улица Паршина, 10;[];estimated;apartments;41.34;0.0;13.0;estimated from levels
+r15036427;r15036423;r15036427;2022-12-23T16:05:24Z;core;улица Паршина, 10;[];estimated;apartments;63.6;0.0;20.0;estimated from levels
+r15036428;r15036423;r15036428;2022-12-23T16:05:24Z;core;улица Паршина, 10;[];estimated;apartments;57.24;0.0;18.0;estimated from levels
+r15036429;r15036423;r15036429;2022-12-23T16:05:24Z;core;улица Паршина, 10;[];estimated;apartments;63.6;0.0;20.0;estimated from levels
+r15039130;r15039130;r15039130;2023-10-30T07:54:46Z;context;Живописная улица, 21 с19;[];estimated;guardhouse;3.25;0.0;1.0;estimated from levels
+r10018751;r15981252;r10018751;2023-06-15T14:24:10Z;context;улица Нижние Мнёвники, вл45;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r15981252;r15981252;r15981252;2023-06-15T17:27:04Z;context;улица Нижние Мнёвники, вл45;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r15983788;r15983789;r15983788;2023-06-16T13:33:18Z;context;улица Нижние Мнёвники, 110;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r15983788-p1;r15983789;r15983788;2023-06-16T13:33:18Z;context;улица Нижние Мнёвники, 110;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r15983789;r15983789;r15983789;2023-06-16T13:33:18Z;context;улица Нижние Мнёвники, 110;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1656088;r16133899;r1656088;2023-08-25T13:43:31Z;core;улица Маршала Тухачевского, 55;[];estimated;commercial;3.8;0.0;1.0;estimated from levels
+r1656091;r16133899;r1656091;2023-08-25T13:43:31Z;core;улица Маршала Тухачевского, 55;[];estimated;apartments;69.96;0.0;22.0;estimated from levels
+r16133902;r16133902;r16133902;2024-11-19T20:17:47Z;core;Живописная улица, 3 к1;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+r1656087;r1656087;r1656087;2023-08-25T13:43:31Z;core;проспект Маршала Жукова, 70 к1;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+r1656089;r1656089;r1656089;2024-04-19T12:36:06Z;core;Живописная улица, 2;[];estimated;apartments;60.42;0.0;19.0;estimated from levels
+r1656090;r1656090;r1656090;2024-04-19T12:28:43Z;core;улица Маршала Тухачевского, 51;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+r1656093;r1656093;r1656093;2023-08-25T13:43:31Z;core;Живописная улица, 4 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r1656094;r1656094;r1656094;2024-04-19T12:36:06Z;core;проспект Маршала Жукова, 68 к2;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+r1656095;r1656095;r1656095;2024-04-19T12:36:06Z;core;проспект Маршала Жукова, 68 к1;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+r1662029;r1662029;r1662029;2023-08-25T13:43:31Z;context;Карамышевская набережная, 9 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1664985;r1664985;r1664985;2023-08-25T13:43:31Z;context;Карамышевская набережная, 24;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r1664986;r1664986;r1664986;2023-08-25T13:43:31Z;context;Карамышевская набережная, 22 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r20266441;r17489942;r20266441;2026-02-26T15:59:20Z;core;улица Генерала Глаголева, 5 к1;[];estimated;apartments;47.7;0.0;15.0;estimated from levels
+r20266442;r17489942;r20266442;2026-02-26T15:59:20Z;core;улица Генерала Глаголева, 5 к1;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r1753227;r1753222;r1753227;2023-08-25T13:43:31Z;core;Карамышевская набережная, 58;[];estimated;retail;3.8;0.0;1.0;estimated from levels
+r6575533;r1753222;r6575533;2018-08-29T12:04:38Z;core;Карамышевская набережная, 58;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+r6575542;r1753222;r6575542;2016-09-09T19:29:11Z;core;Карамышевская набережная, 58;[];estimated;apartments;28.5;25.65;10.0;estimated from levels
+r1753226;r1753226;r1753226;2024-12-31T23:00:43Z;core;улица Саляма Адиля, 7 с4;[];estimated;hospital;5.0;0.0;1.0;height
+r1753229;r1753229;r1753229;2025-01-01T14:24:16Z;core;улица Саляма Адиля, 7 с3;[];estimated;hospital;15.0;0.0;4.0;height
+r1753235;r1753235;r1753235;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 7 с2;[];estimated;hospital;15.0;0.0;4.0;height
+r19457581;r17561169;r19457581;2025-08-13T20:00:31Z;edge;улица Народного Ополчения, 22 к1;[];estimated;retail;3.8;0.0;1.0;estimated from levels
+r19457582;r17561169;r19457582;2025-09-29T15:25:19Z;edge;улица Народного Ополчения, 22 к1;[];estimated;apartments;28.62;0.0;9.0;estimated from levels
+r17561171;r17561173;r17561171;2024-05-05T11:56:44Z;edge;улица Народного Ополчения, 22 к2;[];estimated;apartments;45.6;0.0;16.0;estimated from levels
+r17561172;r17561173;r17561172;2024-05-05T11:56:44Z;edge;улица Народного Ополчения, 22 к2;['w1168276525'];estimated;retail;3.6;0.0;2.0;estimated from levels
+r17561172-p1;r17561173;r17561172;2024-05-05T11:56:44Z;edge;улица Народного Ополчения, 22 к2;['w1168276525'];estimated;retail;3.6;0.0;2.0;estimated from levels
+r17561172-p2;r17561173;r17561172;2024-05-05T11:56:44Z;edge;улица Народного Ополчения, 22 к2;['w1168276525'];estimated;retail;7.6;3.6;2.0;estimated from levels
+r1759225;r1759212;r1759225;2023-08-25T13:43:31Z;core;проспект Маршала Жукова, 64 к1;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+r1759228;r1759212;r1759228;2023-08-25T13:43:31Z;core;проспект Маршала Жукова, 64 к1;[];estimated;hospital;15.2;0.0;4.0;estimated from levels
+r1759213;r1759213;r1759213;2025-05-04T23:37:40Z;core;улица Маршала Тухачевского, 37/21;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r1759214;r1759215;r1759214;2023-12-19T07:17:06Z;core;проспект Маршала Жукова, 38 к1;[];estimated;apartments;54.0;0.0;17.0;height
+r1759229;r1759215;r1759229;2023-08-25T13:43:31Z;core;проспект Маршала Жукова, 38 к1;[];estimated;apartments;7.0;0.0;2.0;height
+r1759216;r1759216;r1759216;2023-08-25T13:43:31Z;core;;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+r1759217;r1759217;r1759217;2023-08-25T13:43:31Z;core;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1759219;r1759219;r1759219;2023-08-25T13:43:31Z;core;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1759210;r1759221;r1759210;2026-02-12T16:47:47Z;core;проспект Маршала Жукова, 58 к1;[];estimated;commercial;7.0;0.0;2.0;height
+r1759211;r1759221;r1759211;2026-02-12T16:47:47Z;core;проспект Маршала Жукова, 58 к1;[];estimated;apartments;54.0;0.0;17.0;height
+r1759223;r1759223;r1759223;2023-08-25T13:43:31Z;core;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1759231;r1759224;r1759231;2023-12-19T07:17:06Z;core;проспект Маршала Жукова, 30;[];estimated;apartments;54.0;0.0;17.0;height
+r1759234;r1759224;r1759234;2023-08-25T13:43:31Z;core;проспект Маршала Жукова, 30;[];estimated;apartments;7.0;0.0;2.0;height
+r1759226;r1759226;r1759226;2023-08-25T13:43:31Z;core;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1759232;r1759230;r1759232;2026-02-12T16:47:47Z;core;проспект Маршала Жукова, 48 к1;[];estimated;commercial;7.0;0.0;2.0;height
+r1759233;r1759230;r1759233;2023-12-26T10:27:31Z;core;проспект Маршала Жукова, 48 к1;[];estimated;apartments;54.0;0.0;17.0;height
+r1759241;r1759236;r1759241;2026-10-03T12:45:11Z;core;улица Народного Ополчения, 31;[];estimated;office;19.0;0.0;5.0;estimated from levels
+r1759236;r1759236;r1759236;2026-10-03T12:45:11Z;core;улица Народного Ополчения, 31;[];estimated;office;19.0;0.0;5.0;estimated from levels
+r1759236-p1;r1759236;r1759236;2026-10-03T12:45:11Z;core;улица Народного Ополчения, 31;[];estimated;office;19.0;0.0;5.0;estimated from levels
+r1759237;r1759237;r1759237;2023-08-25T13:43:31Z;core;улица Народного Ополчения, 27 к2;[];unknown;yes;3.25;0.0;;temporary envelope
+r1759240;r1759240;r1759240;2023-08-25T13:43:31Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1759242;r1759242;r1759242;2023-08-25T13:43:31Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1759218;r1759244;r1759218;2023-08-25T13:43:31Z;core;проспект Маршала Жукова, 34;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1759220;r1759244;r1759220;2023-08-25T13:43:31Z;core;проспект Маршала Жукова, 34;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1759227;r1759244;r1759227;2023-08-25T13:43:31Z;core;проспект Маршала Жукова, 34;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r1759243;r1759244;r1759243;2023-08-25T13:43:31Z;core;проспект Маршала Жукова, 34;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1759245;r1759245;r1759245;2023-08-25T13:43:31Z;core;бульвар Генерала Карбышева, 24 к2;[];unknown;yes;3.25;0.0;;temporary envelope
+r1771833;r1771832;r1771833;2023-08-25T13:43:31Z;core;улица Народного Ополчения, 28 к1;[];estimated;apartments;3.18;0.0;1.0;estimated from levels
+r1771834;r1771832;r1771834;2023-08-25T13:43:31Z;core;улица Народного Ополчения, 28 к1;[];estimated;apartments;50.88;0.0;16.0;estimated from levels
+r17738091;r17738090;r17738091;2024-06-20T00:20:13Z;core;улица Берзарина, 30Б;[];estimated;yes;6.399;0.0;2.0;estimated from levels
+r17738092;r17738090;r17738092;2024-06-20T00:20:13Z;core;улица Берзарина, 30Б;[];estimated;yes;3.2;0.0;1.0;estimated from levels
+r17738093;r17738090;r17738093;2024-06-20T00:20:13Z;core;улица Берзарина, 30Б;[];estimated;apartments;79.99;0.0;25.0;estimated from levels
+r17738094;r17738090;r17738094;2024-06-20T00:20:13Z;core;улица Берзарина, 30Б;[];estimated;yes;3.2;0.0;1.0;estimated from levels
+r17738153;r17738152;r17738153;2024-06-20T01:24:39Z;core;улица Саляма Адиля, 2А;[];estimated;apartments;32.71;0.0;7.0;estimated from levels
+r17738154;r17738152;r17738154;2024-06-20T01:24:39Z;core;улица Саляма Адиля, 2А;[];estimated;yes;9.346;0.0;2.0;estimated from levels
+r17738155;r17738152;r17738155;2024-06-20T01:24:39Z;core;улица Саляма Адиля, 2А;[];estimated;apartments;32.71;0.0;7.0;estimated from levels
+r1781497;r1781497;r1781497;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 6;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r1795477;r1795477;r1795477;2023-08-25T13:43:31Z;core;улица Маршала Тухачевского, 32А;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+r1802264;r1802264;r1802264;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 16 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r1802265;r1802265;r1802265;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 12 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r1802266;r1802266;r1802266;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 12 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r1802267;r1802267;r1802267;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 12 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r1802268;r1802268;r1802268;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 14 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r1802270;r1802270;r1802270;2023-08-25T13:43:31Z;context;улица Народного Ополчения, 14 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r1822777;r1822777;r1822777;2024-01-12T18:30:12Z;core;;[];estimated;commercial;15.2;0.0;4.0;estimated from levels
+w1372090235;r18902758;w1372090235;2025-03-27T15:22:12Z;core;улица Берзарина, 32А;[];estimated;apartments;6.36;0.0;2.0;estimated from levels
+w1372090236;r18902758;w1372090236;2025-03-27T15:22:12Z;core;улица Берзарина, 32А;[];estimated;apartments;85.86;0.0;27.0;estimated from levels
+w1372090237;r18902758;w1372090237;2025-03-27T15:22:12Z;core;улица Берзарина, 32А;[];estimated;apartments;85.86;0.0;27.0;estimated from levels
+w1372090238;r18902758;w1372090238;2025-03-27T15:22:12Z;core;улица Берзарина, 32А;[];estimated;apartments;66.78;0.0;21.0;estimated from levels
+w1372090239;r18902758;w1372090239;2025-03-27T15:22:12Z;core;улица Берзарина, 32А;[];estimated;apartments;66.78;0.0;21.0;estimated from levels
+w1372090240;r18902758;w1372090240;2025-03-27T15:22:12Z;core;улица Берзарина, 32А;[];estimated;apartments;85.86;0.0;27.0;estimated from levels
+r18971588;r18971596;r18971588;2025-04-10T08:32:36Z;context;улица Берзарина, 32;[];estimated;apartments;3.18;0.0;1.0;estimated from levels
+r18971589;r18971596;r18971589;2025-04-10T08:32:36Z;context;улица Берзарина, 32;[];estimated;apartments;79.5;0.0;25.0;estimated from levels
+r18971590;r18971596;r18971590;2025-04-10T08:32:36Z;context;улица Берзарина, 32;[];estimated;apartments;3.18;0.0;1.0;estimated from levels
+r18971591;r18971596;r18971591;2025-04-10T08:32:36Z;context;улица Берзарина, 32;[];estimated;apartments;79.5;0.0;25.0;estimated from levels
+r18971592;r18971596;r18971592;2025-04-10T08:32:36Z;context;улица Берзарина, 32;[];estimated;apartments;3.18;0.0;1.0;estimated from levels
+r18971593;r18971596;r18971593;2025-04-10T08:32:36Z;context;улица Берзарина, 32;[];estimated;apartments;79.5;0.0;25.0;estimated from levels
+r18971594;r18971596;r18971594;2025-04-10T08:32:36Z;context;улица Берзарина, 32;[];estimated;apartments;3.18;0.0;1.0;estimated from levels
+r18971595;r18971596;r18971595;2025-04-10T08:32:36Z;context;улица Берзарина, 32;[];estimated;apartments;79.5;0.0;25.0;estimated from levels
+r1957300;r1957300;r1957300;2012-01-07T22:19:22Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r1957301;r1957301;r1957301;2024-04-16T12:40:38Z;core;проспект Маршала Жукова, 41;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r1957303;r1957304;r1957303;2022-08-18T16:08:05Z;core;улица Народного Ополчения, 11;[];estimated;apartments;76.32;0.0;24.0;estimated from levels
+r1957309;r1957304;r1957309;2022-08-18T16:08:05Z;core;улица Народного Ополчения, 11;[];estimated;apartments;34.98;0.0;11.0;estimated from levels
+r1957307;r1957307;r1957307;2024-04-16T12:40:38Z;core;проспект Маршала Жукова, 43 к3;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+r1957310;r1957314;r1957310;2018-04-29T21:35:50Z;core;проспект Маршала Жукова, 43 к2;[];estimated;apartments;41.34;0.0;13.0;estimated from levels
+r1957311;r1957314;r1957311;2018-04-29T21:35:50Z;core;проспект Маршала Жукова, 43 к2;[];estimated;apartments;41.34;15.9;13.0;estimated from levels
+r1957312;r1957314;r1957312;2018-04-29T21:35:50Z;core;проспект Маршала Жукова, 43 к2;[];estimated;apartments;41.34;0.0;13.0;estimated from levels
+r19581063;r19581075;r19581063;2025-09-08T22:12:15Z;core;;['w1428153158'];estimated;yes;3.6;3.25;2.0;estimated from levels
+r19581063-p1;r19581075;r19581063;2025-09-08T22:12:15Z;core;;['w1428153158'];estimated;yes;3.6;3.25;2.0;estimated from levels
+r19581063-p2;r19581075;r19581063;2025-09-08T22:12:15Z;core;;['w1428153158'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581064;r19581075;r19581064;2025-09-08T22:12:15Z;core;;['w404870092'];estimated;yes;3.6;3.25;2.0;estimated from levels
+r19581064-p1;r19581075;r19581064;2025-09-08T22:12:15Z;core;;['w404870092'];estimated;yes;3.6;3.25;2.0;estimated from levels
+r19581064-p2;r19581075;r19581064;2025-09-08T22:12:15Z;core;;['w404870092'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581065;r19581075;r19581065;2025-09-08T22:12:15Z;core;;['w1428153160'];estimated;yes;3.6;3.25;2.0;estimated from levels
+r19581065-p1;r19581075;r19581065;2025-09-08T22:12:15Z;core;;['w1428153160'];estimated;yes;3.6;3.25;2.0;estimated from levels
+r19581065-p2;r19581075;r19581065;2025-09-08T22:12:15Z;core;;['w1428153160'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581066;r19581075;r19581066;2025-09-08T22:12:15Z;core;;['w1428153159'];estimated;yes;3.6;3.25;2.0;estimated from levels
+r19581066-p1;r19581075;r19581066;2025-09-08T22:12:15Z;core;;['w1428153159'];estimated;yes;3.6;3.25;2.0;estimated from levels
+r19581066-p2;r19581075;r19581066;2025-09-08T22:12:15Z;core;;['w1428153159'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581067;r19581075;r19581067;2025-09-08T22:12:15Z;core;;['w1428153159', 'w1428153160'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581067-p1;r19581075;r19581067;2025-09-08T22:12:15Z;core;;['w1428153159', 'w1428153160'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581067-p2;r19581075;r19581067;2025-09-08T22:12:15Z;core;;['w1428153159', 'w1428153160'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581067-p3;r19581075;r19581067;2025-09-08T22:12:15Z;core;;['w1428153159', 'w1428153160'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581068;r19581075;r19581068;2025-09-08T22:12:15Z;core;;['w404870092', 'w1428153160'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581068-p1;r19581075;r19581068;2025-09-08T22:12:15Z;core;;['w404870092', 'w1428153160'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581068-p2;r19581075;r19581068;2025-09-08T22:12:15Z;core;;['w404870092', 'w1428153160'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581068-p3;r19581075;r19581068;2025-09-08T22:12:15Z;core;;['w404870092', 'w1428153160'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581069;r19581075;r19581069;2025-09-08T22:12:15Z;core;;['w404870092', 'w1428153158'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581069-p1;r19581075;r19581069;2025-09-08T22:12:15Z;core;;['w404870092', 'w1428153158'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581069-p2;r19581075;r19581069;2025-09-08T22:12:15Z;core;;['w404870092', 'w1428153158'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581069-p3;r19581075;r19581069;2025-09-08T22:12:15Z;core;;['w404870092', 'w1428153158'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581070;r19581075;r19581070;2025-09-08T22:12:15Z;core;;['w1428153158', 'w1428153159'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581070-p1;r19581075;r19581070;2025-09-08T22:12:15Z;core;;['w1428153158', 'w1428153159'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581070-p2;r19581075;r19581070;2025-09-08T22:12:15Z;core;;['w1428153158', 'w1428153159'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581070-p3;r19581075;r19581070;2025-09-08T22:12:15Z;core;;['w1428153158', 'w1428153159'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581071;r19581075;r19581071;2025-09-08T22:12:15Z;core;;['w404870090'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581071-p1;r19581075;r19581071;2025-09-08T22:12:15Z;core;;['w404870090'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581071-p2;r19581075;r19581071;2025-09-08T22:12:15Z;core;;['w404870090'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581072;r19581075;r19581072;2025-09-08T22:12:15Z;core;;['w404870088'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581072-p1;r19581075;r19581072;2025-09-08T22:12:15Z;core;;['w404870088'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581072-p2;r19581075;r19581072;2025-09-08T22:12:15Z;core;;['w404870088'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581073;r19581075;r19581073;2025-09-08T22:12:15Z;core;;['w404870091'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581073-p1;r19581075;r19581073;2025-09-08T22:12:15Z;core;;['w404870091'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581073-p2;r19581075;r19581073;2025-09-08T22:12:15Z;core;;['w404870091'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581074;r19581075;r19581074;2025-09-08T22:12:15Z;core;;['w404870089'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581074-p1;r19581075;r19581074;2025-09-08T22:12:15Z;core;;['w404870089'];estimated;yes;3.6;0.0;2.0;estimated from levels
+r19581074-p2;r19581075;r19581074;2025-09-08T22:12:15Z;core;;['w404870089'];estimated;yes;6.5;3.6;2.0;estimated from levels
+r19581087;r19581087;r19581087;2025-09-08T22:28:32Z;core;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+r19581088;r19581088;r19581088;2025-09-08T22:28:32Z;core;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+r21476696;r21476696;r21476696;2026-10-03T12:45:11Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r2498563;r2498557;r2498563;2023-12-29T16:54:30Z;core;проспект Маршала Жукова, 59;[];estimated;apartments;63.6;0.0;20.0;estimated from levels
+r2498564;r2498557;r2498564;2023-12-29T16:54:30Z;core;проспект Маршала Жукова, 59;[];estimated;retail;3.8;0.0;1.0;estimated from levels
+r3112458;r3112457;r3112458;2013-07-31T10:34:39Z;context;проспект Маршала Жукова, 31;[];estimated;apartments;28.5;0.0;10.0;estimated from levels
+r3112459;r3112457;r3112459;2013-07-31T10:34:41Z;context;проспект Маршала Жукова, 31;[];estimated;apartments;42.75;0.0;15.0;estimated from levels
+r3112460;r3112457;r3112460;2013-07-31T10:34:41Z;context;проспект Маршала Жукова, 31;[];estimated;apartments;71.25;42.75;25.0;estimated from levels
+r3112462;r3112457;r3112462;2013-07-31T10:44:00Z;context;проспект Маршала Жукова, 31;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r3112464;r3112457;r3112464;2013-07-31T10:44:00Z;context;проспект Маршала Жукова, 31;[];estimated;apartments;42.75;0.0;15.0;estimated from levels
+r3112465;r3112457;r3112465;2013-07-31T10:34:42Z;context;проспект Маршала Жукова, 31;[];estimated;apartments;71.25;42.75;25.0;estimated from levels
+r3112466;r3112457;r3112466;2013-07-31T10:34:42Z;context;проспект Маршала Жукова, 31;[];estimated;apartments;71.25;17.1;25.0;estimated from levels
+r3112474;r3112457;r3112474;2019-04-29T09:34:07Z;context;проспект Маршала Жукова, 31;[];estimated;apartments;71.25;0.0;25.0;estimated from levels
+r3112481;r3112457;r3112481;2013-07-31T10:43:59Z;context;проспект Маршала Жукова, 31;[];estimated;apartments;71.25;31.35;25.0;estimated from levels
+r3175288;r3175313;r3175288;2016-06-21T03:23:31Z;context;Карамышевская набережная, 28 к1;[];estimated;apartments;54.06;44.52;17.0;estimated from levels
+r3175291;r3175313;r3175291;2016-06-21T03:23:31Z;context;Карамышевская набережная, 28 к1;[];estimated;apartments;44.52;41.34;14.0;estimated from levels
+r3175293;r3175313;r3175293;2016-06-21T03:23:31Z;context;Карамышевская набережная, 28 к1;[];estimated;apartments;19.08;3.18;6.0;estimated from levels
+r3175296;r3175313;r3175296;2016-06-21T03:23:31Z;context;Карамышевская набережная, 28 к1;[];estimated;apartments;3.18;0.0;1.0;estimated from levels
+r3175298;r3175313;r3175298;2016-06-21T03:23:32Z;context;Карамышевская набережная, 28 к1;[];estimated;apartments;41.34;19.08;13.0;estimated from levels
+r3175303;r3175313;r3175303;2016-06-21T03:23:32Z;context;Карамышевская набережная, 28 к1;[];estimated;apartments;57.24;54.06;18.0;estimated from levels
+r3175316;r3175313;r3175316;2013-08-31T15:14:37Z;context;Карамышевская набережная, 28 к1;[];estimated;apartments;3.18;0.0;1.0;estimated from levels
+r1795492;r3218195;r1795492;2023-08-25T13:43:31Z;core;улица Маршала Тухачевского, 32;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+r1795493;r3218195;r1795493;2023-08-25T13:43:31Z;core;улица Маршала Тухачевского, 32;[];estimated;commercial;3.8;0.0;1.0;estimated from levels
+r4136350;r3281813;r4136350;2018-11-02T16:05:29Z;context;улица Мнёвники, 23;[];estimated;apartments;31.8;6.36;10.0;estimated from levels
+r4136353;r3281813;r4136353;2018-11-02T16:05:29Z;context;улица Мнёвники, 23;[];estimated;apartments;5.0;0.0;1.0;height
+r4136354;r3281813;r4136354;2018-11-02T16:05:29Z;context;улица Мнёвники, 23;[];estimated;apartments;22.26;0.0;7.0;estimated from levels
+r4136356;r3281813;r4136356;2018-11-02T16:05:29Z;context;улица Мнёвники, 23;[];estimated;apartments;5.0;0.0;1.0;height
+r4136358;r3281813;r4136358;2018-11-02T16:05:29Z;context;улица Мнёвники, 23;[];estimated;apartments;44.52;0.0;14.0;estimated from levels
+r4136359;r3281813;r4136359;2018-11-02T16:05:29Z;context;улица Мнёвники, 23;[];estimated;apartments;28.62;0.0;9.0;estimated from levels
+r4136360;r3281813;r4136360;2018-11-02T16:05:30Z;context;улица Мнёвники, 23;[];estimated;apartments;34.98;0.0;11.0;estimated from levels
+r4136361;r3281813;r4136361;2018-11-02T16:05:30Z;context;улица Мнёвники, 23;[];estimated;apartments;5.0;0.0;1.0;height
+r4136362;r3281813;r4136362;2018-11-02T16:05:30Z;context;улица Мнёвники, 23;[];estimated;apartments;5.0;0.0;1.0;height
+r4136363;r3281813;r4136363;2018-11-02T16:05:30Z;context;улица Мнёвники, 23;[];estimated;apartments;44.52;0.0;14.0;estimated from levels
+r4136365;r3281813;r4136365;2018-11-02T16:05:30Z;context;улица Мнёвники, 23;[];estimated;apartments;44.52;0.0;14.0;estimated from levels
+r4136366;r3281813;r4136366;2018-11-02T16:05:30Z;context;улица Мнёвники, 23;[];estimated;apartments;28.62;0.0;9.0;estimated from levels
+r4136374;r3281813;r4136374;2014-10-25T20:19:20Z;context;улица Мнёвники, 23;[];estimated;apartments;6.36;0.0;2.0;estimated from levels
+r4136375;r3281813;r4136375;2014-10-25T20:19:21Z;context;улица Мнёвники, 23;[];estimated;apartments;6.36;0.0;2.0;estimated from levels
+r3281813;r3281813;r3281813;2024-04-16T12:36:32Z;context;улица Мнёвники, 23;[];estimated;apartments;44.52;0.0;14.0;estimated from levels
+r3989036;r3989037;r3989036;2014-08-25T08:34:59Z;core;проспект Маршала Жукова, 35 к1;['w299968154', 'w299968155'];estimated;apartments;3.6;0.0;3.0;estimated from levels
+r3989036-p1;r3989037;r3989036;2014-08-25T08:34:59Z;core;проспект Маршала Жукова, 35 к1;['w299968154', 'w299968155'];estimated;apartments;3.6;0.0;3.0;estimated from levels
+r3989036-p2;r3989037;r3989036;2014-08-25T08:34:59Z;core;проспект Маршала Жукова, 35 к1;['w299968154', 'w299968155'];estimated;apartments;3.6;0.0;3.0;estimated from levels
+r3989036-p3;r3989037;r3989036;2014-08-25T08:34:59Z;core;проспект Маршала Жукова, 35 к1;['w299968154', 'w299968155'];estimated;apartments;8.55;3.6;3.0;estimated from levels
+r3989042;r3989037;r3989042;2014-08-25T08:35:00Z;core;проспект Маршала Жукова, 35 к1;[];estimated;apartments;48.45;45.6;17.0;estimated from levels
+r3989045;r3989037;r3989045;2014-08-25T08:35:00Z;core;проспект Маршала Жукова, 35 к1;[];estimated;apartments;48.45;45.6;17.0;estimated from levels
+r3989046;r3989037;r3989046;2014-08-25T08:35:00Z;core;проспект Маршала Жукова, 35 к1;[];estimated;apartments;48.45;45.6;17.0;estimated from levels
+r3989048;r3989037;r3989048;2014-08-25T08:35:00Z;core;проспект Маршала Жукова, 35 к1;[];estimated;apartments;48.45;45.6;17.0;estimated from levels
+r3989049;r3989037;r3989049;2014-08-25T08:35:01Z;core;проспект Маршала Жукова, 35 к1;[];estimated;apartments;45.6;8.55;16.0;estimated from levels
+r3989038;r3989039;r3989038;2022-08-16T18:41:47Z;core;проспект Маршала Жукова, 37 к2;['w1086771796'];estimated;apartments;3.6;0.0;13.0;estimated from levels
+r3989038-p1;r3989039;r3989038;2022-08-16T18:41:47Z;core;проспект Маршала Жукова, 37 к2;['w1086771796'];estimated;apartments;3.6;0.0;13.0;estimated from levels
+r3989038-p2;r3989039;r3989038;2022-08-16T18:41:47Z;core;проспект Маршала Жукова, 37 к2;['w1086771796'];estimated;apartments;41.34;3.6;13.0;estimated from levels
+r3989040;r3989039;r3989040;2014-08-25T08:35:00Z;core;проспект Маршала Жукова, 37 к2;[];estimated;apartments;57.24;0.0;18.0;estimated from levels
+r3989041;r3989039;r3989041;2014-08-25T08:35:00Z;core;проспект Маршала Жукова, 37 к2;[];estimated;apartments;57.24;0.0;18.0;estimated from levels
+r3989043;r3989039;r3989043;2014-08-25T08:35:00Z;core;проспект Маршала Жукова, 37 к2;[];estimated;apartments;44.52;41.34;14.0;estimated from levels
+r3989044;r3989039;r3989044;2014-08-25T08:35:00Z;core;проспект Маршала Жукова, 37 к2;[];estimated;apartments;44.52;41.34;14.0;estimated from levels
+r3989047;r3989039;r3989047;2014-08-25T08:35:00Z;core;проспект Маршала Жукова, 37 к2;[];estimated;apartments;44.52;41.34;14.0;estimated from levels
+r4062528;r4062528;r4062528;2024-04-19T13:01:23Z;core;улица Маршала Тухачевского, 58 к3;[];estimated;apartments;47.7;0.0;15.0;estimated from levels
+r6322086;r6286738;r6322086;2016-06-17T10:47:39Z;core;улица Маршала Тухачевского, 49;[];estimated;apartments;60.42;0.0;19.0;estimated from levels
+r6322087;r6286738;r6322087;2016-06-17T10:47:39Z;core;улица Маршала Тухачевского, 49;[];estimated;apartments;66.78;0.0;21.0;estimated from levels
+r6322088;r6286738;r6322088;2016-06-18T10:55:22Z;core;улица Маршала Тухачевского, 49;[];estimated;apartments;66.78;0.0;21.0;estimated from levels
+r6322089;r6286738;r6322089;2016-06-17T10:47:39Z;core;улица Маршала Тухачевского, 49;[];estimated;apartments;79.5;0.0;25.0;estimated from levels
+r6322090;r6286738;r6322090;2016-06-17T10:47:39Z;core;улица Маршала Тухачевского, 49;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r6322091;r6286738;r6322091;2016-06-17T10:47:39Z;core;улица Маршала Тухачевского, 49;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r6319308;r6319307;r6319308;2016-06-16T10:36:27Z;core;Живописная улица, 3;[];estimated;apartments;15.9;0.0;5.0;estimated from levels
+r6319309;r6319307;r6319309;2016-06-16T10:36:27Z;core;Живописная улица, 3;[];estimated;apartments;28.62;0.0;9.0;estimated from levels
+r6319310;r6319307;r6319310;2016-06-16T10:36:27Z;core;Живописная улица, 3;[];estimated;apartments;22.26;0.0;7.0;estimated from levels
+r17507849;r6322371;r17507849;2024-04-23T18:22:53Z;core;улица Генерала Глаголева, 15 к1;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r6322371;r6322371;r6322371;2024-04-23T18:22:53Z;core;улица Генерала Глаголева, 15 к1;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r6322375;r6322372;r6322375;2016-06-17T13:25:44Z;core;улица Генерала Глаголева, 19;[];estimated;apartments;47.7;0.0;15.0;estimated from levels
+r6322376;r6322372;r6322376;2016-06-17T13:25:44Z;core;улица Генерала Глаголева, 19;[];estimated;apartments;66.78;0.0;21.0;estimated from levels
+r6322378;r6322372;r6322378;2016-06-17T13:25:44Z;core;улица Генерала Глаголева, 19;[];estimated;apartments;85.86;0.0;27.0;estimated from levels
+r6322379;r6322372;r6322379;2016-06-17T13:25:44Z;core;улица Генерала Глаголева, 19;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+r6322380;r6322372;r6322380;2016-06-17T13:25:44Z;core;улица Генерала Глаголева, 19;[];estimated;apartments;66.78;0.0;21.0;estimated from levels
+r6322373;r6322373;r6322373;2026-04-15T18:10:29Z;core;улица Генерала Глаголева, 19;['w321861676'];estimated;yes;3.25;0.0;1.0;estimated from levels
+r6322373-p1;r6322373;r6322373;2026-04-15T18:10:29Z;core;улица Генерала Глаголева, 19;['w321861676'];estimated;yes;3.25;0.0;1.0;estimated from levels
+r6352747;r6352746;r6352747;2016-06-24T11:08:24Z;core;проспект Маршала Жукова, 74 к1;[];estimated;apartments;76.32;0.0;24.0;estimated from levels
+r6352748;r6352746;r6352748;2016-06-24T11:08:24Z;core;проспект Маршала Жукова, 74 к1;[];estimated;apartments;38.16;0.0;12.0;estimated from levels
+r6352749;r6352746;r6352749;2016-06-24T11:08:24Z;core;проспект Маршала Жукова, 74 к1;[];estimated;apartments;50.88;0.0;16.0;estimated from levels
+r6352750;r6352746;r6352750;2016-06-24T11:08:24Z;core;проспект Маршала Жукова, 74 к1;[];estimated;apartments;63.6;0.0;20.0;estimated from levels
+r6492128;r6492128;r6492128;2024-10-18T10:51:35Z;core;проспект Маршала Жукова, 57 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r6502585;r6502585;r6502585;2018-08-29T12:04:37Z;core;проспект Маршала Жукова, 57;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+r6502586;r6502586;r6502586;2018-08-29T12:04:37Z;core;проспект Маршала Жукова, 55;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+r6525769;r6525769;r6525769;2025-05-15T15:56:10Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r6527107;r6527107;r6527107;2016-09-08T08:00:52Z;core;;[];estimated;warehouse;3.25;0.0;1.0;estimated from levels
+r6527380;r6527379;r6527380;2025-05-04T23:40:11Z;core;проспект Маршала Жукова, 49;[];estimated;apartments;50.88;0.0;16.0;estimated from levels
+r6527381;r6527379;r6527381;2025-05-04T23:40:11Z;core;проспект Маршала Жукова, 49;['w438894124', 'w438894125'];estimated;apartments;3.6;0.0;15.0;estimated from levels
+r6527381-p1;r6527379;r6527381;2025-05-04T23:40:11Z;core;проспект Маршала Жукова, 49;['w438894124', 'w438894125'];estimated;apartments;3.6;0.0;15.0;estimated from levels
+r6527381-p2;r6527379;r6527381;2025-05-04T23:40:11Z;core;проспект Маршала Жукова, 49;['w438894124', 'w438894125'];estimated;apartments;3.6;0.0;15.0;estimated from levels
+r6527381-p3;r6527379;r6527381;2025-05-04T23:40:11Z;core;проспект Маршала Жукова, 49;['w438894124', 'w438894125'];estimated;apartments;3.6;0.0;15.0;estimated from levels
+r6527381-p4;r6527379;r6527381;2025-05-04T23:40:11Z;core;проспект Маршала Жукова, 49;['w438894124', 'w438894125'];estimated;apartments;47.7;3.6;15.0;estimated from levels
+r6527381-p5;r6527379;r6527381;2025-05-04T23:40:11Z;core;проспект Маршала Жукова, 49;['w438894124', 'w438894125'];estimated;apartments;47.7;3.6;15.0;estimated from levels
+r6535660;r6535660;r6535660;2026-10-08T19:00:39Z;core;проспект Маршала Жукова, 49 к1;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+r6553784;r6539103;r6553784;2016-09-03T21:34:45Z;core;проспект Маршала Жукова, 47;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r6553785;r6539103;r6553785;2016-09-03T21:34:45Z;core;проспект Маршала Жукова, 47;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r6553786;r6539103;r6553786;2016-09-03T21:34:45Z;core;проспект Маршала Жукова, 47;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r6553787;r6539103;r6553787;2016-09-03T21:34:45Z;core;проспект Маршала Жукова, 47;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+r6539103;r6539103;r6539103;2017-01-13T18:34:11Z;core;проспект Маршала Жукова, 47;[];estimated;apartments;69.96;0.0;22.0;estimated from levels
+r6543724;r6543728;r6543724;2016-09-08T08:30:41Z;core;Карамышевская набережная, 62 к1;[];estimated;apartments;25.44;0.0;8.0;estimated from levels
+r6543725;r6543728;r6543725;2016-09-09T19:29:15Z;core;Карамышевская набережная, 62 к1;[];estimated;apartments;63.6;0.0;20.0;estimated from levels
+r6571832;r6543728;r6571832;2016-09-09T19:29:15Z;core;Карамышевская набережная, 62 к1;[];estimated;apartments;69.96;63.6;22.0;estimated from levels
+r6571833;r6543728;r6571833;2016-09-08T08:30:41Z;core;Карамышевская набережная, 62 к1;[];estimated;apartments;47.7;0.0;15.0;estimated from levels
+r6571834;r6543728;r6571834;2016-09-08T20:22:28Z;core;Карамышевская набережная, 62 к1;[];estimated;apartments;57.24;47.7;18.0;estimated from levels
+r6571835;r6543728;r6571835;2016-09-08T20:22:29Z;core;Карамышевская набережная, 62 к1;[];estimated;apartments;57.24;47.7;18.0;estimated from levels
+r6571836;r6543728;r6571836;2016-09-08T20:22:29Z;core;Карамышевская набережная, 62 к1;[];estimated;apartments;50.88;47.7;16.0;estimated from levels
+r6571837;r6543728;r6571837;2016-09-08T21:26:39Z;core;Карамышевская набережная, 62 к1;[];estimated;apartments;31.8;25.44;10.0;estimated from levels
+r6572567;r6543728;r6572567;2016-09-08T20:22:29Z;core;Карамышевская набережная, 62 к1;[];estimated;apartments;28.62;25.44;9.0;estimated from levels
+w441389714;r6543728;w441389714;2016-09-08T21:26:39Z;core;Карамышевская набережная, 62 к1;[];estimated;greenhouse;74.75;71.5;23.0;estimated from levels
+r6544953;r6544953;r6544953;2018-08-29T12:04:38Z;core;Карамышевская набережная, 66;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+r6552082;r6552080;r6552082;2016-09-02T20:39:26Z;core;Карамышевская набережная, 48 к3;[];estimated;apartments;77.778;0.0;25.0;estimated from levels
+r6552084;r6552080;r6552084;2016-09-02T20:39:26Z;core;Карамышевская набережная, 48 к3;[];estimated;apartments;84.0;77.778;27.0;estimated from levels
+r6552085;r6552080;r6552085;2016-09-02T20:39:26Z;core;Карамышевская набережная, 48 к3;[];estimated;apartments;71.556;0.0;23.0;estimated from levels
+r6552086;r6552080;r6552086;2016-09-02T20:39:26Z;core;Карамышевская набережная, 48 к3;[];estimated;apartments;65.333;0.0;21.0;estimated from levels
+r6552088;r6552080;r6552088;2016-09-02T20:39:26Z;core;Карамышевская набережная, 48 к3;[];estimated;apartments;84.0;77.778;27.0;estimated from levels
+r6552090;r6552080;r6552090;2016-09-02T20:39:26Z;core;Карамышевская набережная, 48 к3;[];estimated;apartments;71.556;0.0;23.0;estimated from levels
+r6552083;r6552081;r6552083;2016-09-02T20:39:26Z;core;улица Саляма Адиля, 9 к3;[];estimated;garage;16.25;0.0;5.0;estimated from levels
+r6552081;r6552081;r6552081;2023-09-17T22:55:32Z;core;улица Саляма Адиля, 9 к3;[];estimated;garage;19.5;0.0;6.0;estimated from levels
+r6566127;r6566123;r6566127;2016-09-06T22:35:51Z;core;Карамышевская набережная, 56;[];estimated;apartments;73.14;69.96;23.0;estimated from levels
+r6566129;r6566123;r6566129;2016-09-06T22:35:51Z;core;Карамышевская набережная, 56;[];estimated;apartments;63.6;60.42;20.0;estimated from levels
+r6566130;r6566123;r6566130;2016-09-10T09:08:39Z;core;Карамышевская набережная, 56;[];estimated;apartments;69.96;60.42;22.0;estimated from levels
+r6566123;r6566123;r6566123;2024-04-16T13:04:39Z;core;Карамышевская набережная, 56;[];estimated;apartments;60.42;0.0;19.0;estimated from levels
+r6544955;r6572565;r6544955;2024-04-16T13:04:39Z;core;Карамышевская набережная, 50;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+r6575541;r6572565;r6575541;2018-08-29T12:04:38Z;core;Карамышевская набережная, 50;[];estimated;apartments;28.5;25.65;10.0;estimated from levels
+r6575546;r6572565;r6575546;2016-09-09T19:29:12Z;core;Карамышевская набережная, 50;[];estimated;apartments;3.0;0.0;1.0;height
+r6575552;r6572565;r6575552;2016-09-09T19:29:12Z;core;Карамышевская набережная, 50;[];estimated;apartments;2.0;0.0;1.0;height
+r6552087;r6572566;r6552087;2016-09-09T19:29:15Z;core;улица Саляма Адиля, 1/46;[];estimated;apartments;28.5;25.65;10.0;estimated from levels
+r6572563;r6572566;r6572563;2024-04-16T13:04:39Z;core;улица Саляма Адиля, 1/46;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+r6572564;r6572566;r6572564;2024-09-24T07:40:40Z;core;улица Саляма Адиля, 1/46;[];estimated;supermarket;3.0;0.0;1.0;height
+r6544954;r6574622;r6544954;2016-09-10T09:08:38Z;core;Карамышевская набережная, 48 к1;[];estimated;apartments;69.96;60.42;22.0;estimated from levels
+r6544957;r6574622;r6544957;2024-04-16T13:04:39Z;core;Карамышевская набережная, 48 к1;[];estimated;apartments;60.42;0.0;19.0;capped at upper section
+r6544959;r6574622;r6544959;2023-09-17T22:43:35Z;core;Карамышевская набережная, 48 к1;[];estimated;yes;3.0;0.0;1.0;height
+r6552089;r6574622;r6552089;2016-09-02T20:39:26Z;core;Карамышевская набережная, 48 к1;[];estimated;apartments;73.14;69.96;23.0;estimated from levels
+r6552091;r6574622;r6552091;2016-09-02T20:39:26Z;core;Карамышевская набережная, 48 к1;[];estimated;apartments;63.6;60.42;20.0;estimated from levels
+r6575535;r6575531;r6575535;2016-09-09T19:29:11Z;core;Карамышевская набережная, 56 к1;[];estimated;apartments;69.96;63.6;22.0;estimated from levels
+r6575537;r6575531;r6575537;2016-09-09T19:29:11Z;core;Карамышевская набережная, 56 к1;[];estimated;apartments;63.6;0.0;20.0;estimated from levels
+r6575540;r6575531;r6575540;2016-09-09T19:29:11Z;core;Карамышевская набережная, 56 к1;[];estimated;apartments;47.7;0.0;15.0;estimated from levels
+r6575544;r6575531;r6575544;2016-09-09T19:29:12Z;core;Карамышевская набережная, 56 к1;[];estimated;apartments;57.24;47.7;18.0;estimated from levels
+r6575545;r6575531;r6575545;2016-09-09T19:29:12Z;core;Карамышевская набережная, 56 к1;[];estimated;apartments;31.8;25.44;10.0;estimated from levels
+r6575548;r6575531;r6575548;2016-09-09T19:29:12Z;core;Карамышевская набережная, 56 к1;[];estimated;apartments;57.24;47.7;18.0;estimated from levels
+r6575549;r6575531;r6575549;2016-09-09T19:29:12Z;core;Карамышевская набережная, 56 к1;[];estimated;apartments;28.62;25.44;9.0;estimated from levels
+r6575553;r6575531;r6575553;2016-09-09T19:29:13Z;core;Карамышевская набережная, 56 к1;[];estimated;apartments;50.88;47.7;16.0;estimated from levels
+r6575554;r6575531;r6575554;2016-09-09T19:29:13Z;core;Карамышевская набережная, 56 к1;[];estimated;apartments;25.44;0.0;8.0;estimated from levels
+w441674676;r6575531;w441674676;2016-09-09T19:29:08Z;core;Карамышевская набережная, 56 к1;[];estimated;greenhouse;73.14;69.96;23.0;estimated from levels
+r6575536;r6575532;r6575536;2016-09-09T19:29:11Z;core;Карамышевская набережная, 48 к2;[];estimated;apartments;70.714;0.0;20.0;estimated from levels
+r6575538;r6575532;r6575538;2016-09-09T19:29:11Z;core;Карамышевская набережная, 48 к2;[];estimated;apartments;77.786;70.714;22.0;estimated from levels
+r6575543;r6575532;r6575543;2016-09-09T19:29:11Z;core;Карамышевская набережная, 48 к2;[];estimated;apartments;63.643;53.036;18.0;estimated from levels
+r6575547;r6575532;r6575547;2016-09-09T19:29:12Z;core;Карамышевская набережная, 48 к2;[];estimated;apartments;35.357;28.286;10.0;estimated from levels
+r6575550;r6575532;r6575550;2016-09-09T19:29:12Z;core;Карамышевская набережная, 48 к2;[];estimated;apartments;63.643;53.036;18.0;estimated from levels
+r6575551;r6575532;r6575551;2016-09-09T19:29:12Z;core;Карамышевская набережная, 48 к2;[];estimated;apartments;31.821;28.286;9.0;estimated from levels
+r6575555;r6575532;r6575555;2016-09-09T19:29:13Z;core;Карамышевская набережная, 48 к2;[];estimated;apartments;56.571;53.036;16.0;estimated from levels
+r6575556;r6575532;r6575556;2016-09-09T19:29:13Z;core;Карамышевская набережная, 48 к2;[];estimated;apartments;28.286;0.0;8.0;estimated from levels
+r6575647;r6575532;r6575647;2016-09-09T19:54:10Z;core;Карамышевская набережная, 48 к2;[];estimated;apartments;53.036;0.0;15.0;estimated from levels
+r6578047;r6578046;r6578047;2016-09-12T07:57:48Z;core;Карамышевская набережная, 60 к1;[];estimated;apartments;73.14;69.96;23.0;estimated from levels
+r6578048;r6578046;r6578048;2016-09-12T07:57:48Z;core;Карамышевская набережная, 60 к1;[];estimated;apartments;63.6;60.42;20.0;estimated from levels
+r6578049;r6578046;r6578049;2016-09-12T07:57:48Z;core;Карамышевская набережная, 60 к1;[];estimated;apartments;69.96;60.42;22.0;estimated from levels
+r6578046;r6578046;r6578046;2024-04-16T13:04:39Z;core;Карамышевская набережная, 60 к1;[];estimated;apartments;60.42;0.0;19.0;estimated from levels
+r6930813;r6930813;r6930813;2017-02-01T10:24:58Z;core;Карамышевская набережная, 56 с1;[];unknown;yes;3.25;0.0;;temporary envelope
+r6930814;r6930814;r6930814;2023-05-28T10:11:15Z;core;Карамышевская набережная, 56 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r6930815;r6930815;r6930815;2025-11-08T16:28:50Z;core;Карамышевская набережная, 62 к1 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r6930816;r6930816;r6930816;2017-01-31T19:19:30Z;core;Карамышевская набережная, 62 к1 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+r7157933;r7157933;r7157933;2017-04-14T14:04:17Z;context;;[];unknown;roof;4.25;3.8;;estimated canopy
+r7564960;r7564960;r7564960;2024-04-19T10:23:19Z;core;улица Народного Ополчения, 33;[];estimated;apartments;79.5;0.0;25.0;estimated from levels
+r7565015;r7565015;r7565015;2026-02-26T11:00:59Z;core;улица Саляма Адиля, 2/44 с4;[];estimated;hospital;15.2;0.0;4.0;estimated from levels
+w555791660;r7933622;w555791660;2024-01-12T18:23:49Z;core;бульвар Генерала Карбышева, 19 к5;[];estimated;apartments;5.7;2.85;2.0;estimated from levels
+w555791661;r7933622;w555791661;2018-01-25T18:16:55Z;core;бульвар Генерала Карбышева, 19 к5;[];estimated;apartments;5.7;0.0;2.0;estimated from levels
+w555791662;r7933622;w555791662;2024-01-12T18:23:49Z;core;бульвар Генерала Карбышева, 19 к5;[];estimated;apartments;5.7;2.85;2.0;estimated from levels
+w555791663;r7933622;w555791663;2018-01-25T18:16:55Z;core;бульвар Генерала Карбышева, 19 к5;[];estimated;apartments;2.85;0.0;1.0;estimated from levels
+w555791664;r7933622;w555791664;2018-01-25T18:16:55Z;core;бульвар Генерала Карбышева, 19 к5;[];estimated;apartments;5.7;0.0;2.0;estimated from levels
+w555791665;r7933622;w555791665;2018-01-25T18:16:55Z;core;бульвар Генерала Карбышева, 19 к5;[];estimated;apartments;2.85;0.0;1.0;estimated from levels
+w555791666;r7933622;w555791666;2024-01-12T18:23:49Z;core;бульвар Генерала Карбышева, 19 к5;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w555791667;r7933622;w555791667;2024-01-12T18:23:49Z;core;бульвар Генерала Карбышева, 19 к5;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+r1753225;r8256927;r1753225;2023-08-25T13:43:31Z;core;улица Саляма Адиля, 7 с1;[];estimated;yes;15.0;0.0;4.0;height
+r14473562;r9239855;r14473562;2022-08-18T16:08:05Z;core;улица Народного Ополчения, 3;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+r14473563;r9239855;r14473563;2022-08-18T16:08:05Z;core;улица Народного Ополчения, 3;[];estimated;apartments;47.7;0.0;15.0;estimated from levels
+r14473564;r9239855;r14473564;2022-08-18T16:08:05Z;core;улица Народного Ополчения, 3;[];estimated;apartments;31.8;0.0;10.0;estimated from levels
+r14473565;r9239855;r14473565;2022-08-18T16:08:05Z;core;улица Народного Ополчения, 3;[];estimated;apartments;89.04;0.0;28.0;estimated from levels
+w100878672;w100878672;w100878672;2018-04-26T11:01:42Z;edge;улица Паршина, 2;[];estimated;yes;26.0;0.0;8.0;estimated from levels
+w102716736;w102716736;w102716736;2022-04-13T19:23:53Z;context;3-я Линия;[];estimated;house;6.5;0.0;2.0;estimated from levels
+w102716761;w102716761;w102716761;2022-04-12T23:46:40Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102716782;w102716782;w102716782;2022-04-15T11:29:00Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102716785;w102716785;w102716785;2022-04-13T21:26:57Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102716800;w102716800;w102716800;2022-04-13T21:26:57Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102716804;w102716804;w102716804;2026-11-14T14:18:36Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102716860;w102716860;w102716860;2022-04-15T10:59:03Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102716861;w102716861;w102716861;2022-04-13T21:26:57Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102716888;w102716888;w102716888;2022-04-15T11:52:39Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102716918;w102716918;w102716918;2022-04-13T19:23:53Z;context;3-я Линия, 115;[];estimated;house;6.5;0.0;2.0;estimated from levels
+w102716993;w102716993;w102716993;2022-04-12T23:46:40Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102717011;w102717011;w102717011;2022-04-15T10:59:03Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102717016;w102717016;w102717016;2022-04-13T21:26:57Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102717053;w102717053;w102717053;2022-04-13T21:26:57Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102717111;w102717111;w102717111;2022-04-13T21:26:57Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w102717141;w102717141;w102717141;2022-04-15T11:52:39Z;context;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w102717142;w102717142;w102717142;2022-04-13T21:26:57Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1028673659;w1028673659;w1028673659;2025-11-08T16:28:50Z;core;Живописная улица, 5 к6 с5;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w1028673660;w1028673660;w1028673660;2025-11-08T16:28:50Z;core;Живописная улица, 5 к6 с4;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w1028673661;w1028673661;w1028673661;2025-11-08T16:28:50Z;core;Живописная улица, 5 к6 с3;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w1028673662;w1028673662;w1028673662;2025-11-08T16:28:50Z;core;Живописная улица, 5 к6 с1;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w1028673663;w1028673663;w1028673663;2025-11-08T16:28:50Z;core;Живописная улица, 5 к6 с2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w103071103;w103071103;w103071103;2025-11-10T13:08:01Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w103071307;w103071307;w103071307;2025-11-10T13:08:01Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w103071319;w103071319;w103071319;2025-11-10T13:08:01Z;context;улица Нижние Мнёвники, 47;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w103071321;w103071321;w103071321;2025-11-10T13:08:01Z;context;улица Нижние Мнёвники, 47 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w104040443;w104040443;w104040443;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w104040452;w104040452;w104040452;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w104040453;w104040453;w104040453;2026-07-01T05:46:49Z;core;улица Паршина, 19 с1;[];estimated;shed;3.25;0.0;1.0;estimated from levels
+w104040457;w104040457;w104040457;2025-11-08T15:11:43Z;core;;[];estimated;shed;3.25;0.0;1.0;estimated from levels
+w104040473;w104040473;w104040473;2026-11-13T05:22:52Z;core;улица Маршала Тухачевского, 50 к2 с1;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w104040475;w104040475;w104040475;2025-11-08T15:11:43Z;core;;[];estimated;shed;3.25;0.0;1.0;estimated from levels
+w104138903;w104138903;w104138903;2025-11-08T16:28:50Z;core;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w1051669859;w1051669859;w1051669859;2022-04-13T21:26:57Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1051669864;w1051669864;w1051669864;2022-04-13T21:26:57Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1053154743;w1053154743;w1053154743;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105348489;w105348489;w105348489;2025-11-08T15:11:43Z;core;улица Паршина, 25 к1 с1;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w105348491;w105348491;w105348491;2024-10-18T10:52:02Z;core;улица Паршина, 25 к1 с1;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w105462114;w105462114;w105462114;2016-06-22T14:48:53Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462126;w105462126;w105462126;2016-01-19T12:10:14Z;context;улица Рогова, 5А с41;[];unknown;yes;3.25;0.0;;temporary envelope
+w105462131;w105462131;w105462131;2011-04-26T11:12:21Z;context;улица Рогова;[];unknown;yes;3.25;0.0;;temporary envelope
+w105462148;w105462148;w105462148;2011-04-26T11:12:19Z;context;улица Рогова;[];unknown;yes;3.25;0.0;;temporary envelope
+w105462150;w105462150;w105462150;2018-04-26T11:01:43Z;edge;улица Паршина, 6 к2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w105462151;w105462151;w105462151;2016-06-22T14:48:46Z;context;улица Берзарина, 34 с34;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462154;w105462154;w105462154;2016-06-17T10:47:45Z;context;улица Рогова, 5А с33;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462159;w105462159;w105462159;2026-06-25T20:16:53Z;context;улица Берзарина, 36 с3;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w105462161;w105462161;w105462161;2013-08-23T14:44:37Z;context;улица Рогова;[];unknown;roof;4.25;3.8;;estimated canopy
+w105462165;w105462165;w105462165;2016-06-17T10:47:46Z;context;улица Рогова, 5А с35;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462176;w105462176;w105462176;2024-03-29T22:47:22Z;context;Живописная улица, 28 с6;[];estimated;dormitory;32.5;0.0;10.0;estimated from levels
+w105462177;w105462177;w105462177;2025-11-08T16:28:50Z;context;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w105462203;w105462203;w105462203;2016-06-22T14:48:52Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462207;w105462207;w105462207;2016-06-17T10:47:48Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462215;w105462215;w105462215;2016-06-17T10:47:47Z;context;улица Рогова, 5А с9;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w105462218;w105462218;w105462218;2025-11-08T15:11:43Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462220;w105462220;w105462220;2016-06-17T10:47:46Z;context;улица Рогова, 5А с8;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462224;w105462224;w105462224;2016-06-22T14:48:47Z;context;улица Берзарина, 36 с22;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w105462228;w105462228;w105462228;2016-06-17T10:47:45Z;context;улица Рогова, 5А с34;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462245;w105462245;w105462245;2025-11-08T15:11:43Z;context;;[];unknown;construction;3.25;0.0;;temporary envelope
+w105462248;w105462248;w105462248;2016-06-22T14:48:46Z;context;улица Берзарина, 34 с33;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462253;w105462253;w105462253;2016-06-22T14:48:52Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462254;w105462254;w105462254;2025-11-08T15:11:43Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105462261;w105462261;w105462261;2016-06-22T14:48:54Z;context;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w105462264;w105462264;w105462264;2016-06-22T14:48:48Z;context;улица Берзарина, 36 с6;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w105574265;w105574265;w105574265;2023-12-18T16:10:56Z;core;улица Маршала Тухачевского, 30;[];estimated;commercial;7.6;0.0;2.0;estimated from levels
+w105642450;w105642450;w105642450;2025-11-08T15:11:43Z;core;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w106406149;w106406149;w106406149;2016-06-22T14:48:39Z;context;Живописная улица, 23 с4;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w106535700;w106535700;w106535700;2024-04-19T13:50:36Z;edge;улица Расплетина, 4 к2;[];estimated;apartments;8.55;0.0;3.0;estimated from levels
+w1087298186;w1087298186;w1087298186;2024-06-20T00:40:28Z;core;улица Генерала Глаголева, 14А к1;[];estimated;apartments;170.0;0.0;47.0;height
+w109065613;w109065613;w109065613;2025-04-09T14:32:42Z;core;улица Берзарина, 30В;[];estimated;school;17.8;0.0;4.0;estimated from levels
+w109483678;w109483678;w109483678;2025-11-11T18:18:29Z;core;улица Берзарина, 21 к1 с1;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w109581491;w109581491;w109581491;2016-01-26T20:00:31Z;edge;улица Народного Ополчения, 35 с13;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w109581492;w109581492;w109581492;2013-08-23T15:41:51Z;context;;['w136927946', 'w234793866'];unknown;yes;3.25;0.0;;temporary envelope
+w109581492-p1;w109581492;w109581492;2013-08-23T15:41:51Z;context;;['w136927946', 'w234793866'];unknown;yes;3.25;0.0;;temporary envelope
+w109581492-p2;w109581492;w109581492;2013-08-23T15:41:51Z;context;;['w136927946', 'w234793866'];unknown;yes;3.25;0.0;;temporary envelope
+w109581493;w109581493;w109581493;2023-05-28T16:23:28Z;context;улица Народного Ополчения, 35 с8;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w110371742;w110371742;w110371742;2016-06-22T14:48:46Z;context;улица Берзарина, 34 с11;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w110371745;w110371745;w110371745;2016-06-22T14:48:47Z;context;улица Берзарина, 34 с9;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w110371758;w110371758;w110371758;2016-06-22T14:48:47Z;context;улица Берзарина, 36 с20;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w110898111;w110898111;w110898111;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w111983944;w111983944;w111983944;2024-10-23T17:21:38Z;core;улица Маршала Тухачевского, 25 с4;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w111995648;w111995648;w111995648;2016-06-22T14:48:40Z;context;улица Берзарина, 28 с3;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w111995649;w111995649;w111995649;2021-04-18T08:43:51Z;context;улица Расплетина, 8 к1 с3;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w1124298080;w1124298080;w1124298080;2025-11-08T15:11:43Z;core;улица Паршина, 12;[];estimated;garage;3.25;0.0;1.0;estimated from levels
+w1127720247;w1127720247;w1127720247;2025-11-11T18:18:29Z;core;;[];estimated;retail;3.8;0.0;1.0;estimated from levels
+w113689323;w113689323;w113689323;2016-06-22T14:48:53Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w114196924;w114196924;w114196924;2026-02-10T17:24:08Z;core;проспект Маршала Жукова, 65;[];estimated;yes;5.7;0.0;2.0;estimated from levels
+w1144411771;w1144411771;w1144411771;2025-11-11T18:18:29Z;core;бульвар Генерала Карбышева, 10 к4 стр2;[];estimated;garage;3.25;0.0;1.0;estimated from levels
+w116078678;w116078678;w116078678;2011-06-03T09:26:15Z;context;;[];unknown;yes;3.25;0.0;;temporary envelope
+w1192145983;w1192145983;w1192145983;2024-03-29T22:47:22Z;context;Живописная улица, 28 с5;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w119917730;w119917730;w119917730;2014-09-08T11:54:57Z;core;улица Народного Ополчения, 29 к2;[];estimated;commercial;34.2;0.0;9.0;estimated from levels
+w119917731;w119917731;w119917731;2023-02-12T16:45:27Z;core;бульвар Генерала Карбышева, 10 к4;[];estimated;school;4.45;0.0;1.0;estimated from levels
+w120518896;w120518896;w120518896;2016-06-24T10:47:14Z;core;проспект Маршала Жукова, 52/2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w120831701;w120831701;w120831701;2018-04-26T11:01:45Z;core;улица Генерала Глаголева, 5 к3;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w120831842;w120831842;w120831842;2024-11-13T03:32:35Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w120831882;w120831882;w120831882;2024-11-13T03:32:40Z;core;проспект Маршала Жукова, 70 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w120831988;w120831988;w120831988;2011-07-08T14:42:14Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w120832041;w120832041;w120832041;2024-11-13T03:32:43Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w121528830;w121528830;w121528830;2019-02-16T16:59:51Z;context;Карамышевская набережная, 28 с1;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w1238275057;w1238275057;w1238275057;2024-04-19T12:56:35Z;core;набережная Новикова-Прибоя, 6Б;[];estimated;apartments;73.14;0.0;23.0;estimated from levels
+w1251245662;w1251245662;w1251245662;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1252369766;w1252369766;w1252369766;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1254649588;w1254649588;w1254649588;2026-06-11T12:29:28Z;core;бульвар Генерала Карбышева, 8 с5;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1254649589;w1254649589;w1254649589;2026-06-11T12:29:28Z;core;бульвар Генерала Карбышева, 8 с4;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w1265113318;w1265113318;w1265113318;2025-11-10T12:46:04Z;context;1-я линия Хорошёвского Серебряного Бора, 16Б;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1265116962;w1265116962;w1265116962;2025-11-10T12:20:40Z;context;;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w1265412572;w1265412572;w1265412572;2024-06-20T00:01:31Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1267574047;w1267574047;w1267574047;2024-03-29T22:47:22Z;context;;[];unknown;yes;3.25;0.0;;temporary envelope
+w1267574049;w1267574049;w1267574049;2025-11-08T15:11:43Z;core;улица Паршина, 14 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1267574050;w1267574050;w1267574050;2025-11-08T15:11:43Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1267574051;w1267574051;w1267574051;2025-11-08T15:11:43Z;context;Живописная улица, 26 с4;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1267574052;w1267574052;w1267574052;2025-11-08T15:11:43Z;context;Живописная улица, 26 с3;[];estimated;garage;3.25;0.0;1.0;estimated from levels
+w1267574053;w1267574053;w1267574053;2025-11-08T15:11:43Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1267574054;w1267574054;w1267574054;2025-11-08T15:11:43Z;context;Живописная улица, 26 с2;[];estimated;garage;3.25;0.0;1.0;estimated from levels
+w1267574055;w1267574055;w1267574055;2025-11-08T15:11:43Z;context;улица Паршина, 14 с6;[];estimated;garage;3.25;0.0;1.0;estimated from levels
+w1267574056;w1267574056;w1267574056;2025-11-08T15:11:43Z;context;улица Паршина, 14 с5;[];estimated;garage;3.25;0.0;1.0;estimated from levels
+w1275781552;w1275781552;w1275781552;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1281201292;w1281201292;w1281201292;2026-05-09T02:59:23Z;context;улица Нижние Мнёвники, 47 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1282193570;w1282193570;w1282193570;2025-11-11T18:18:29Z;core;улица Маршала Тухачевского, 38 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1283273403;w1283273403;w1283273403;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1293763249;w1293763249;w1293763249;2024-06-20T00:01:31Z;context;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w1293768577;w1293768577;w1293768577;2024-06-20T00:40:28Z;core;улица Генерала Глаголева, 14А с2;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w1293771687;w1293771687;w1293771687;2024-06-20T01:24:39Z;core;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w130541408;w130541408;w130541408;2024-04-19T13:01:23Z;core;улица Маршала Тухачевского, 50 к2;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w130688273;w130688273;w130688273;2023-11-03T06:46:02Z;context;улица Маршала Тухачевского, 17 к1;[];estimated;apartments;48.45;0.0;17.0;estimated from levels
+w130688278;w130688278;w130688278;2023-11-03T06:46:02Z;context;улица Маршала Тухачевского, 17 к2;[];estimated;apartments;48.45;0.0;17.0;estimated from levels
+w130688284;w130688284;w130688284;2024-01-13T06:48:58Z;core;улица Маршала Тухачевского, 33;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+w131895880;w131895880;w131895880;2025-11-08T15:11:43Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w131917074;w131917074;w131917074;2026-10-14T03:47:32Z;context;улица Народного Ополчения, 24 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w131917077;w131917077;w131917077;2013-06-24T16:34:27Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w131917081;w131917081;w131917081;2018-04-26T11:01:47Z;core;улица Маршала Тухачевского, 22 к5;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w132679038;w132679038;w132679038;2013-06-24T16:33:26Z;context;улица Народного Ополчения, 10 к3;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w132679152;w132679152;w132679152;2021-02-08T17:48:33Z;core;;[];estimated;yes;3.0;0.0;1.0;height
+w132693398;w132693398;w132693398;2018-11-08T20:00:02Z;core;улица Народного Ополчения, 23/1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w132693399;w132693399;w132693399;2017-09-14T16:27:06Z;core;улица Народного Ополчения, 23 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w1327581131;w1327581131;w1327581131;2025-11-11T18:18:29Z;core;улица Маршала Тухачевского, 23 к2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w133550093;w133550093;w133550093;2025-11-08T16:28:50Z;core;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w133550094;w133550094;w133550094;2025-11-08T15:11:43Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w133550095;w133550095;w133550095;2025-11-08T15:11:43Z;core;;[];estimated;shed;3.25;0.0;1.0;estimated from levels
+w133550096;w133550096;w133550096;2025-11-08T15:11:43Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w133550097;w133550097;w133550097;2025-11-08T15:11:43Z;core;;[];estimated;shed;3.25;0.0;1.0;estimated from levels
+w1347771763;w1347771763;w1347771763;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1372185431;w1372185431;w1372185431;2025-03-27T20:20:47Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w1387085340;w1387085340;w1387085340;2026-07-21T16:48:00Z;core;улица Саляма Адиля, 4;[];estimated;retail;19.0;0.0;5.0;estimated from levels
+w138959963;w138959963;w138959963;2025-11-10T12:20:40Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1411084750;w1411084750;w1411084750;2025-11-11T18:18:29Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w1411084751;w1411084751;w1411084751;2025-11-11T18:18:29Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w1411084752;w1411084752;w1411084752;2025-11-11T18:18:29Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w1411084753;w1411084753;w1411084753;2025-11-11T18:18:29Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w1411084754;w1411084754;w1411084754;2025-11-11T18:18:29Z;core;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w141479449;w141479449;w141479449;2025-11-11T18:18:29Z;core;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w141612096;w141612096;w141612096;2016-06-16T09:06:45Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w141612097;w141612097;w141612097;2016-06-16T09:06:44Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w142226997;w142226997;w142226997;2025-11-11T18:18:29Z;edge;улица Народного Ополчения, 28 к1 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1432600397;w1432600397;w1432600397;2025-09-24T17:30:44Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w1436380988;w1436380988;w1436380988;2026-01-17T20:04:11Z;core;Живописная улица, 3 к2 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w144647102;w144647102;w144647102;2019-10-22T11:51:36Z;core;проспект Маршала Жукова, 39 к1;['w144647185', 'w144647317'];estimated;apartments;3.6;0.0;16.0;estimated from levels
+w144647102-p1;w144647102;w144647102;2019-10-22T11:51:36Z;core;проспект Маршала Жукова, 39 к1;['w144647185', 'w144647317'];estimated;apartments;3.6;0.0;16.0;estimated from levels
+w144647102-p2;w144647102;w144647102;2019-10-22T11:51:36Z;core;проспект Маршала Жукова, 39 к1;['w144647185', 'w144647317'];estimated;apartments;3.6;0.0;16.0;estimated from levels
+w144647102-p3;w144647102;w144647102;2019-10-22T11:51:36Z;core;проспект Маршала Жукова, 39 к1;['w144647185', 'w144647317'];estimated;apartments;50.88;3.6;16.0;estimated from levels
+w144647114;w144647114;w144647114;2026-12-21T20:46:35Z;core;улица Саляма Адиля, 2 к1;[];estimated;apartments;138.0;0.0;40.0;height
+w144647122;w144647122;w144647122;2026-12-21T20:01:50Z;core;проспект Маршала Жукова, 43 к5;[];estimated;apartments;105.0;0.0;32.0;height
+w144647453;w144647453;w144647453;2021-02-08T17:48:33Z;core;улица Народного Ополчения, 15 к7 с4;[];estimated;yes;3.0;0.0;1.0;height
+w144647481;w144647481;w144647481;2021-02-08T17:48:33Z;core;;[];estimated;yes;3.0;0.0;1.0;height
+w144647517;w144647517;w144647517;2021-02-08T17:48:33Z;core;улица Народного Ополчения, 15 к7 с2;[];estimated;yes;3.0;0.0;1.0;height
+w144647519;w144647519;w144647519;2013-07-03T22:21:42Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w144647549;w144647549;w144647549;2021-02-08T17:48:33Z;core;проспект Маршала Жукова, 39 к5 с1;[];estimated;yes;3.0;0.0;1.0;height
+w144656279;w144656279;w144656279;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w144656302;w144656302;w144656302;2022-08-15T21:50:12Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1448442436;w1448442436;w1448442436;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w1450171687;w1450171687;w1450171687;2025-11-13T05:41:56Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w1450636830;w1450636830;w1450636830;2025-12-01T05:41:03Z;core;улица Народного Ополчения, 7А;[];estimated;school;13.35;0.0;3;estimated from levels
+w1452566186;w1452566186;w1452566186;2026-10-14T18:54:01Z;core;улица Народного Ополчения, 17 к2;[];unknown;yes;3.25;0.0;;temporary envelope
+w146309466;w146309466;w146309466;2017-03-18T11:57:23Z;core;улица Генерала Глаголева, 30 к2;[];estimated;apartments;45.6;0.0;16.0;estimated from levels
+w1463787916;w1463787916;w1463787916;2026-01-04T21:04:02Z;core;улица Берзарина, 17 с14;[];unknown;yes;3.25;0.0;;temporary envelope
+w1466277794;w1466277794;w1466277794;2026-01-11T18:20:45Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w1473353286;w1473353286;w1473353286;2026-02-01T15:25:11Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w1473353292;w1473353292;w1473353292;2026-02-01T15:25:11Z;core;;[];unknown;construction;3.25;0.0;;temporary envelope
+w1486845984;w1486845984;w1486845984;2026-03-09T11:44:49Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w1489429886;w1489429886;w1489429886;2026-03-16T10:55:36Z;context;;[];unknown;yes;3.25;0.0;;temporary envelope
+w151469625;w151469625;w151469625;2012-03-07T17:47:04Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w151498067;w151498067;w151498067;2012-03-07T17:46:36Z;context;;[];unknown;roof;4.25;3.8;;estimated canopy
+w152192908;w152192908;w152192908;2012-03-21T08:03:11Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w152194116;w152194116;w152194116;2023-10-12T11:26:34Z;context;улица Народного Ополчения, 38 к3 с2;[];estimated;yes;5.0;0.0;1.0;height
+w1533623335;w1533623335;w1533623335;2026-06-29T19:56:30Z;core;улица Маршала Тухачевского, 20к2с1;[];unknown;service;3.25;0.0;;temporary envelope
+w1533623617;w1533623617;w1533623617;2026-06-29T19:58:39Z;core;проспект Маршала Жукова, 32к1с1;[];unknown;service;3.25;0.0;;temporary envelope
+w153438459;w153438459;w153438459;2024-09-01T19:11:48Z;context;площадь Академика Курчатова, 1 с21;[];estimated;industrial;9.75;0.0;3.0;estimated from levels
+w1537913759;w1537913759;w1537913759;2026-07-13T07:53:03Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w1564674378;w1564674378;w1564674378;2026-10-03T12:45:11Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w1574109405;w1574109405;w1574109405;2026-11-01T07:26:41Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w171870114;w171870114;w171870114;2012-07-17T09:56:24Z;context;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w171870115;w171870115;w171870115;2012-07-17T09:56:24Z;context;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w171870116;w171870116;w171870116;2013-08-23T14:35:35Z;context;;['w234789447'];unknown;yes;3.25;0.0;;temporary envelope
+w171870116-p1;w171870116;w171870116;2013-08-23T14:35:35Z;context;;['w234789447'];unknown;yes;3.25;0.0;;temporary envelope
+w171870118;w171870118;w171870118;2012-07-17T09:46:46Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w171870119;w171870119;w171870119;2023-05-28T21:51:04Z;context;;[];unknown;yes;3.25;0.0;;temporary envelope
+w171870120;w171870120;w171870120;2012-07-17T09:46:47Z;context;;[];unknown;roof;4.25;3.8;;estimated canopy
+w171870741;w171870741;w171870741;2012-07-17T09:56:18Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w171870742;w171870742;w171870742;2012-07-17T09:56:19Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w171870745;w171870745;w171870745;2012-07-17T10:25:01Z;edge;;[];unknown;yes;3.25;0.0;;temporary envelope
+w171870747;w171870747;w171870747;2012-07-17T09:56:19Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w171880619;w171880619;w171880619;2016-06-22T14:48:55Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w185786731;w185786731;w185786731;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w185786732;w185786732;w185786732;2025-11-11T18:18:29Z;core;;[];estimated;static_caravan;3.25;0.0;1.0;estimated from levels
+w185786733;w185786733;w185786733;2018-04-26T11:01:57Z;core;улица Генерала Глаголева, 4;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w185849929;w185849929;w185849929;2016-07-15T07:26:19Z;core;Карамышевская набережная, 54 к2;[];estimated;yes;16.25;0.0;5.0;estimated from levels
+w185849930;w185849930;w185849930;2024-11-13T03:31:11Z;core;Карамышевский проезд, 6;[];estimated;yes;26.0;0.0;8.0;estimated from levels
+w185849931;w185849931;w185849931;2025-11-08T16:28:50Z;core;Карамышевская набережная, 15 с9;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w185849933;w185849933;w185849933;2024-01-04T15:24:45Z;core;Карамышевский проезд, 7 к3;[];estimated;terrace;9.75;0.0;3.0;estimated from levels
+w185849936;w185849936;w185849936;2024-01-04T15:24:45Z;core;Карамышевский проезд, 7 к2;[];estimated;terrace;9.75;0.0;3.0;estimated from levels
+w185849937;w185849937;w185849937;2025-05-15T15:59:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w185849939;w185849939;w185849939;2018-04-29T21:35:31Z;core;проспект Маршала Жукова, 55 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w185849941;w185849941;w185849941;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w185849942;w185849942;w185849942;2025-11-08T16:28:50Z;core;Карамышевский проезд, 7 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w185849944;w185849944;w185849944;2025-11-08T16:28:50Z;core;Карамышевский проезд, 63 к2 с1;['w191030510'];estimated;yes;3.25;0.0;1.0;estimated from levels
+w185849944-p1;w185849944;w185849944;2025-11-08T16:28:50Z;core;Карамышевский проезд, 63 к2 с1;['w191030510'];estimated;yes;3.25;0.0;1.0;estimated from levels
+w185849945;w185849945;w185849945;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w185849946;w185849946;w185849946;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w185849947;w185849947;w185849947;2025-11-08T16:28:50Z;core;проспект Маршала Жукова, 63 к2;[];estimated;yes;4.25;3.8;1.0;estimated canopy
+w185849948;w185849948;w185849948;2025-11-08T16:28:50Z;core;Карамышевская набережная, 15 с5;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w185849949;w185849949;w185849949;2016-05-20T13:42:26Z;core;Карамышевская набережная, 57;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w197522730;w197522730;w197522730;2025-11-08T16:28:50Z;core;Карамышевский проезд, 7;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w197523600;w197523600;w197523600;2025-11-08T16:28:50Z;core;;[];unknown;service;3.25;0.0;0.0;temporary envelope
+w197527281;w197527281;w197527281;2024-10-18T10:51:49Z;core;Карамышевская набережная, 50 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w218059420;w218059420;w218059420;2016-06-16T09:06:44Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w218059422;w218059422;w218059422;2018-04-26T11:01:58Z;core;улица Народного Ополчения, 33 к4;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w218059423;w218059423;w218059423;2016-06-16T09:06:44Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w218059426;w218059426;w218059426;2017-09-11T12:41:55Z;core;;[];estimated;roof;4.25;3.8;1.0;estimated canopy
+w218059757;w218059757;w218059757;2016-06-16T09:06:44Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w218059772;w218059772;w218059772;2013-04-20T11:51:14Z;edge;;[];unknown;yes;3.25;0.0;;temporary envelope
+w231865642;w231865642;w231865642;2013-07-30T21:08:17Z;context;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w231865646;w231865646;w231865646;2013-07-30T21:08:17Z;context;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w231865647;w231865647;w231865647;2013-07-30T21:08:17Z;context;;[];estimated;yes;4.0;0.0;1.0;height
+w231865649;w231865649;w231865649;2013-07-30T21:08:17Z;context;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w231865655;w231865655;w231865655;2013-07-30T21:08:18Z;context;;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w236077232;w236077232;w236077232;2025-11-10T18:59:06Z;context;1-я линия Хорошёвского Серебряного Бора, 10;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w27546315;w238737962;w27546315;2018-08-29T12:02:12Z;core;улица Маршала Тухачевского, 34;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w130688436;w238737962;w130688436;2018-08-29T12:04:15Z;core;улица Маршала Тухачевского, 34;[];estimated;commercial;3.8;0.0;1.0;estimated from levels
+w24403858;w24403858;w24403858;2023-10-31T08:41:20Z;context;улица Народного Ополчения, 26 к2;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w24403866;w24403866;w24403866;2017-03-05T14:31:18Z;edge;улица Народного Ополчения, 24;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w24403869;w24403869;w24403869;2017-09-14T16:25:03Z;context;улица Народного Ополчения, 22 к3;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w24743901;w24743901;w24743901;2017-09-14T15:51:02Z;context;проспект Маршала Жукова, 24 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w256483446;w256483446;w256483446;2025-11-10T18:59:06Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w256483448;w256483448;w256483448;2025-11-10T18:59:06Z;context;Таманская улица, 2 к5;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w256483452;w256483452;w256483452;2025-11-10T18:59:06Z;context;Таманская улица, 2 к7 с3;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27520826;w27520826;w27520826;2016-11-17T12:27:22Z;core;улица Народного Ополчения, 7 к3;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+w27520828;w27520828;w27520828;2024-01-13T15:02:31Z;core;улица Народного Ополчения, 11 к2 с2;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w27520829;w27520829;w27520829;2024-04-16T12:55:28Z;core;улица Народного Ополчения, 9 к3;[];estimated;apartments;27.0;0.0;7.0;height
+w27526446;w27526446;w27526446;2017-09-12T14:58:21Z;context;улица Народного Ополчения, 10 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27526447;w27526447;w27526447;2024-04-16T12:32:18Z;context;улица Народного Ополчения, 10 к2;[];estimated;apartments;17.1;0.0;6.0;estimated from levels
+w27526462;w27526462;w27526462;2025-04-19T10:57:08Z;context;улица Мнёвники, 25;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27526465;w27526465;w27526465;2017-09-12T14:58:21Z;context;улица Народного Ополчения, 8;[];estimated;apartments;17.1;0.0;6.0;estimated from levels
+w27527410;w27527410;w27527410;2017-09-14T16:25:20Z;context;улица Народного Ополчения, 20 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27527417;w27527417;w27527417;2017-03-05T14:08:24Z;core;улица Народного Ополчения, 21 к1;['w204577740'];estimated;apartments;3.6;0.0;9.0;estimated from levels
+w27527417-p1;w27527417;w27527417;2017-03-05T14:08:24Z;core;улица Народного Ополчения, 21 к1;['w204577740'];estimated;apartments;3.6;0.0;9.0;estimated from levels
+w27527417-p2;w27527417;w27527417;2017-03-05T14:08:24Z;core;улица Народного Ополчения, 21 к1;['w204577740'];estimated;apartments;25.65;3.6;9.0;estimated from levels
+w27527419;w27527419;w27527419;2017-09-14T15:51:11Z;core;улица Народного Ополчения, 21 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527420;w27527420;w27527420;2017-09-12T14:58:21Z;core;проспект Маршала Жукова, 30 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527422;w27527422;w27527422;2024-01-13T08:06:53Z;core;бульвар Генерала Карбышева, 6 к4;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527423;w27527423;w27527423;2024-01-13T08:06:53Z;core;бульвар Генерала Карбышева, 6 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527424;w27527424;w27527424;2024-01-13T07:46:13Z;core;бульвар Генерала Карбышева, 6 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527425;w27527425;w27527425;2024-01-13T07:46:13Z;core;бульвар Генерала Карбышева, 6 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527426;w27527426;w27527426;2024-01-13T08:06:53Z;core;бульвар Генерала Карбышева, 4;[];estimated;apartments;17.1;0.0;6.0;estimated from levels
+w27527427;w27527427;w27527427;2025-05-15T16:12:15Z;core;бульвар Генерала Карбышева, 2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527428;w27527428;w27527428;2024-01-13T08:06:53Z;core;проспект Маршала Жукова, 40;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527429;w27527429;w27527429;2024-01-13T08:06:53Z;core;проспект Маршала Жукова, 36;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527430;w27527430;w27527430;2017-09-12T14:58:22Z;core;проспект Маршала Жукова, 28;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527431;w27527431;w27527431;2024-01-13T08:06:53Z;core;проспект Маршала Жукова, 32;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527432;w27527432;w27527432;2017-09-12T14:58:22Z;core;проспект Маршала Жукова, 30 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527435;w27527435;w27527435;2025-12-16T19:44:30Z;core;проспект Маршала Жукова, 38;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527437;w27527437;w27527437;2024-04-19T10:26:25Z;core;улица Народного Ополчения, 23 к2;[];estimated;apartments;45.6;0.0;16.0;estimated from levels
+w27527439;w27527439;w27527439;2024-04-19T10:26:25Z;core;улица Народного Ополчения, 23 к3;[];estimated;apartments;45.6;0.0;16.0;estimated from levels
+w27527440;w27527440;w27527440;2017-09-14T16:25:21Z;core;улица Народного Ополчения, 25;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27527441;w27527441;w27527441;2025-12-16T19:44:30Z;core;улица Народного Ополчения, 27 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27527442;w27527442;w27527442;2017-03-05T14:08:24Z;core;улица Маршала Тухачевского, 23 к3;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27527443;w27527443;w27527443;2024-01-13T07:46:13Z;core;бульвар Генерала Карбышева, 10 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527444;w27527444;w27527444;2017-09-12T14:58:23Z;core;бульвар Генерала Карбышева, 10 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527445;w27527445;w27527445;2014-07-06T21:00:20Z;core;бульвар Генерала Карбышева, 8 с3;[];estimated;commercial;26.6;0.0;7.0;estimated from levels
+w27527446;w27527446;w27527446;2017-09-12T14:58:23Z;core;бульвар Генерала Карбышева, 14 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527447;w27527447;w27527447;2017-09-12T14:58:23Z;core;бульвар Генерала Карбышева, 14 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527449;w27527449;w27527449;2017-09-12T14:58:23Z;core;бульвар Генерала Карбышева, 5 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527450;w27527450;w27527450;2017-09-12T14:58:23Z;core;бульвар Генерала Карбышева, 7 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527451;w27527451;w27527451;2017-09-12T14:58:23Z;core;бульвар Генерала Карбышева, 7 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527452;w27527452;w27527452;2017-09-12T14:58:24Z;core;бульвар Генерала Карбышева, 7 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527453;w27527453;w27527453;2017-09-12T14:58:24Z;core;бульвар Генерала Карбышева, 5 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527454;w27527454;w27527454;2017-09-12T14:58:24Z;core;бульвар Генерала Карбышева, 5 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527455;w27527455;w27527455;2017-09-12T14:58:24Z;core;проспект Маршала Жукова, 46;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527460;w27527460;w27527460;2025-05-15T16:17:43Z;core;бульвар Генерала Карбышева, 1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527461;w27527461;w27527461;2017-09-12T14:58:25Z;core;бульвар Генерала Карбышева, 5 к5;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527462;w27527462;w27527462;2017-09-12T14:58:25Z;core;бульвар Генерала Карбышева, 7 к5;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527463;w27527463;w27527463;2017-09-12T14:58:25Z;core;бульвар Генерала Карбышева, 7 к6;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527464;w27527464;w27527464;2017-09-12T14:58:25Z;core;бульвар Генерала Карбышева, 5 к6;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527972;w27527972;w27527972;2017-09-14T15:51:11Z;core;бульвар Генерала Карбышева, 14 к4;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527973;w27527973;w27527973;2024-01-13T07:13:06Z;core;бульвар Генерала Карбышева, 18 к4;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527974;w27527974;w27527974;2024-01-13T07:13:06Z;core;бульвар Генерала Карбышева, 18 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527975;w27527975;w27527975;2024-01-13T07:13:06Z;core;бульвар Генерала Карбышева, 18 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527976;w27527976;w27527976;2017-03-05T14:08:24Z;core;улица Маршала Тухачевского, 23 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27527977;w27527977;w27527977;2024-01-13T07:46:13Z;core;улица Маршала Тухачевского, 25 к3;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27527978;w27527978;w27527978;2018-12-27T17:25:22Z;core;улица Маршала Тухачевского, 25 к2;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27527979;w27527979;w27527979;2024-01-04T15:24:45Z;core;улица Маршала Тухачевского, 25 к1;[];estimated;public;13.0;0.0;4.0;estimated from levels
+w27527980;w27527980;w27527980;2017-03-05T14:08:24Z;core;улица Маршала Тухачевского, 21 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27527981;w27527981;w27527981;2017-03-05T14:08:24Z;core;улица Народного Ополчения, 29 к1;['w130688297'];estimated;apartments;3.6;0.0;9.0;estimated from levels
+w27527981-p1;w27527981;w27527981;2017-03-05T14:08:24Z;core;улица Народного Ополчения, 29 к1;['w130688297'];estimated;apartments;3.6;0.0;9.0;estimated from levels
+w27527981-p2;w27527981;w27527981;2017-03-05T14:08:24Z;core;улица Народного Ополчения, 29 к1;['w130688297'];estimated;apartments;25.65;3.6;9.0;estimated from levels
+w27527982;w27527982;w27527982;2017-09-14T16:25:21Z;core;улица Маршала Тухачевского, 21 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27527984;w27527984;w27527984;2016-11-17T12:27:22Z;core;улица Народного Ополчения, 29 к3;[];estimated;apartments;31.8;0.0;10.0;estimated from levels
+w27527986;w27527986;w27527986;2016-12-17T20:57:08Z;core;улица Маршала Тухачевского, 29;[];estimated;apartments;47.7;0.0;15.0;estimated from levels
+w27527988;w27527988;w27527988;2016-12-17T20:57:09Z;core;улица Маршала Тухачевского, 35 к1;[];estimated;apartments;47.7;0.0;15.0;estimated from levels
+w27527989;w27527989;w27527989;2024-01-13T06:48:58Z;core;бульвар Генерала Карбышева, 24 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27527991;w27527991;w27527991;2024-01-13T07:13:06Z;core;бульвар Генерала Карбышева, 22;[];estimated;apartments;22.8;0.0;8.0;estimated from levels
+w27527993;w27527993;w27527993;2017-03-05T14:08:24Z;core;улица Маршала Тухачевского, 23 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27527994;w27527994;w27527994;2023-02-12T17:57:43Z;core;бульвар Генерала Карбышева, 10 к4;[];estimated;school;22.25;0.0;5.0;estimated from levels
+w27528001;w27528001;w27528001;2024-01-13T07:13:06Z;core;бульвар Генерала Карбышева, 16 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27528002;w27528002;w27528002;2024-04-19T10:29:47Z;core;бульвар Генерала Карбышева, 8;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27528003;w27528003;w27528003;2024-01-13T07:13:06Z;core;бульвар Генерала Карбышева, 20;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27528008;w27528008;w27528008;2024-01-13T07:13:06Z;core;бульвар Генерала Карбышева, 12;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27528574;w27528574;w27528574;2026-10-03T12:45:11Z;core;улица Народного Ополчения, 33 к2;[];estimated;office;15.2;0.0;4.0;estimated from levels
+w27528589;w27528589;w27528589;2026-10-03T12:45:11Z;core;улица Маршала Тухачевского, 20 к1;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27528591;w27528591;w27528591;2018-08-29T12:02:11Z;core;улица Маршала Тухачевского, 22 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27528592;w27528592;w27528592;2018-08-29T12:02:11Z;core;улица Маршала Тухачевского, 24 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27528594;w27528594;w27528594;2018-08-29T12:02:11Z;core;улица Маршала Тухачевского, 26 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27528595;w27528595;w27528595;2018-08-29T12:02:11Z;core;улица Маршала Тухачевского, 28 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27528597;w27528597;w27528597;2017-09-12T14:58:27Z;core;улица Маршала Тухачевского, 24 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27528599;w27528599;w27528599;2017-09-12T14:58:27Z;core;улица Маршала Тухачевского, 22 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27528602;w27528602;w27528602;2017-09-12T14:58:27Z;core;улица Маршала Тухачевского, 26 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27528603;w27528603;w27528603;2017-09-12T14:58:27Z;core;улица Маршала Тухачевского, 28 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27528608;w27528608;w27528608;2019-03-12T18:02:13Z;core;улица Маршала Тухачевского, 22 к3;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27528609;w27528609;w27528609;2019-03-12T18:02:13Z;core;улица Маршала Тухачевского, 24 к3;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27528610;w27528610;w27528610;2026-06-29T19:56:30Z;core;улица Маршала Тухачевского, 20 к2;[];estimated;civic;6.5;0.0;2.0;estimated from levels
+w27528613;w27528613;w27528613;2021-11-09T09:24:17Z;core;улица Народного Ополчения, 33 к1;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w27528615;w27528615;w27528615;2024-01-04T15:24:45Z;core;улица Народного Ополчения, 33 к3;[];estimated;office;15.2;0.0;4.0;estimated from levels
+w27528616;w27528616;w27528616;2023-09-19T13:32:36Z;core;улица Народного Ополчения, 33Б;[];estimated;dormitory;19.5;0.0;6.0;estimated from levels
+w27528617;w27528617;w27528617;2018-11-11T11:07:24Z;core;улица Берзарина, 19 к2;[];estimated;school;17.8;0.0;4.0;estimated from levels
+w27528618;w27528618;w27528618;2017-03-18T11:57:19Z;core;улица Берзарина, 17 к1;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+w27528619;w27528619;w27528619;2017-03-18T11:57:19Z;core;улица Берзарина, 17 к2;[];estimated;apartments;44.52;0.0;14.0;estimated from levels
+w27528620;w27528620;w27528620;2020-05-11T01:24:43Z;core;улица Берзарина, 19 к1;[];estimated;apartments;44.52;0.0;14.0;estimated from levels
+w27528621;w27528621;w27528621;2017-03-18T11:57:19Z;core;улица Берзарина, 21 к1;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+w27528625;w27528625;w27528625;2023-10-31T08:41:20Z;context;улица Маршала Тухачевского, 19;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27528627;w27528627;w27528627;2023-10-31T08:41:20Z;context;улица Народного Ополчения, 28 к2;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27539865;w27539865;w27539865;2017-09-12T14:58:27Z;core;бульвар Генерала Карбышева, 7 к7;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539866;w27539866;w27539866;2017-09-12T14:58:28Z;core;улица Генерала Глаголева, 8 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539868;w27539868;w27539868;2017-09-12T14:58:28Z;core;улица Генерала Глаголева, 8 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539870;w27539870;w27539870;2017-09-12T14:58:28Z;core;улица Генерала Глаголева, 8 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539872;w27539872;w27539872;2017-09-12T14:58:28Z;core;улица Генерала Глаголева, 6 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539873;w27539873;w27539873;2017-09-12T14:58:28Z;core;улица Генерала Глаголева, 6 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539875;w27539875;w27539875;2017-09-12T14:58:29Z;core;улица Генерала Глаголева, 6 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539877;w27539877;w27539877;2017-09-12T14:58:29Z;core;бульвар Генерала Карбышева, 5 к7;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539882;w27539882;w27539882;2021-07-24T11:08:33Z;core;улица Генерала Глаголева, 24 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539884;w27539884;w27539884;2021-07-24T11:08:33Z;core;улица Генерала Глаголева, 24 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539885;w27539885;w27539885;2017-09-12T14:58:30Z;core;улица Генерала Глаголева, 24 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539889;w27539889;w27539889;2017-09-12T14:58:30Z;core;улица Маршала Тухачевского, 47;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539891;w27539891;w27539891;2017-09-12T14:58:30Z;core;бульвар Генерала Карбышева, 19 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539893;w27539893;w27539893;2017-09-12T14:58:30Z;core;бульвар Генерала Карбышева, 19 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539894;w27539894;w27539894;2017-09-12T14:58:30Z;core;бульвар Генерала Карбышева, 19 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539919;w27539919;w27539919;2017-09-12T14:58:31Z;core;улица Маршала Тухачевского, 39;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539926;w27539926;w27539926;2017-09-12T14:58:31Z;core;улица Маршала Тухачевского, 45 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539928;w27539928;w27539928;2017-09-12T14:58:31Z;core;улица Генерала Глаголева, 22 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539952;w27539952;w27539952;2017-09-14T15:51:12Z;core;улица Генерала Глаголева, 11 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539953;w27539953;w27539953;2017-09-14T15:51:12Z;core;улица Генерала Глаголева, 13 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539958;w27539958;w27539958;2024-11-13T03:31:35Z;core;Живописная улица, 6 к3;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27539990;w27539990;w27539990;2024-04-19T12:28:43Z;core;улица Генерала Глаголева, 19 к1;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+w27539991;w27539991;w27539991;2022-04-19T21:04:20Z;core;улица Генерала Глаголева, 25 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27539992;w27539992;w27539992;2017-09-12T14:58:32Z;core;улица Маршала Тухачевского, 44 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539993;w27539993;w27539993;2017-09-12T14:58:32Z;core;улица Маршала Тухачевского, 42 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539994;w27539994;w27539994;2017-09-12T14:58:32Z;core;улица Маршала Тухачевского, 40 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27539995;w27539995;w27539995;2017-09-12T14:58:32Z;core;улица Маршала Тухачевского, 38 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541207;w27541207;w27541207;2024-01-13T17:52:38Z;core;улица Паршина, 25 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541208;w27541208;w27541208;2024-01-13T18:06:31Z;core;улица Паршина, 17;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541209;w27541209;w27541209;2024-01-13T18:11:38Z;core;улица Генерала Глаголева, 25 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541210;w27541210;w27541210;2024-01-13T18:11:38Z;core;улица Генерала Глаголева, 23;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541211;w27541211;w27541211;2024-01-13T18:06:31Z;core;улица Паршина, 23;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541212;w27541212;w27541212;2024-01-13T18:06:31Z;core;улица Паршина, 21 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541213;w27541213;w27541213;2024-01-13T18:06:31Z;core;улица Маршала Тухачевского, 56 к3;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541214;w27541214;w27541214;2024-01-13T17:52:38Z;core;улица Паршина, 25 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541215;w27541215;w27541215;2024-01-13T17:38:50Z;core;улица Паршина, 31 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541217;w27541217;w27541217;2024-01-13T17:52:38Z;core;улица Паршина, 31 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541219;w27541219;w27541219;2024-01-13T17:52:38Z;core;Живописная улица, 24;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541220;w27541220;w27541220;2024-01-13T17:38:50Z;core;Живописная улица, 20;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541222;w27541222;w27541222;2024-01-13T17:24:44Z;core;Живописная улица, 18 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541223;w27541223;w27541223;2024-01-13T18:06:31Z;core;улица Паршина, 15;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541226;w27541226;w27541226;2018-11-09T08:15:46Z;core;улица Генерала Глаголева, 30 к6;[];estimated;kindergarten;9.75;0.0;3.0;estimated from levels
+w27541227;w27541227;w27541227;2023-11-06T08:44:18Z;core;улица Берзарина, 30 к4;[];estimated;retail;3.8;0.0;1.0;estimated from levels
+w27541228;w27541228;w27541228;2016-11-22T10:26:45Z;core;улица Генерала Глаголева, 30 к3;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27541229;w27541229;w27541229;2016-11-22T10:26:46Z;core;улица Генерала Глаголева, 30 к5;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27541230;w27541230;w27541230;2017-03-18T11:57:20Z;core;улица Генерала Глаголева, 30 к1;[];estimated;apartments;45.6;0.0;16.0;estimated from levels
+w27541231;w27541231;w27541231;2024-01-13T18:06:31Z;core;улица Паршина, 21 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541232;w27541232;w27541232;2024-01-13T18:11:38Z;core;улица Паршина, 13;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541233;w27541233;w27541233;2024-01-13T18:06:31Z;core;улица Паршина, 19;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27541234;w27541234;w27541234;2019-01-22T10:36:26Z;core;улица Паршина, 11;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27541235;w27541235;w27541235;2024-01-13T17:52:38Z;core;улица Паршина, 27;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27541236;w27541236;w27541236;2024-01-13T17:52:38Z;core;улица Паршина, 29;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541237;w27541237;w27541237;2024-03-29T22:47:22Z;core;улица Паршина, 33;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27541238;w27541238;w27541238;2018-11-09T08:15:46Z;core;улица Генерала Глаголева, 28 к1;[];estimated;kindergarten;9.75;0.0;3.0;estimated from levels
+w27541240;w27541240;w27541240;2016-06-16T09:06:41Z;core;улица Маршала Тухачевского, 46;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w27541242;w27541242;w27541242;2026-08-04T10:09:51Z;core;улица Маршала Тухачевского, 46 с2;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w27541244;w27541244;w27541244;2019-07-07T21:28:39Z;core;улица Маршала Тухачевского, 42 к3;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27541247;w27541247;w27541247;2017-05-29T22:31:19Z;core;улица Маршала Тухачевского, 44 к3;[];estimated;apartments;38.16;0.0;12.0;estimated from levels
+w27541249;w27541249;w27541249;2018-04-26T11:01:18Z;core;улица Маршала Тухачевского, 42 к4;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27541251;w27541251;w27541251;2023-11-06T08:44:18Z;core;улица Берзарина, 23;[];estimated;retail;3.8;0.0;1.0;estimated from levels
+w27541252;w27541252;w27541252;2024-04-19T13:03:19Z;core;улица Берзарина, 21;[];estimated;apartments;79.5;0.0;25.0;estimated from levels
+w27541253;w27541253;w27541253;2017-09-12T14:58:33Z;core;проспект Маршала Жукова, 48;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541255;w27541255;w27541255;2025-05-15T15:34:38Z;core;проспект Маршала Жукова, 50;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541256;w27541256;w27541256;2017-09-12T14:58:33Z;core;проспект Маршала Жукова, 56;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541258;w27541258;w27541258;2025-05-15T15:34:03Z;core;проспект Маршала Жукова, 58;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541260;w27541260;w27541260;2025-05-15T15:34:30Z;core;проспект Маршала Жукова, 54;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541261;w27541261;w27541261;2024-11-13T03:31:51Z;core;проспект Маршала Жукова, 64 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541262;w27541262;w27541262;2025-05-15T15:29:03Z;core;проспект Маршала Жукова, 62;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541263;w27541263;w27541263;2024-11-13T03:31:51Z;core;проспект Маршала Жукова, 66;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541264;w27541264;w27541264;2025-05-15T15:28:04Z;core;улица Генерала Глаголева, 1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27541265;w27541265;w27541265;2025-05-15T15:34:12Z;core;улица Генерала Глаголева, 2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27542214;w27542214;w27542214;2017-09-12T19:57:35Z;core;улица Генерала Глаголева, 7 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27542215;w27542215;w27542215;2024-11-13T03:31:14Z;core;Живописная улица, 4 к4;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27542217;w27542217;w27542217;2024-11-13T03:31:56Z;core;Живописная улица, 4 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27542218;w27542218;w27542218;2024-11-13T03:31:08Z;core;Живописная улица, 4 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27542220;w27542220;w27542220;2024-11-13T03:32:58Z;core;Живописная улица, 6 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27542221;w27542221;w27542221;2024-11-13T03:31:24Z;core;Живописная улица, 2 к2;[];estimated;yes;16.25;0.0;5.0;estimated from levels
+w27546226;w27546226;w27546226;2018-12-27T17:25:23Z;core;улица Генерала Глаголева, 11 к2;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27546230;w27546230;w27546230;2018-12-27T17:25:23Z;core;улица Генерала Глаголева, 13 к2;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27546233;w27546233;w27546233;2024-11-13T03:31:08Z;core;Живописная улица, 6 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546234;w27546234;w27546234;2024-11-13T03:32:38Z;core;Живописная улица, 8;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546237;w27546237;w27546237;2016-06-17T13:25:46Z;core;улица Маршала Тухачевского, 43 к2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27546242;w27546242;w27546242;2018-12-27T17:25:23Z;core;улица Генерала Глаголева, 16 к2;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27546243;w27546243;w27546243;2018-12-27T17:25:23Z;core;бульвар Генерала Карбышева, 15 к2;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27546244;w27546244;w27546244;2018-08-13T20:28:05Z;core;бульвар Генерала Карбышева, 15 к3;[];estimated;yes;16.25;0.0;5.0;estimated from levels
+w27546245;w27546245;w27546245;2024-11-13T03:32:22Z;core;улица Маршала Тухачевского, 61 к2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27546246;w27546246;w27546246;2018-06-24T15:02:53Z;core;улица Генерала Глаголева, 9 к2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27546250;w27546250;w27546250;2025-02-09T11:46:05Z;core;улица Генерала Глаголева, 10 к2;[];estimated;school;22.25;0.0;5.0;estimated from levels
+w27546251;w27546251;w27546251;2024-01-12T17:47:59Z;core;Живописная улица, 8 к1;[];estimated;commercial;15.2;0.0;4.0;estimated from levels
+w27546253;w27546253;w27546253;2024-01-14T07:14:11Z;core;Живописная улица, 5 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546256;w27546256;w27546256;2024-01-14T09:07:50Z;core;набережная Новикова-Прибоя, 4 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546257;w27546257;w27546257;2024-01-14T09:07:50Z;core;набережная Новикова-Прибоя, 8 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546258;w27546258;w27546258;2024-01-14T09:07:50Z;core;набережная Новикова-Прибоя, 8 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546259;w27546259;w27546259;2024-01-14T09:07:50Z;core;набережная Новикова-Прибоя, 8 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546260;w27546260;w27546260;2024-01-14T09:07:50Z;core;набережная Новикова-Прибоя, 10 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546261;w27546261;w27546261;2024-01-14T09:07:50Z;core;набережная Новикова-Прибоя, 10 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546262;w27546262;w27546262;2024-01-14T09:17:54Z;core;набережная Новикова-Прибоя, 12 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546263;w27546263;w27546263;2024-01-14T09:17:54Z;core;набережная Новикова-Прибоя, 12 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546264;w27546264;w27546264;2024-01-14T09:17:54Z;core;набережная Новикова-Прибоя, 12 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546265;w27546265;w27546265;2024-01-14T09:17:54Z;core;набережная Новикова-Прибоя, 14 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546267;w27546267;w27546267;2024-01-14T09:17:54Z;core;набережная Новикова-Прибоя, 14 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546268;w27546268;w27546268;2024-01-14T09:17:54Z;core;набережная Новикова-Прибоя, 16 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546270;w27546270;w27546270;2024-01-14T09:17:54Z;core;набережная Новикова-Прибоя, 16 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546271;w27546271;w27546271;2024-01-14T09:17:54Z;core;набережная Новикова-Прибоя, 16 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546273;w27546273;w27546273;2024-01-14T09:53:19Z;core;Живописная улица, 17 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27546274;w27546274;w27546274;2024-01-14T08:53:51Z;core;Живописная улица, 9 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546275;w27546275;w27546275;2024-01-14T08:53:51Z;core;Живописная улица, 9 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546276;w27546276;w27546276;2024-01-14T08:53:51Z;core;Живописная улица, 9 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546277;w27546277;w27546277;2024-01-14T09:07:50Z;core;набережная Новикова-Прибоя, 4 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546278;w27546278;w27546278;2024-11-13T03:31:11Z;core;Живописная улица, 9 к4;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27546279;w27546279;w27546279;2024-04-19T13:01:23Z;core;улица Маршала Тухачевского, 60;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+w27546283;w27546283;w27546283;2024-11-13T03:32:06Z;core;Живописная улица, 12 к2;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27546284;w27546284;w27546284;2018-11-10T23:24:48Z;core;улица Маршала Тухачевского, 56 к1;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27546285;w27546285;w27546285;2018-11-10T23:24:48Z;core;улица Маршала Тухачевского, 54;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27546286;w27546286;w27546286;2018-11-10T23:24:48Z;core;улица Маршала Тухачевского, 52;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27546288;w27546288;w27546288;2018-11-10T23:24:49Z;core;улица Маршала Тухачевского, 50;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27546290;w27546290;w27546290;2018-11-10T23:24:49Z;core;улица Маршала Тухачевского, 48;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w27546292;w27546292;w27546292;2024-11-13T03:33:05Z;core;улица Маршала Тухачевского, 58 к2;[];estimated;school;13.35;0.0;3.0;estimated from levels
+w27546298;w27546298;w27546298;2024-04-19T13:01:23Z;core;Живописная улица, 18 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27546299;w27546299;w27546299;2017-11-25T21:30:58Z;core;улица Маршала Тухачевского, 56 к2;[];estimated;apartments;12.72;0.0;4.0;estimated from levels
+w27546300;w27546300;w27546300;2024-01-14T09:53:19Z;core;Живописная улица, 13 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546301;w27546301;w27546301;2024-01-14T09:53:19Z;core;Живописная улица, 13 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546302;w27546302;w27546302;2024-01-14T07:14:11Z;core;Живописная улица, 5 к4;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27546304;w27546304;w27546304;2024-01-14T07:14:11Z;core;Живописная улица, 5 к5;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27546305;w27546305;w27546305;2024-01-14T07:14:11Z;core;Живописная улица, 5 к3;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27546306;w27546306;w27546306;2024-01-14T07:14:11Z;core;Живописная улица, 5 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27546307;w27546307;w27546307;2024-01-14T08:53:51Z;core;Живописная улица, 5 к7;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27546308;w27546308;w27546308;2024-01-14T08:53:51Z;core;Живописная улица, 7;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27546309;w27546309;w27546309;2024-11-13T03:32:01Z;core;Живописная улица, 5 к6;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27546310;w27546310;w27546310;2018-08-29T12:02:12Z;core;улица Маршала Тухачевского, 44 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27546311;w27546311;w27546311;2018-08-29T12:02:12Z;core;улица Маршала Тухачевского, 42 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27546312;w27546312;w27546312;2018-08-29T12:02:12Z;core;улица Маршала Тухачевского, 40 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27546313;w27546313;w27546313;2018-08-29T12:02:12Z;core;улица Маршала Тухачевского, 38 к1;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27546316;w27546316;w27546316;2026-10-15T06:10:26Z;core;улица Маршала Тухачевского, 46 с3;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w27546317;w27546317;w27546317;2016-06-16T09:06:42Z;core;улица Маршала Тухачевского;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w27546320;w27546320;w27546320;2017-02-23T16:24:57Z;core;бульвар Генерала Карбышева, 9 к2;[];estimated;yes;16.25;0.0;5.0;estimated from levels
+w27558964;w27558964;w27558964;2017-09-14T15:51:16Z;core;улица Саляма Адиля, 9 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27558989;w27558989;w27558989;2025-11-09T17:55:28Z;core;улица Саляма Адиля, 11 к1;[];estimated;yes;5.7;0.0;2.0;estimated from levels
+w27558991;w27558991;w27558991;2017-10-02T22:22:10Z;core;проспект Маршала Жукова, 51;[];estimated;apartments;50.88;0.0;16.0;estimated from levels
+w27558993;w27558993;w27558993;2016-08-31T21:35:03Z;core;проспект Маршала Жукова, 49 к2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27558994;w27558994;w27558994;2016-09-01T21:37:09Z;core;проспект Маршала Жукова, 53 к2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27559430;w27559430;w27559430;2023-12-03T15:46:28Z;core;проспект Маршала Жукова, 53 к1;[];estimated;retail;7.6;0.0;2.0;estimated from levels
+w27559434;w27559434;w27559434;2016-12-11T15:46:59Z;core;проспект Маршала Жукова, 44;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w27559435;w27559435;w27559435;2024-07-05T09:19:16Z;core;проспект Маршала Жукова, 52;[];estimated;retail;7.6;0.0;2.0;estimated from levels
+w27559436;w27559436;w27559436;2021-02-08T17:48:33Z;core;проспект Маршала Жукова, 43 к4;[];estimated;yes;12.0;0.0;3.0;height
+w27559438;w27559438;w27559438;2010-12-11T21:38:50Z;core;улица Саляма Адиля, 2/44 с24;[];estimated;hospital;7.6;0.0;2.0;estimated from levels
+w27559443;w27559443;w27559443;2024-04-16T12:55:28Z;core;улица Народного Ополчения, 5 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w27586022;w27586022;w27586022;2024-01-16T04:24:21Z;context;Живописная улица, 30 к4;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27608726;w27608726;w27608726;2016-01-19T12:10:12Z;context;улица Рогова, 5А с1;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w27608727;w27608727;w27608727;2011-09-12T11:47:58Z;context;улица Рогова, 5А с5;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w27608728;w27608728;w27608728;2011-09-12T11:47:58Z;context;улица Рогова, 5А с6;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w27753669;w27753669;w27753669;2025-11-10T22:42:32Z;context;улица Берзарина, 11;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27753672;w27753672;w27753672;2025-11-10T22:42:32Z;context;улица Берзарина, 9;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27753921;w27753921;w27753921;2025-11-09T21:55:31Z;context;улица Маршала Тухачевского, 18;[];estimated;dormitory;52.0;0.0;16.0;estimated from levels
+w27753924;w27753924;w27753924;2024-01-06T07:31:38Z;context;улица Народного Ополчения, 38 к2;[];estimated;university;22.75;0.0;7.0;estimated from levels
+w27753928;w27753928;w27753928;2024-01-19T05:58:08Z;context;улица Народного Ополчения, 38 к1;[];estimated;apartments;22.26;0.0;7.0;estimated from levels
+w27753929;w27753929;w27753929;2024-01-19T05:58:08Z;context;улица Берзарина, 16;[];estimated;apartments;22.8;0.0;8.0;estimated from levels
+w27905633;w27905633;w27905633;2017-09-12T14:58:40Z;core;проспект Маршала Жукова, 30 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w27937524;w27937524;w27937524;2024-01-19T05:58:08Z;context;улица Берзарина, 12;[];estimated;apartments;15.9;0.0;5.0;estimated from levels
+w27937525;w27937525;w27937525;2024-01-19T05:58:08Z;context;улица Берзарина, 14;[];estimated;apartments;15.9;0.0;5.0;estimated from levels
+w27937526;w27937526;w27937526;2024-01-06T07:31:38Z;context;улица Народного Ополчения, 40 к4;[];estimated;office;26.6;0.0;7.0;estimated from levels
+w28234085;w28234085;w28234085;2023-09-17T22:42:45Z;context;Живописная улица, 21 с1;[];estimated;sports_hall;9.75;0.0;3.0;estimated from levels
+w29160755;w29160755;w29160755;2024-11-13T03:32:47Z;core;проспект Маршала Жукова, 76;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w29160756;w29160756;w29160756;2024-11-13T03:32:38Z;core;Живописная улица, 1;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w291674665;w291674665;w291674665;2024-04-19T10:29:47Z;core;бульвар Генерала Карбышева, 18;[];estimated;apartments;69.96;0.0;22.0;estimated from levels
+w291675654;w291675654;w291675654;2024-04-19T10:29:47Z;core;бульвар Генерала Карбышева, 14;[];estimated;apartments;63.6;0.0;20.0;estimated from levels
+w291677793;w291677793;w291677793;2026-06-11T12:29:28Z;core;бульвар Генерала Карбышева, 16 к3;[];estimated;kindergarten;6.5;0.0;2.0;estimated from levels
+w30081739;w30081739;w30081739;2024-11-13T03:33:05Z;core;проспект Маршала Жукова, 74 к3;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w30081740;w30081740;w30081740;2024-11-13T03:31:40Z;core;проспект Маршала Жукова, 74 к2;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w301874546;w301874546;w301874546;2024-02-19T15:53:28Z;core;улица Берзарина, 23 к2;[];estimated;retail;3.8;0.0;1.0;estimated from levels
+w301874547;w301874547;w301874547;2018-04-26T11:02:04Z;core;улица Берзарина, 21А;[];estimated;residential;3.25;0.0;1.0;estimated from levels
+w303509240;w303509240;w303509240;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w303509241;w303509241;w303509241;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w303509245;w303509245;w303509245;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w303509247;w303509247;w303509247;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w303509249;w303509249;w303509249;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w303509252;w303509252;w303509252;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w303509255;w303509255;w303509255;2014-09-15T17:48:22Z;core;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w303509256;w303509256;w303509256;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w303509257;w303509257;w303509257;2026-10-13T06:54:25Z;core;улица Маршала Тухачевского, 22 к5 с1;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w303509261;w303509261;w303509261;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w305102513;w305102513;w305102513;2018-11-09T08:15:47Z;core;улица Генерала Глаголева, 28 к2;[];estimated;kindergarten;9.75;0.0;3.0;estimated from levels
+w305671068;w305671068;w305671068;2025-07-05T00:47:33Z;core;улица Паршина, 39 с4;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w305671069;w305671069;w305671069;2024-11-13T03:31:24Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w306482387;w306482387;w306482387;2025-11-10T18:59:06Z;context;1-я линия Хорошёвского Серебряного Бора, 7Б с1;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w306484789;w306484789;w306484789;2025-11-10T18:59:06Z;context;1-я линия Хорошёвского Серебряного Бора, 6Б с1;[];estimated;detached;6.5;0.0;2.0;estimated from levels
+w306484790;w306484790;w306484790;2025-11-10T18:59:06Z;context;1-я линия Хорошёвского Серебряного Бора, 10 с2;[];estimated;detached;6.5;0.0;2.0;estimated from levels
+w306484791;w306484791;w306484791;2025-11-10T18:59:06Z;context;1-я линия Хорошёвского Серебряного Бора, 5 к1;[];estimated;detached;6.5;0.0;2.0;estimated from levels
+w306485790;w306485790;w306485790;2018-04-29T21:35:36Z;context;1-я линия Хорошёвского Серебряного Бора, 18 к1;[];unknown;yes;3.25;0.0;;temporary envelope
+w306485792;w306485792;w306485792;2025-11-10T16:02:35Z;context;2-я линия Хорошёвского Серебряного Бора, 20 с1;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w306485793;w306485793;w306485793;2025-11-10T16:02:35Z;context;1-я линия Хорошёвского Серебряного Бора, 22 к1 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w306485795;w306485795;w306485795;2025-11-10T16:02:35Z;context;1-я линия Хорошёвского Серебряного Бора, 21 с2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w306486279;w306486279;w306486279;2025-11-10T12:20:40Z;context;2-я линия Хорошёвского Серебряного Бора, 11;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w306486280;w306486280;w306486280;2025-11-10T12:20:40Z;context;2-я линия Хорошёвского Серебряного Бора, 11 с3;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w306486281;w306486281;w306486281;2025-11-10T12:20:40Z;context;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w306486282;w306486282;w306486282;2025-11-10T12:20:40Z;context;3-я линия Хорошёвского Серебряного Бора, 11 с4;[];estimated;detached;6.5;0.0;2.0;estimated from levels
+w306486283;w306486283;w306486283;2025-11-10T12:20:40Z;context;2-я линия Хорошёвского Серебряного Бора, 11 с4;[];estimated;detached;3.25;0.0;1.0;estimated from levels
+w306486284;w306486284;w306486284;2025-11-10T12:46:04Z;context;2-я линия Хорошёвского Серебряного Бора, 16;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w306486285;w306486285;w306486285;2025-11-10T12:46:04Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w306486286;w306486286;w306486286;2025-11-10T16:02:35Z;context;1-я линия Хорошёвского Серебряного Бора, 17 к1;[];estimated;detached;3.25;0.0;1.0;estimated from levels
+w306486288;w306486288;w306486288;2025-11-10T12:20:40Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w306486289;w306486289;w306486289;2025-11-10T12:20:40Z;context;2-я линия Хорошёвского Серебряного Бора, 5;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w306526349;w306526349;w306526349;2025-11-10T18:59:06Z;context;1-я линия Хорошёвского Серебряного Бора, 2 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w309636962;w309636962;w309636962;2014-10-25T20:19:18Z;context;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w309636963;w309636963;w309636963;2018-04-29T21:35:38Z;context;улица Мнёвники, 23 с1;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w32203084;w32203084;w32203084;2024-01-07T08:19:09Z;core;улица Маршала Тухачевского, 43 к1;[];estimated;office;19.0;0.0;5.0;estimated from levels
+w32203086;w32203086;w32203086;2017-08-27T11:46:00Z;core;улица Паршина, 8;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w32203087;w32203087;w32203087;2016-06-17T09:58:05Z;core;улица Паршина, 4;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w32203091;w32203091;w32203091;2024-11-13T03:31:24Z;context;Живописная улица, 26 с1;[];estimated;parking;9.75;0.0;3.0;estimated from levels
+w32203092;w32203092;w32203092;2024-11-13T03:32:11Z;core;улица Паршина, 14 с1;[];estimated;parking;9.75;0.0;3.0;estimated from levels
+w32203093;w32203093;w32203093;2024-03-29T22:47:22Z;context;Живописная улица, 28;[];estimated;office;15.2;0.0;4.0;estimated from levels
+w32203094;w32203094;w32203094;2024-01-14T06:46:02Z;core;Живописная улица, 17 к1;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w32203095;w32203095;w32203095;2024-01-14T06:46:02Z;core;Живописная улица, 19;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w32203096;w32203096;w32203096;2024-11-13T03:32:58Z;core;Живописная улица, 15;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w32203097;w32203097;w32203097;2024-11-13T03:32:09Z;core;улица Паршина, 39 с3;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w32203098;w32203098;w32203098;2024-11-13T03:33:03Z;core;улица Паршина, 39 с2;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w332119494;w332119494;w332119494;2024-04-16T12:55:28Z;core;Карамышевская набережная, 34;[];estimated;apartments;79.5;0.0;25.0;estimated from levels
+w332119495;w332119495;w332119495;2026-09-16T10:27:06Z;core;Карамышевская набережная, 36;[];estimated;apartments;57.24;0.0;18.0;estimated from levels
+w335022028;w335022028;w335022028;2017-03-18T11:57:24Z;core;улица Маршала Тухачевского, 32 к2;['w124533495'];estimated;apartments;3.6;0.0;16.0;estimated from levels
+w335022028-p1;w335022028;w335022028;2017-03-18T11:57:24Z;core;улица Маршала Тухачевского, 32 к2;['w124533495'];estimated;apartments;3.6;0.0;16.0;estimated from levels
+w335022028-p2;w335022028;w335022028;2017-03-18T11:57:24Z;core;улица Маршала Тухачевского, 32 к2;['w124533495'];estimated;apartments;45.6;3.6;16.0;estimated from levels
+w345628414;w345628414;w345628414;2016-06-24T10:47:18Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w345628415;w345628415;w345628415;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w37934703;w37934703;w37934703;2024-01-14T07:14:11Z;core;набережная Новикова-Прибоя, 3;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w37934704;w37934704;w37934704;2024-01-14T09:39:59Z;core;набережная Новикова-Прибоя, 3 к2;[];estimated;apartments;22.26;0.0;7.0;estimated from levels
+w37934705;w37934705;w37934705;2023-12-03T15:46:28Z;core;набережная Новикова-Прибоя, 6 к4;[];estimated;retail;7.6;0.0;2.0;estimated from levels
+w37943620;w37943620;w37943620;2016-12-11T15:47:00Z;core;бульвар Генерала Карбышева, 5 к4;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w37943621;w37943621;w37943621;2016-12-11T15:47:00Z;core;бульвар Генерала Карбышева, 7 к4;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w37943626;w37943626;w37943626;2024-01-13T17:38:50Z;core;Живописная улица, 22;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w37943627;w37943627;w37943627;2024-01-14T09:39:59Z;core;набережная Новикова-Прибоя, 5 к2;[];estimated;apartments;22.26;0.0;7.0;estimated from levels
+w37943628;w37943628;w37943628;2024-01-14T07:14:11Z;core;набережная Новикова-Прибоя, 5 к1;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w37943629;w37943629;w37943629;2024-01-14T07:14:11Z;core;набережная Новикова-Прибоя, 7;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w37943630;w37943630;w37943630;2024-01-14T07:14:11Z;core;набережная Новикова-Прибоя, 9;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w37943631;w37943631;w37943631;2024-01-14T07:14:11Z;core;набережная Новикова-Прибоя, 11;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w37943633;w37943633;w37943633;2024-01-14T09:39:59Z;core;набережная Новикова-Прибоя, 7 к2;[];estimated;apartments;22.26;0.0;7.0;estimated from levels
+w37943634;w37943634;w37943634;2024-01-14T09:53:19Z;core;улица Паршина, 41;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w37943635;w37943635;w37943635;2024-01-14T09:53:19Z;core;улица Паршина, 37;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w37943636;w37943636;w37943636;2024-01-14T06:46:02Z;core;улица Паршина, 35 к1;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w37943637;w37943637;w37943637;2024-01-13T17:24:44Z;core;Живописная улица, 16;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w37943638;w37943638;w37943638;2024-01-13T17:16:08Z;core;улица Маршала Тухачевского, 58;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w37943639;w37943639;w37943639;2024-11-13T03:32:38Z;core;Живописная улица, 11 к1;[];estimated;school;13.35;0.0;3.0;estimated from levels
+w37943640;w37943640;w37943640;2023-11-15T22:42:26Z;core;набережная Новикова-Прибоя, 16 к6;[];estimated;kindergarten;6.5;0.0;2.0;estimated from levels
+w37943641;w37943641;w37943641;2024-01-14T09:53:19Z;core;набережная Новикова-Прибоя, 18;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w37943642;w37943642;w37943642;2024-11-13T03:31:11Z;core;улица Паршина, 39;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w37943645;w37943645;w37943645;2024-01-14T09:53:19Z;core;улица Паршина, 35 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w37943646;w37943646;w37943646;2024-11-13T03:32:09Z;core;Живописная улица, 11 к2;[];estimated;school;22.25;0.0;5.0;estimated from levels
+w37943647;w37943647;w37943647;2023-05-06T14:25:30Z;core;бульвар Генерала Карбышева, 3;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w37974239;w37974239;w37974239;2024-01-14T09:39:59Z;core;набережная Новикова-Прибоя, 9 к2;[];estimated;apartments;22.26;0.0;7.0;estimated from levels
+w37974240;w37974240;w37974240;2024-01-14T07:14:11Z;core;набережная Новикова-Прибоя, 14 к1;[];estimated;commercial;7.6;0.0;2.0;estimated from levels
+w37974241;w37974241;w37974241;2023-11-18T07:47:12Z;core;набережная Новикова-Прибоя, 10 к1;[];estimated;retail;7.6;0.0;2.0;estimated from levels
+w37974242;w37974242;w37974242;2024-01-14T09:53:19Z;core;Живописная улица, 13 к3;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w37974245;w37974245;w37974245;2024-11-13T03:32:47Z;core;Живописная улица, 14;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w37994548;w37994548;w37994548;2016-01-26T20:00:32Z;edge;улица Народного Ополчения, 35 с2;[];estimated;yes;16.25;0.0;5.0;estimated from levels
+w38344023;w38344023;w38344023;2017-03-10T15:11:39Z;core;Карамышевская набережная, 56 к2 с1;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w38344072;w38344072;w38344072;2025-11-11T18:18:29Z;context;улица Народного Ополчения, 20 к2 с2;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w39627745;w39627745;w39627745;2024-04-19T12:45:02Z;core;проспект Маршала Жукова, 76 к2;['w537968692', 'w843415255'];estimated;apartments;3.6;0.0;20.0;estimated from levels
+w39627745-p1;w39627745;w39627745;2024-04-19T12:45:02Z;core;проспект Маршала Жукова, 76 к2;['w537968692', 'w843415255'];estimated;apartments;3.6;0.0;20.0;estimated from levels
+w39627745-p2;w39627745;w39627745;2024-04-19T12:45:02Z;core;проспект Маршала Жукова, 76 к2;['w537968692', 'w843415255'];estimated;apartments;3.6;0.0;20.0;estimated from levels
+w39627745-p3;w39627745;w39627745;2024-04-19T12:45:02Z;core;проспект Маршала Жукова, 76 к2;['w537968692', 'w843415255'];estimated;apartments;63.6;3.6;20.0;estimated from levels
+w399065541;w399065541;w399065541;2016-06-17T13:25:46Z;core;улица Маршала Тухачевского, 45 к2;[];estimated;school;8.9;0.0;2.0;estimated from levels
+w402132858;w402132858;w402132858;2016-03-07T11:58:26Z;core;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w402132859;w402132859;w402132859;2016-06-04T16:29:42Z;core;;[];estimated;garage;3.25;0.0;1.0;estimated from levels
+w410501180;w410501180;w410501180;2025-11-11T18:18:29Z;core;;[];estimated;parking;3.25;0.0;1.0;estimated from levels
+w410501181;w410501181;w410501181;2024-04-19T10:29:47Z;core;бульвар Генерала Карбышева, 16;[];estimated;apartments;79.5;0.0;25.0;estimated from levels
+w411920103;w411920103;w411920103;2024-01-04T15:24:45Z;core;улица Маршала Тухачевского, 51 к1;[];estimated;commercial;11.4;0.0;3.0;estimated from levels
+w411920291;w411920291;w411920291;2016-06-28T18:41:12Z;core;улица Генерала Глаголева, 19 к2 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w419519831;w419519831;w419519831;2016-05-19T17:19:26Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w420322896;w420322896;w420322896;2016-08-26T19:42:38Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w421292437;w421292437;w421292437;2016-05-29T18:59:41Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w421292441;w421292441;w421292441;2017-01-31T19:19:28Z;core;Карамышевская набережная, 13 к2 с1;[];unknown;yes;3.25;0.0;;temporary envelope
+w421292446;w421292446;w421292446;2024-04-16T13:04:39Z;core;Карамышевская набережная, 60;[];estimated;apartments;63.6;0.0;20.0;estimated from levels
+w421550462;w421550462;w421550462;2025-05-15T15:53:27Z;core;проспект Маршала Жукова, 49 к1 с3;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w421669166;w421669166;w421669166;2017-03-10T15:11:41Z;core;Карамышевская набережная, 56 к2 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w425286979;w425286979;w425286979;2017-03-18T11:57:25Z;core;улица Берзарина, 23;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+w425286980;w425286980;w425286980;2017-03-18T11:57:25Z;core;улица Генерала Глаголева, 30 к4;[];estimated;apartments;45.6;0.0;16.0;estimated from levels
+w425617765;w425617765;w425617765;2023-10-18T17:48:31Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w426803288;w426803288;w426803288;2024-04-19T12:36:06Z;core;улица Генерала Глаголева, 7 к2;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+w426995029;w426995029;w426995029;2016-06-24T11:08:24Z;core;;[];estimated;yes;16.25;0.0;5.0;estimated from levels
+w429187179;w429187179;w429187179;2023-05-28T23:38:24Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w43103498;w43103498;w43103498;2023-10-29T11:23:48Z;core;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w43103499;w43103499;w43103499;2023-10-30T07:40:57Z;core;Живописная улица, 21 к2;[];estimated;sports_hall;6.5;0.0;2.0;estimated from levels
+w43103503;w43103503;w43103503;2023-10-29T11:23:48Z;context;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w431670885;w431670885;w431670885;2025-11-10T18:59:06Z;context;Таманская улица, 2 к5 с4;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w431670888;w431670888;w431670888;2025-11-10T18:59:06Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w431670909;w431670909;w431670909;2025-11-10T18:59:06Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w431670911;w431670911;w431670911;2025-11-10T18:59:06Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w431670943;w431670943;w431670943;2025-11-10T18:59:06Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w431670955;w431670955;w431670955;2025-11-10T18:59:06Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w431670966;w431670966;w431670966;2025-11-10T18:59:06Z;context;Таманская улица, 2 к5 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w436018662;w436018662;w436018662;2017-03-21T09:56:57Z;core;Карамышевская набережная, 11 с4;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w436080075;w436080075;w436080075;2017-03-21T09:56:57Z;core;Карамышевская набережная, 11 с5;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w436080076;w436080076;w436080076;2017-03-21T09:56:57Z;core;Карамышевская набережная, 11 с13;[];unknown;yes;3.25;0.0;;temporary envelope
+w436080077;w436080077;w436080077;2017-03-21T09:56:57Z;core;Карамышевская набережная, 11 с15;[];unknown;yes;3.25;0.0;;temporary envelope
+w436080078;w436080078;w436080078;2017-01-31T19:19:28Z;core;Карамышевская набережная, 11 с1;[];unknown;yes;3.25;0.0;;temporary envelope
+w436080079;w436080079;w436080079;2017-01-31T19:19:28Z;core;Карамышевская набережная, 11 с7;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w436080080;w436080080;w436080080;2017-03-21T09:56:57Z;core;Карамышевская набережная, 11 с6;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w436080081;w436080081;w436080081;2017-01-31T19:19:29Z;core;Карамышевская набережная, 11 с8;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w436080082;w436080082;w436080082;2026-05-28T09:31:25Z;core;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w436097455;w436097455;w436097455;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w436533153;w436533153;w436533153;2017-09-14T15:55:31Z;core;улица Саляма Адиля, 9 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w437656504;w437656504;w437656504;2016-08-31T07:32:43Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w437656505;w437656505;w437656505;2017-01-31T19:19:29Z;core;Карамышевская набережная, 54 к2 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w438878839;w438878839;w438878839;2023-05-29T00:49:09Z;core;проспект Маршала Жукова, 51 к3;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w44133829;w44133829;w44133829;2023-09-17T22:42:45Z;core;улица Генерала Глаголева, 10 к3 с2;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w44133833;w44133833;w44133833;2023-09-17T22:42:45Z;core;улица Генерала Глаголева, 10 к3;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w44169066;w44169066;w44169066;2012-07-17T09:12:00Z;context;улица Расплетина, 10 к1;[];estimated;office;19.0;0.0;5.0;estimated from levels
+w44169067;w44169067;w44169067;2024-04-19T13:50:36Z;context;улица Расплетина, 8 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w44169068;w44169068;w44169068;2024-04-19T13:50:36Z;context;улица Расплетина, 12 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w44169069;w44169069;w44169069;2024-04-19T13:50:36Z;context;улица Расплетина, 8 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w44169070;w44169070;w44169070;2024-04-19T13:50:36Z;context;улица Расплетина, 4 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w44169071;w44169071;w44169071;2024-04-19T13:50:36Z;context;улица Расплетина, 4 к4;[];estimated;apartments;8.55;0.0;3.0;estimated from levels
+w44169072;w44169072;w44169072;2024-04-19T13:50:36Z;context;улица Расплетина, 6 к1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w44169073;w44169073;w44169073;2024-04-19T13:50:36Z;context;улица Расплетина, 6 к2;[];estimated;apartments;8.55;0.0;3.0;estimated from levels
+w44169074;w44169074;w44169074;2024-01-20T06:15:52Z;edge;улица Расплетина, 4 к3;[];estimated;apartments;12.72;0.0;4.0;estimated from levels
+w44169075;w44169075;w44169075;2024-04-19T13:50:36Z;core;улица Расплетина, 2;[];estimated;apartments;19.95;0.0;7.0;estimated from levels
+w44169106;w44169106;w44169106;2021-06-16T02:33:07Z;context;улица Народного Ополчения, 38 к2 с2;[];estimated;yes;19.5;0.0;6.0;estimated from levels
+w44169107;w44169107;w44169107;2024-01-19T05:58:08Z;context;улица Народного Ополчения, 36;[];estimated;apartments;22.8;0.0;8.0;estimated from levels
+w442967644;w442967644;w442967644;2016-09-17T21:13:37Z;core;;[];unknown;roof;4.25;3.8;;estimated canopy
+w442967645;w442967645;w442967645;2016-09-17T21:13:37Z;core;;[];unknown;roof;4.25;3.8;;estimated canopy
+w442967646;w442967646;w442967646;2016-09-17T21:13:38Z;core;;[];unknown;roof;4.25;3.8;;estimated canopy
+w442967647;w442967647;w442967647;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w442967648;w442967648;w442967648;2016-09-17T21:13:38Z;core;;[];unknown;roof;4.25;3.8;;estimated canopy
+w442967649;w442967649;w442967649;2025-11-08T16:28:50Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w445639470;w445639470;w445639470;2025-11-11T18:18:29Z;core;улица Генерала Глаголева, 5 к4;[];estimated;kindergarten;9.75;0.0;3.0;estimated from levels
+w44718848;w44718848;w44718848;2012-07-17T10:25:00Z;context;улица Народного Ополчения, 35 с26;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w45098666;w45098666;w45098666;2025-11-08T16:28:50Z;core;проспект Маршала Жукова, 72;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w45098671;w45098671;w45098671;2025-05-15T15:14:50Z;core;проспект Маршала Жукова, 60;[];estimated;retail;7.6;0.0;2.0;estimated from levels
+w45100001;w45100001;w45100001;2021-02-08T17:48:33Z;core;проспект Маршала Жукова, 37 к1;[];estimated;yes;9.0;0.0;2.0;height
+w45736784;w45736784;w45736784;2025-05-15T16:20:12Z;core;проспект Маршала Жукова, 42 с1;[];estimated;retail;7.6;0.0;2.0;estimated from levels
+w45737534;w45737534;w45737534;2025-11-11T18:18:29Z;core;улица Народного Ополчения, 7 к2;[];estimated;school;13.35;0.0;3.0;estimated from levels
+w45737537;w45737537;w45737537;2025-05-15T16:42:24Z;core;проспект Маршала Жукова, 41 к1;[];estimated;retail;7.6;0.0;2.0;estimated from levels
+w45740187;w45740187;w45740187;2012-09-01T08:42:10Z;core;улица Народного Ополчения, 29 к1 с2;[];estimated;yes;6.0;0.0;1.0;height
+w45749020;w45749020;w45749020;2018-04-29T21:35:21Z;core;улица Народного Ополчения, 5 к2 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w45751132;w45751132;w45751132;2016-01-26T20:00:33Z;edge;улица Народного Ополчения, 35 с5;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w45751133;w45751133;w45751133;2011-05-19T10:35:45Z;edge;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w45751134;w45751134;w45751134;2014-09-08T11:55:33Z;context;улица Расплетина, 5 с1;[];estimated;yes;16.25;0.0;5.0;estimated from levels
+w45751135;w45751135;w45751135;2024-01-19T06:33:03Z;context;улица Расплетина, 1;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w45751136;w45751136;w45751136;2017-01-14T11:49:09Z;context;улица Берзарина, 24;[];estimated;yes;16.25;0.0;5.0;estimated from levels
+w45751137;w45751137;w45751137;2016-01-26T20:00:33Z;core;улица Народного Ополчения, 35 с3;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w45751138;w45751138;w45751138;2016-01-26T20:00:33Z;edge;улица Народного Ополчения, 35 с4;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w460985902;w460985902;w460985902;2016-12-31T20:26:44Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w460985904;w460985904;w460985904;2017-11-11T16:21:52Z;core;;[];estimated;office;3.8;0.0;1.0;estimated from levels
+w46820112;w46820112;w46820112;2016-06-17T09:58:05Z;core;улица Паршина, 6;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w46820115;w46820115;w46820115;2011-09-12T11:47:59Z;context;улица Рогова, 5А с7;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w46820122;w46820122;w46820122;2016-06-24T10:47:13Z;core;улица Генерала Глаголева, 3;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w470504471;w470504471;w470504471;2025-11-08T16:28:50Z;core;улица Саляма Адиля, 7 с5;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w470504475;w470504475;w470504475;2025-11-08T16:28:50Z;core;Карамышевская набережная, 15 с4;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w481769271;w481769271;w481769271;2017-03-21T09:56:56Z;core;Карамышевская набережная, 11 с14;[];unknown;yes;3.25;0.0;;temporary envelope
+w481769272;w481769272;w481769272;2017-03-21T09:56:56Z;core;Карамышевская набережная, 13 с16;[];unknown;yes;3.25;0.0;;temporary envelope
+w484613727;w484613727;w484613727;2025-11-10T16:02:35Z;context;1-я линия Хорошёвского Серебряного Бора, 19;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w484613728;w484613728;w484613728;2025-11-10T12:55:24Z;context;2-я линия Хорошёвского Серебряного Бора, 58 с1;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w484613730;w484613730;w484613730;2025-11-10T16:02:35Z;context;2-я линия Хорошёвского Серебряного Бора, 57 с1;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w48672962;w48672962;w48672962;2016-06-22T14:48:46Z;context;улица Берзарина, 34 с3;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w48672969;w48672969;w48672969;2016-06-22T14:48:46Z;context;улица Берзарина, 34 с16;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w48672970;w48672970;w48672970;2016-06-22T14:48:47Z;context;улица Берзарина, 34 с7;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w48672974;w48672974;w48672974;2016-01-26T20:08:29Z;core;улица Берзарина, 36 с10;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w48672975;w48672975;w48672975;2011-09-12T11:47:57Z;edge;улица Берзарина, 36 с1;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w48672976;w48672976;w48672976;2016-06-22T14:48:47Z;edge;улица Берзарина, 36 с2;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w48672978;w48672978;w48672978;2016-06-22T14:48:48Z;edge;улица Берзарина, 36 с9;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w48672984;w48672984;w48672984;2016-06-22T14:48:46Z;context;улица Берзарина, 34 с13;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w48672987;w48672987;w48672987;2024-09-01T19:11:48Z;context;площадь Академика Курчатова, 1 с334;[];estimated;yes;13.0;0.0;4.0;estimated from levels
+w48672989;w48672989;w48672989;2024-09-01T19:11:48Z;context;площадь Академика Курчатова, 1 с380;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w48672996;w48672996;w48672996;2016-06-22T14:48:46Z;context;улица Берзарина, 34 с12;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w48672997;w48672997;w48672997;2016-06-22T14:48:47Z;context;улица Берзарина, 34 с4;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w48672998;w48672998;w48672998;2016-06-22T14:48:55Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w48673000;w48673000;w48673000;2024-09-01T19:11:48Z;context;площадь Академика Курчатова, 1 с23;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w48673013;w48673013;w48673013;2022-07-25T18:52:50Z;context;улица Берзарина, 34 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w48673036;w48673036;w48673036;2024-09-01T19:11:48Z;context;площадь Академика Курчатова, 1 с25;[];unknown;yes;3.25;0.0;;temporary envelope
+w48673037;w48673037;w48673037;2010-01-22T09:39:12Z;context;;[];unknown;yes;3.25;0.0;;temporary envelope
+w48673202;w48673202;w48673202;2016-06-22T14:48:49Z;context;улица Расплетина, 5 с6;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w48673212;w48673212;w48673212;2022-05-02T10:06:57Z;context;улица Расплетина, 3;[];estimated;office;7.6;0.0;2.0;estimated from levels
+w48673226;w48673226;w48673226;2022-07-25T21:40:12Z;core;улица Берзарина, 28 с31;[];estimated;office;3.8;0.0;1.0;estimated from levels
+w48673233;w48673233;w48673233;2024-01-19T06:33:03Z;context;улица Расплетина, 3 к4;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w48673235;w48673235;w48673235;2024-01-19T06:33:03Z;context;улица Расплетина, 3 к3;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w48673236;w48673236;w48673236;2024-01-19T06:33:03Z;edge;улица Берзарина, 26;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w48673239;w48673239;w48673239;2024-01-19T06:33:03Z;edge;улица Берзарина, 22;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w48747121;w48747121;w48747121;2016-01-26T20:00:32Z;context;улица Народного Ополчения, 35 с27;[];estimated;yes;39.0;0.0;12.0;estimated from levels
+w507033428;w507033428;w507033428;2025-11-11T18:18:29Z;core;улица Маршала Тухачевского, 39 к1;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w523731664;w523731664;w523731664;2025-11-11T18:18:29Z;core;улица Народного Ополчения, 9А;[];estimated;school;13.35;0.0;3.0;estimated from levels
+w52443415;w52443415;w52443415;2024-01-04T15:24:45Z;core;Карамышевский проезд, 7 к1;[];estimated;terrace;9.75;0.0;3.0;estimated from levels
+w52443416;w52443416;w52443416;2025-11-08T16:28:50Z;core;Карамышевская набережная, 15 с6;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w52443417;w52443417;w52443417;2025-11-08T16:28:50Z;core;Карамышевская набережная, 15 с7;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w52443419;w52443419;w52443419;2024-01-10T06:31:04Z;core;проспект Маршала Жукова, 78 к3;[];estimated;commercial;19.0;0.0;5.0;estimated from levels
+w52443422;w52443422;w52443422;2018-04-26T11:01:31Z;core;проспект Маршала Жукова, 78 к2;[];estimated;yes;26.0;0.0;8.0;estimated from levels
+w52443423;w52443423;w52443423;2025-11-08T16:28:50Z;core;набережная Новикова-Прибоя, 1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w52450063;w52450063;w52450063;2025-11-08T16:28:50Z;core;Карамышевская набережная, 15 с3;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w52450066;w52450066;w52450066;2025-09-15T21:45:59Z;core;Карамышевская набережная, 15;[];estimated;church;6.4;0.0;4.0;estimated plinth under church model
+w536335583;w536335583;w536335583;2025-11-08T15:11:43Z;context;;[];unknown;grandstand;3.25;0.0;;temporary envelope
+w553765782;w553765782;w553765782;2018-04-26T11:02:14Z;context;Карамышевская набережная, 30;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w553771633;w553771633;w553771633;2018-01-17T14:48:34Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w553771635;w553771635;w553771635;2018-01-17T14:48:34Z;core;улица Саляма Адиля, 7 с6;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w553771651;w553771651;w553771651;2018-01-17T14:48:35Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w553771655;w553771655;w553771655;2018-01-17T14:48:35Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w565099867;w565099867;w565099867;2022-12-23T18:13:34Z;context;Живописная улица, 21А;[];estimated;apartments;69.96;0.0;22.0;estimated from levels
+w572102219;w572102219;w572102219;2025-11-08T14:00:43Z;context;Живописная улица, 21 с18;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w573255727;w573255727;w573255727;2023-11-15T21:13:14Z;core;улица Берзарина, 15 к1;[];estimated;church;3.25;0.0;1.0;estimated from levels
+w573255728;w573255728;w573255728;2025-11-11T18:18:29Z;core;улица Берзарина, 15Б с1;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w573255758;w573255758;w573255758;2018-03-26T16:30:50Z;core;;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w601330403;w601330403;w601330403;2025-11-11T18:18:29Z;core;;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w601330407;w601330407;w601330407;2025-11-12T07:48:10Z;core;улица Генерала Глаголева, 15 с1;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w616337896;w616337896;w616337896;2025-11-11T18:18:29Z;core;улица Маршала Тухачевского, 35 к1 с3;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w616399830;w616399830;w616399830;2021-06-28T08:55:33Z;core;бульвар Генерала Карбышева, 15А;[];unknown;yes;3.25;0.0;;temporary envelope
+w616400268;w616400268;w616400268;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w27546232;w642976301;w27546232;2018-11-10T23:24:48Z;core;улица Генерала Глаголева, 14;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w136978655;w642976301;w136978655;2018-11-10T23:28:34Z;core;улица Генерала Глаголева, 14;[];estimated;commercial;3.8;0.0;1.0;estimated from levels
+w186373200;w642976402;w186373200;2018-11-10T23:28:42Z;core;Живописная улица, 12 к1;[];estimated;apartments;34.2;0.0;12.0;estimated from levels
+w305513234;w642976402;w305513234;2024-11-13T03:32:30Z;core;Живописная улица, 12 к1;[];estimated;commercial;3.8;0.0;1.0;estimated from levels
+w643068412;w643068412;w643068412;2026-01-20T17:48:00Z;edge;улица Берзарина, 35 с1;[];estimated;yes;9.75;0.0;3.0;estimated from levels
+w27753675;w658517647;w27753675;2018-12-27T17:25:28Z;core;улица Берзарина, 15;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w27753676;w658517647;w27753676;2018-12-27T17:25:28Z;core;улица Берзарина, 15;[];estimated;apartments;39.9;0.0;14.0;estimated from levels
+w303509258;w658517647;w303509258;2018-12-27T17:27:06Z;core;улица Берзарина, 15;['w481200841'];estimated;commercial;3.6;0.0;1.0;estimated from levels
+w303509258-p1;w658517647;w303509258;2018-12-27T17:27:06Z;core;улица Берзарина, 15;['w481200841'];estimated;commercial;3.6;0.0;1.0;estimated from levels
+w303509258-p2;w658517647;w303509258;2018-12-27T17:27:06Z;core;улица Берзарина, 15;['w481200841'];estimated;commercial;3.8;3.6;1.0;estimated from levels
+w66860550;w66860550;w66860550;2025-11-11T18:18:29Z;core;Живописная улица, 6 к1 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w66860551;w66860551;w66860551;2025-09-14T06:06:40Z;context;Живописная улица, 28 к1;[];estimated;church;3.25;0.0;1.0;estimated from levels
+w66860619;w66860619;w66860619;2024-11-13T03:32:58Z;core;Живописная улица, 11 к2 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w66860638;w66860638;w66860638;2025-11-08T16:28:50Z;context;Живописная улица, 21 с20;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w66860651;w66860651;w66860651;2025-11-08T16:28:50Z;core;Живописная улица, 16 с2;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w66860655;w66860655;w66860655;2024-11-13T03:31:11Z;context;Живописная улица, 21 с5;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w66860713;w66860713;w66860713;2025-11-08T15:11:43Z;context;Живописная улица, 28 с3;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w66860714;w66860714;w66860714;2025-11-08T16:28:50Z;core;Живописная улица, 17 к2 с2;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w66860724;w66860724;w66860724;2025-11-11T18:18:29Z;core;Живописная улица, 6 к3 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w66860727;w66860727;w66860727;2024-03-29T22:47:22Z;context;Живописная улица, 26 с5;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w66860728;w66860728;w66860728;2025-11-08T16:28:50Z;core;Живописная улица, 12 к2 с2;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w66860729;w66860729;w66860729;2018-01-21T22:47:52Z;context;Живописная улица, 21 к4 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w66860732;w66860732;w66860732;2023-10-29T11:23:48Z;context;Живописная улица, 21 с4;[];estimated;sports_centre;9.75;0.0;3.0;estimated from levels
+w66860744;w66860744;w66860744;2024-11-13T03:32:47Z;core;Живописная улица, 5 к1 с1;[];estimated;yes;6.0;0.0;2.0;height
+w66860753;w66860753;w66860753;2025-11-08T16:28:50Z;core;Живописная улица, 5 к7 с3;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w66860766;w66860766;w66860766;2025-11-08T15:11:43Z;context;Живописная улица, 21 с3;[];estimated;commercial;11.4;0.0;3.0;estimated from levels
+w66860767;w66860767;w66860767;2025-11-11T18:18:29Z;core;Живописная улица, 8 к1 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w66860772;w66860772;w66860772;2018-01-21T22:47:55Z;context;Живописная улица, 21 к4;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w66860779;w66860779;w66860779;2025-11-08T16:28:50Z;core;Живописная улица, 14 к1;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w66860780;w66860780;w66860780;2024-11-13T03:32:24Z;core;Живописная улица, 22 к1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w66860782;w66860782;w66860782;2023-10-29T11:23:48Z;core;Живописная улица, 21 к2;[];estimated;sports_hall;6.5;0.0;2.0;estimated from levels
+w66860789;w66860789;w66860789;2025-11-08T16:28:50Z;core;Живописная улица, 3 к1 с1;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w720426660;w720426660;w720426660;2025-11-05T11:54:43Z;context;Карамышевская набережная, 22А;[];estimated;apartments;66.78;0.0;21.0;estimated from levels
+w723171492;w723171492;w723171492;2025-05-15T16:41:39Z;core;проспект Маршала Жукова, 39А к2;[];estimated;apartments;63.0;0.0;18.0;height
+w723171493;w723171493;w723171493;2025-05-15T16:41:42Z;core;проспект Маршала Жукова, 39А к1;[];estimated;apartments;63.0;0.0;18.0;height
+w737356421;w737356421;w737356421;2024-04-19T13:22:36Z;context;улица Берзарина, 28А к4;[];estimated;apartments;76.32;0.0;24.0;estimated from levels
+w737356422;w737356422;w737356422;2024-04-19T13:22:36Z;context;улица Берзарина, 28А к3;[];estimated;apartments;76.32;0.0;24.0;estimated from levels
+w737356423;w737356423;w737356423;2024-04-19T13:22:36Z;context;улица Берзарина, 28А к2;[];estimated;apartments;76.32;0.0;24.0;estimated from levels
+w751362684;w751362684;w751362684;2025-11-11T18:18:29Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w754824646;w754824646;w754824646;2025-11-09T12:29:48Z;context;Таманская улица, 3 с32;[];estimated;detached;9.75;0.0;3.0;estimated from levels
+w754824647;w754824647;w754824647;2025-11-09T13:02:32Z;context;Таманская улица, 3 с30;[];estimated;detached;9.75;0.0;3.0;estimated from levels
+w754824648;w754824648;w754824648;2025-11-09T13:02:32Z;context;Таманская улица, 3 с31;[];estimated;detached;9.75;0.0;3.0;estimated from levels
+w754824649;w754824649;w754824649;2025-11-09T13:02:32Z;context;Таманская улица, 3 с29;[];estimated;detached;9.75;0.0;3.0;estimated from levels
+w754824675;w754824675;w754824675;2021-03-25T10:31:04Z;context;Таманская улица, 3 с4;[];estimated;apartments;9.54;0.0;3.0;estimated from levels
+w758313431;w758313431;w758313431;2019-12-24T08:28:36Z;context;улица Народного Ополчения, 4;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w763914819;w763914819;w763914819;2020-01-16T13:46:59Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w802664316;w802664316;w802664316;2020-05-11T17:43:59Z;core;;[];unknown;yes;3.25;0.0;;temporary envelope
+w81197704;w81197704;w81197704;2024-01-14T07:14:11Z;core;набережная Новикова-Прибоя, 9 к2 с1;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w81197708;w81197708;w81197708;2024-01-14T07:14:11Z;core;набережная Новикова-Прибоя, 10А;[];estimated;commercial;7.6;0.0;2.0;estimated from levels
+w81200981;w81200981;w81200981;2018-04-26T11:01:37Z;core;улица Генерала Глаголева, 6 к4;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w81550271;w81550271;w81550271;2016-06-16T09:06:44Z;core;улица Маршала Тухачевского;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w83059656;w83059656;w83059656;2013-06-24T16:33:25Z;context;улица Народного Ополчения, 10 к2 с3;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w83257764;w83257764;w83257764;2024-05-04T11:30:45Z;edge;;[];estimated;retail;3.8;0.0;1.0;estimated from levels
+w83257875;w83257875;w83257875;2025-11-11T18:18:29Z;context;улица Народного Ополчения, 22 к2 с3;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w83258038;w83258038;w83258038;2025-11-11T18:18:29Z;context;улица Народного Ополчения, 22 к2 с2;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w85419680;w85419680;w85419680;2016-06-16T09:06:43Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w85419681;w85419681;w85419681;2026-08-28T08:36:13Z;core;улица Генерала Глаголева, 30 к6 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w86305947;w86305947;w86305947;2018-01-17T13:30:07Z;context;проспект Маршала Жукова, 26 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w88968428;w88968428;w88968428;2017-03-18T07:05:17Z;context;;[];estimated;industrial;22.75;0.0;7.0;estimated from levels
+w88968441;w88968441;w88968441;2017-03-18T07:05:18Z;context;;[];estimated;industrial;22.75;0.0;7.0;estimated from levels
+w88972777;w88972777;w88972777;2013-06-24T16:34:27Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w88973722;w88973722;w88973722;2013-06-24T16:34:30Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w89047073;w89047073;w89047073;2017-03-18T07:05:18Z;context;;[];estimated;industrial;22.75;0.0;7.0;estimated from levels
+w89047074;w89047074;w89047074;2017-01-31T08:20:38Z;core;Карамышевская набережная, вл11 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w89047082;w89047082;w89047082;2017-03-18T07:05:18Z;core;;[];estimated;industrial;22.75;0.0;7.0;estimated from levels
+w89047098;w89047098;w89047098;2017-03-18T07:05:18Z;context;;[];estimated;industrial;22.75;0.0;7.0;estimated from levels
+w89047147;w89047147;w89047147;2017-03-18T07:05:18Z;context;;[];estimated;industrial;22.75;0.0;7.0;estimated from levels
+w89047148;w89047148;w89047148;2017-01-31T08:20:39Z;core;Карамышевская набережная, вл11;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w89148346;w89148346;w89148346;2010-12-11T21:37:32Z;core;улица Саляма Адиля, 2 с31;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w89148348;w89148348;w89148348;2010-12-11T21:37:32Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w89148371;w89148371;w89148371;2024-01-13T15:02:31Z;core;улица Народного Ополчения, 9 к2;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w89148375;w89148375;w89148375;2019-07-14T12:08:42Z;core;улица Саляма Адиля, 2/44 с7;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+w89148385;w89148385;w89148385;2010-12-11T21:37:45Z;core;улица Саляма Адиля, 2/44 с9;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+w89148400;w89148400;w89148400;2011-10-29T16:19:49Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w89148408;w89148408;w89148408;2024-06-20T01:24:39Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w89148421;w89148421;w89148421;2019-07-14T12:08:42Z;core;улица Саляма Адиля, 2/44 с15;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+w89148422;w89148422;w89148422;2010-12-11T21:37:56Z;core;улица Саляма Адиля, 2/44 с19;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+w89148431;w89148431;w89148431;2010-12-11T21:37:59Z;core;улица Саляма Адиля, 2/44 с18;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+w89148451;w89148451;w89148451;2019-07-14T12:08:42Z;core;улица Саляма Адиля, 2 к2 с2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w89148456;w89148456;w89148456;2010-12-11T21:38:04Z;core;улица Саляма Адиля, 2/44 с17;[];estimated;hospital;3.8;0.0;1.0;estimated from levels
+w897368424;w897368424;w897368424;2025-11-11T18:18:29Z;core;;[];estimated;school;24.0;0.0;3.0;height
+w897368425;w897368425;w897368425;2024-04-16T12:55:28Z;core;улица Народного Ополчения, 9 к4;[];estimated;apartments;14.25;0.0;5.0;estimated from levels
+w903720664;w903720664;w903720664;2025-11-11T18:18:29Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w903729829;w903729829;w903729829;2022-08-13T12:16:51Z;edge;;[];unknown;service;3.25;0.0;;temporary envelope
+w905133564;w905133564;w905133564;2021-02-09T16:30:23Z;core;;[];estimated;commercial;8.0;0.0;2.0;height
+w922027095;w922027095;w922027095;2021-03-25T10:31:04Z;context;Таманская улица, 3 с33;[];estimated;industrial;3.25;0.0;1.0;estimated from levels
+w93587280;w93587280;w93587280;2011-09-15T17:18:38Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w93593099;w93593099;w93593099;2020-07-22T22:46:34Z;core;Карамышевский проезд, 9 с1;[];estimated;industrial;9.75;0.0;3.0;estimated from levels
+w939000179;w939000179;w939000179;2024-01-27T21:22:20Z;context;улица Народного Ополчения, 20А;[];unknown;yes;3.25;0.0;;temporary envelope
+w95426432;w95426432;w95426432;2011-05-19T14:01:26Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w95506854;w95506854;w95506854;2025-11-08T15:11:43Z;core;улица Генерала Глаголева, 23 к2;[];estimated;kindergarten;9.75;0.0;3.0;estimated from levels
+w95528124;w95528124;w95528124;2025-11-09T21:55:31Z;context;улица Маршала Тухачевского, 14 к1 с2;[];estimated;yes;6.0;0.0;1.0;height
+w95528212;w95528212;w95528212;2016-06-24T10:47:17Z;context;улица Маршала Тухачевского;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w95528228;w95528228;w95528228;2025-11-10T20:50:51Z;context;улица Маршала Тухачевского, 16 к1;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+w95528253;w95528253;w95528253;2016-06-24T10:47:18Z;context;улица Маршала Тухачевского;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w95528257;w95528257;w95528257;2025-11-10T20:50:51Z;context;улица Маршала Тухачевского, 16 к2;[];estimated;apartments;54.06;0.0;17.0;estimated from levels
+w95637965;w95637965;w95637965;2025-11-08T15:11:43Z;core;Живописная улица, 11 к3;[];estimated;school;13.35;0.0;3.0;estimated from levels
+w95639181;w95639181;w95639181;2016-06-22T14:48:54Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w95639784;w95639784;w95639784;2025-11-08T15:11:43Z;context;;[];unknown;garage;3.25;0.0;;temporary envelope
+w958785103;w958785103;w958785103;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w961333535;w961333535;w961333535;2025-11-11T18:18:29Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w96636933;w96636933;w96636933;2024-01-06T07:31:38Z;context;улица Народного Ополчения, 38 к3;[];estimated;office;19.0;0.0;5.0;estimated from levels
+w96711040;w96711040;w96711040;2016-01-26T20:08:23Z;core;улица Берзарина, 15А с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w96711043;w96711043;w96711043;2023-09-17T22:55:32Z;core;;[];estimated;roof;4.25;3.8;1.0;estimated canopy
+w96711050;w96711050;w96711050;2016-08-09T08:23:52Z;core;улица Берзарина, 26 к1;[];estimated;yes;6.5;0.0;2.0;estimated from levels
+w96946601;w96946601;w96946601;2017-01-14T11:49:09Z;core;улица Берзарина, 26 к2;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w98733662;w98733662;w98733662;2021-04-18T08:41:54Z;context;улица Расплетина, 4 с5;[];estimated;garages;3.25;0.0;1.0;estimated from levels
+w98733675;w98733675;w98733675;2021-04-18T08:42:46Z;context;улица Расплетина, 6 к3;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w98765472;w98765472;w98765472;2016-01-26T20:00:33Z;core;улица Народного Ополчения, 35 с6;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w98765490;w98765490;w98765490;2016-01-26T20:00:32Z;context;улица Народного Ополчения, 35 с16;[];unknown;yes;3.25;0.0;;temporary envelope
+w98765493;w98765493;w98765493;2016-01-26T20:00:31Z;context;улица Народного Ополчения, 35 с10;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w98765494;w98765494;w98765494;2025-12-13T03:22:53Z;context;улица Народного Ополчения, 35 с1;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w98787694;w98787694;w98787694;2016-06-22T14:48:40Z;context;улица Берзарина, 28 с4;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w98787697;w98787697;w98787697;2024-01-19T06:33:03Z;context;улица Расплетина, 3 к2;[];estimated;apartments;25.65;0.0;9.0;estimated from levels
+w98787707;w98787707;w98787707;2023-05-28T13:46:02Z;context;улица Расплетина, 3 к3 с4;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w98787776;w98787776;w98787776;2026-03-02T19:49:48Z;context;улица Расплетина, 3 к2 с1;[];estimated;service;3.25;0.0;1.0;estimated from levels
+w98787793;w98787793;w98787793;2012-02-22T10:06:57Z;context;;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w98787820;w98787820;w98787820;2016-06-22T14:48:41Z;context;улица Расплетина, 3 к3 с3;[];estimated;yes;3.25;0.0;1.0;estimated from levels
+w99411715;w99411715;w99411715;2016-12-11T15:47:00Z;core;;[];estimated;yes;3.25;0.0;1.0;estimated from levels

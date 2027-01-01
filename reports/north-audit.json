@@ -1,0 +1,86 @@
+{
+  "osm": {
+    "timestamp_osm_base": "2026-12-26T00:00:00Z",
+    "copyright": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "osm_sha256": "c8b8b668585ec106d4a9246c53f3a36913b08a831467fed97c42d3616bb70389",
+  "counts": {
+    "node": 64950,
+    "way": 14517,
+    "relation": 1725
+  },
+  "controls_checked_in_full_pbf": [
+    251301783
+  ],
+  "all_controls_match": true,
+  "wgs84_origin": [
+    37.46554,
+    55.77336
+  ],
+  "combined_geom_valid": true,
+  "combined_equals_union": true,
+  "terrain_extent": [
+    -1650.0,
+    -2620.0,
+    1670.0,
+    1100.0
+  ],
+  "terrain_step": 4,
+  "all_road_vertices_covered": true,
+  "principal_carriageways": [
+    {
+      "direction": "east",
+      "start_xz": [
+        -1237.328,
+        -448.193
+      ],
+      "end_xz": [
+        571.658,
+        -233.223
+      ],
+      "ways": [
+        "w554814011",
+        "w157471703",
+        "w637516489",
+        "w1241633698",
+        "w1241633694",
+        "w1241633695",
+        "w1241633693",
+        "w86205881",
+        "w1241633690",
+        "w131700459",
+        "w86205876"
+      ],
+      "points": 140,
+      "length_m": 1905.96,
+      "length_in_red_union_m": 1680.19,
+      "peak_node_to_node_grade_percent": 7.51
+    },
+    {
+      "direction": "west",
+      "start_xz": [
+        704.676,
+        -206.277
+      ],
+      "end_xz": [
+        -1247.931,
+        -461.878
+      ],
+      "ways": [
+        "w157471693",
+        "w1241633680",
+        "w1241633679",
+        "w362901441",
+        "w1241633678",
+        "w1241633677",
+        "w132386417",
+        "w157471597"
+      ],
+      "points": 158,
+      "length_m": 2057.33,
+      "length_in_red_union_m": 1842.63,
+      "peak_node_to_node_grade_percent": 5.6
+    }
+  ],
+  "scope": "Geometry, same-node offsets, directed adjacency and direct node turn restrictions. No traffic simulation or surveyed heights."
+}
