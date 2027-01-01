@@ -23,6 +23,28 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
   return cells.get(k)!
  }
  const wall=new T.MeshStandardMaterial({roughness:.7}),glass=new T.MeshStandardMaterial({color:0x536672,metalness:.57,roughness:.1,envMapIntensity:1.45})
+ // Store glazing has a second, recessed plane of light. Use local aperture
+ // coordinates so the interior stays attached to each shop as the camera turns.
+ const dusk={value:0}
+ glass.onBeforeCompile=s=>{
+  s.uniforms.dusk=dusk
+  s.vertexShader='varying vec3 opening; varying vec2 faceSize;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+   #include <begin_vertex>
+   opening=position;
+   faceSize=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));`)
+  s.fragmentShader='varying vec3 opening; varying vec2 faceSize; uniform float dusk;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+   if (opening.z>.49 && faceSize.y>1.34 && faceSize.y<3.33 && faceSize.x>1.08) {
+    vec3 eye=normalize(vViewPosition);
+    float slide=dot(eye,normalize(dFdx(vViewPosition)));
+    vec2 q=opening.xy*faceSize+vec2(slide,eye.y)*.78;
+    float lamp=(1.-smoothstep(.11,.22,abs(fract(q.x*.78)-.5)))*(1.-smoothstep(.024,.065,abs(q.y-.74)));
+    float shelf=smoothstep(.07,.11,abs(fract(q.y*2.7)-.5))*smoothstep(.03,.14,abs(fract(q.x*3.3)-.5));
+    float goods=(1.-smoothstep(-.22,.06,q.y))*shelf*(.48+.45*cos(floor(q.x*3.3)*12.+floor(q.y*2.7)));
+    vec3 warm=vec3(1.,.62,.29);
+    outgoingLight=outgoingLight*.58+warm*(.014+.13*dusk+(.13+.4*dusk)*goods+lamp*(.78+2.3*dusk));
+   }
+   #include <opaque_fragment>`)
+ }
  const cols=estimated?16:4,rows=Math.ceil(Math.max(1,estimated?data.retail.length:96)/cols)
  const W=estimated?256:512,H=estimated?52:106
  const {ctx,mat}=signBoard(cols*W,rows*H)
@@ -116,7 +138,8 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
  scene.userData[estimated?'osmSigns':'streetSigns']=slot
  return (x:number,z:number,late:boolean,on=true)=>{
   mat.emissiveIntensity=late?1.16:.22
-  glass.emissive.setHex(late?0x64452c:0)
+  dusk.value=Number(late)
+  glass.emissive.setHex(late?0x312722:0)
   for(const c of cells.values())c.group.visible=on&&(c.center.x-x)**2+(c.center.z-z)**2<(c.r+(estimated?215:320))**2
  }
 }
@@ -131,6 +154,24 @@ function retailColor(name:string,type:string){
 export function streetRender(scene:T.Scene,data:any,ground:Ground){
  const local=shopLayer(scene,data.buildings,ground,false,data)
  const retail=shopLayer(scene,data.buildings,ground,true,data)
+ const rotunda=data.buildings.find((b:any)=>b.id==='w42747325')
+ if(rotunda){
+  const dome=new T.Group()
+  dome.position.set(1578.22,ground(rotunda.origin[0],rotunda.origin[1])+8.22,-2372.18)
+  const metal=new T.MeshStandardMaterial({color:0x475668,metalness:.53,roughness:.38})
+  const crown=new T.Mesh(new T.SphereGeometry(5.21,36,14,0,Math.PI*2,0,Math.PI*.5),metal)
+  crown.scale.y=.73
+  dome.add(crown)
+  for(let i=0;i<18;i++){
+   const rib=new T.Mesh(new T.TorusGeometry(5.21,.046,5,16,Math.PI/2),metal)
+   rib.rotation.y=i*Math.PI/9;rib.scale.y=.73;dome.add(rib)
+  }
+  const cap=new T.Mesh(new T.CylinderGeometry(1.16,1.34,.64,20),metal)
+  cap.position.y=3.91
+  dome.add(cap)
+  dome.traverse(t=>{t.receiveShadow=t.castShadow=true})
+  scene.add(dome)
+ }
  const mall=fifthAvenue(scene,data.buildings.find((b:any)=>b.id===mallId),ground)
  return Object.assign((x:number,z:number,evening:boolean,enabled:boolean)=>{
   local(x,z,evening);retail(x,z,evening,enabled);mall(x,z,evening)

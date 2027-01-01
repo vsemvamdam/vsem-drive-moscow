@@ -38,11 +38,13 @@
 
 У [ТЦ «Пятая Авеню»](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=avenue) можно рассмотреть закруглённый фасад, остекление и два яруса вывесок. Посмотрите на [западное крыло](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=avenue-west) или [две башни у перекрёстка](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=bir-32-k1). Клавиша **L** включает подсветку. В режиме «Качество» в стёклах ТЦ отражается окружающая застройка.
 
+У метро «Октябрьское Поле» осмотрите [витрины дома 16](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=field16-metro), [веранду дома 18](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=square-18), [два ряда магазинов дома 19](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=field19-biryuzova) и [купол дома 21](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=square-dome).
+
 [Авиационная, 63](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=avi-63) · [Маршала Бирюзова, 28 и 30](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=bir-30-28) · [Берзарина, 12](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=ber-12) · [Хорошёвское шоссе, 3](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=archive-khor-3)
 
-На 420 зданиях доступны 986 дополнительных витрин с названиями из OpenStreetMap. Найдите магазин или салон по названию в поиске карты. Точное место на стене, оформление и размеры этих витрин оценочные. В настройках их можно скрыть переключателем «Витрины по OSM». Вывески, смоделированные по уличным видам, останутся на месте.
+На 416 зданиях доступны 954 дополнительных витрин с названиями из OpenStreetMap. Найдите магазин или салон по названию в поиске карты. Точное место на стене, оформление и размеры этих витрин оценочные. В настройках их можно скрыть переключателем «Витрины по OSM». Вывески, смоделированные по уличным видам, останутся на месте.
 
-В границе карты частично сверены 47 из 5 143 объектов. Для 45 есть наблюдения по снимкам 2026 года. Ещё для двух использованы виды 2025 года, где более свежей съёмки в списке не было.
+В границе карты частично сверены 51 из 5 143 объектов. Для 49 есть наблюдения по снимкам 2026 года. Ещё для двух использованы виды 2025 года, где более свежей съёмки в списке не было.
 
 Посмотрите [аркаду на Авиационной](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=arcade) и [въезд у дома 79](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=gate). Перейдите к [школе на Берзарина, 30В](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=school) или [витринам дома 21А](https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey=market). Нажмите F, чтобы сесть за руль на ближайшей дороге.
 
