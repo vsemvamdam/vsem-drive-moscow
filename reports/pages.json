@@ -1,0 +1,20 @@
+{
+  "host": "https://vsemvamdam.github.io/vsem-drive-moscow/",
+  "test": "https://github.com/vsemvamdam/vsem-drive-moscow/actions/runs/53061405291",
+  "commit": "6f62c47120cb7ba959d9c06e7d3769bd3e2ed087",
+  "browser": "Chrome, Linux, SwiftShader, PAGES_SOFTWARE=1",
+  "pass": true,
+  "errors": [],
+  "failed": [],
+  "writes": [],
+  "readyMs": 13158,
+  "drivenMetres": 5.140178290264826,
+  "build": [
+    "/vsem-drive-moscow/assets/index-yGSktzD-.js"
+  ],
+  "render": [
+    237,
+    8189,
+    0
+  ]
+}

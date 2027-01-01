@@ -4,6 +4,8 @@
   "errors": [],
   "failed": [],
   "writes": [],
+  "readyMs": 4754,
+  "drivenMetres": 5.004838537861787,
   "build": [
     "/vsem-drive-moscow/assets/index-yGSktzD-.js"
   ],
@@ -11,5 +13,6 @@
     237,
     8189,
     0
-  ]
+  ],
+  "editUndo": true
 }
