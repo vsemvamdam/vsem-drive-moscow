@@ -14,6 +14,27 @@ for(const b of buildings){
  if(!obj.address)obj.address=b.address||b.name||''
  obj.rings.push(b.ring.map(([x,y])=>[Math.round(x*10)/10,Math.round(y*10)/10]))
 }
+// Estimated shop positions only guide the next inspection. Preserve the source camera coordinates.
+const byPart=new Map(buildings.map(b=>[b.id,b]))
+for(const t of data('retail')){
+ const b=byPart.get(t.building),r=index.get(b?.parent)
+ if(!r||r.seen.length)continue
+ const [x,z]=b.ring[t.edge],[u,v]=b.ring[(t.edge+b.ring.length-1)%b.ring.length]
+ const dx=u-x,dz=v-z,length=Math.hypot(dx,dz)
+ if(length<.1||t.u<0||t.u>length)continue
+ const p=[x+dx*t.u/length,z+dz*t.u/length],nx=-dz/length,nz=dx/length
+ r.shops??=[]
+ r.shops.push({name:t.name,p:p.map(n=>+n.toFixed(2))})
+ for(const a of r.points){
+  const X=a.p[0]-p[0],Z=a.p[1]-p[1],d=Math.hypot(X,Z)||1,bearing=a.yaw*Math.PI/180
+  const alignment=(Z*Math.cos(bearing)-X*Math.sin(bearing))/d
+  const front=(X*nx+Z*nz)/d
+  if(front>.15&&alignment>Math.cos(a.fov*Math.PI/360)){
+   a.score=(a.score??0)+alignment*front/(1+d*.028)
+  }
+ }
+}
+for(const r of index.values())if(r.shops)r.points.sort((a,b)=>(b.score??0)-(a.score??0))
 const rows=[...index.values()].sort((a,b)=>Boolean(b.seen.length)-Boolean(a.seen.length)||Number(!a.address)-Number(!b.address)||a.address.localeCompare(b.address,'ru',{numeric:true})||a.id.localeCompare(b.id))
 assert.equal(rows.length,stats.buildings)
 assert.equal(rows.filter(r=>r.seen.length).length,stats.partial)
@@ -37,13 +58,13 @@ input,select,button,a{font:inherit;color:inherit;border-radius:9px;border:1px so
 @media(max-width:800px){section{grid-template-columns:1fr}#list{max-height:155px}main{padding:12px}aside,article{padding:14px}.stats{gap:20px}nav{font-size:14px}input,select{font-size:16px}}
 </style>
 <main><header><div><b>VSEM DRIVE · МОСКВА</b><h1>Сверка домов · ${years}</h1></div><div class="stats" id="stats"></div></header>
-<section><aside><input id="q" type="search" aria-label="Адрес или номер OSM" placeholder="Улица, номер дома или OSM">
-<select id="filter" aria-label="Статус сверки"><option value="all">Все объекты</option><option value="seen">Частичная сверка</option><option value="plan">Есть расчётный ракурс</option><option value="missing">Нужно найти точку</option><option value="dispute">Расхождение с планом</option></select>
+<section><aside><input id="q" type="search" aria-label="Адрес или номер OSM" placeholder="Улица, магазин или OSM">
+<select id="filter" aria-label="Статус сверки"><option value="all">Все объекты</option><option value="seen">Частичная сверка</option><option value="shops">Витрины без сверки · ${rows.filter(r=>r.shops).length}</option><option value="plan">Есть расчётный ракурс</option><option value="missing">Нужно найти точку</option><option value="dispute">Расхождение с планом</option></select>
 <div class="bar"><span class="count" id="count"></span><nav><button id="prev" title="Предыдущий дом">←</button><button id="next" title="Следующий дом">→</button></nav></div>
 <div id="list"></div></aside>
 <article><div class="bar"><span id="state"></span><small id="osm"></small></div>
 <h2 id="address"></h2><small id="details"></small><canvas id="map" aria-label="План дома и направление взгляда"></canvas><select id="camera" aria-label="Точка обзора"></select>
-<p id="note"></p><nav id="links"></nav><p style="margin-top:12px"><small>При переходе в Яндекс Карты проверьте год. Сервис может изменить точку или выбрать другой сезон и год. В расчёте видимости учтена геометрия зданий. Деревья и машины могут закрывать обзор.</small></p></article></section>
+<p id="note"></p><p id="retail" hidden></p><nav id="links"></nav><p style="margin-top:12px"><small>При переходе в Яндекс Карты проверьте год. Сервис может изменить точку или выбрать другой сезон и год. В расчёте видимости учтена геометрия зданий. Деревья и машины могут закрывать обзор.</small></p></article></section>
 <footer><span>Контуры © OpenStreetMap contributors · ODbL 1.0 · 26.12.2026 · Север вверху</span><span>Уличные наблюдения по Яндекс Картам · ${years}</span></footer></main>
 <script type="application/json" id="data">${json}</script>
 <script>
@@ -64,8 +85,8 @@ const fold=s=>s.toLowerCase().replaceAll('ё','е').replace(/корпус|кор
 const dispute=r=>disputed.find(v=>v.id===r.id)
 function search(){
  const text=fold($('q').value),mode=$('filter').value
- matches=rows.filter(r=>fold(label(r)+r.id).includes(text)&&
-  (mode==='all'||mode.startsWith('year-')&&rowYears(r).includes(Number(mode.slice(5)))||mode==='dispute'&&dispute(r)||mode==='seen'&&r.seen.length||
+ matches=rows.filter(r=>(fold(label(r)+r.id).includes(text)||r.shops?.some(s=>fold(s.name).includes(text)))&&
+  (mode==='all'||mode==='shops'&&r.shops||mode.startsWith('year-')&&rowYears(r).includes(Number(mode.slice(5)))||mode==='dispute'&&dispute(r)||mode==='seen'&&r.seen.length||
    !r.seen.length&&!dispute(r)&&(mode==='plan'&&r.open||mode==='missing'&&!r.open)))
  pick(0)
 }
@@ -97,6 +118,8 @@ function pick(i){
 function show(){
  const r=matches[selected],v=options[$('camera').selectedIndex]
  $('links').replaceChildren()
+ $('retail').hidden=!r.shops
+ $('retail').textContent=r.shops?'Голубые точки показывают примерные места по OpenStreetMap. Названия требуют сверки. '+[...new Set(r.shops.map(s=>s.name))].join(' · '):''
  function link(label,url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';$('links').append(a)}
  $('note').textContent=dispute(r)?.reason||(v?.id?v.houses[r.id]+(v.approximate?' Положение камеры приблизительное.':''):v?'Покрытие панорамами этой точки пока не подтверждено.':'Нужен дополнительный ракурс. По плану не удалось подобрать точку обзора на дорожке.')
  if(v?.id)link('Открыть вид в 3D','https://vsemvamdam.github.io/vsem-drive-moscow/?day&survey='+v.id)
@@ -130,7 +153,12 @@ function draw(){
    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(d,0);ctx.strokeStyle='#ffdd85';ctx.lineWidth=1.8/scale;ctx.stroke()
    ctx.beginPath();ctx.arc(0,0,5/scale,0,2*Math.PI);ctx.fillStyle='#ffe4a4';ctx.fill()
  }
- ctx.restore();const size=[.5,1,2,5,10,20,50,100,200].filter(n=>n*scale<92).pop()||.5
+ ctx.restore()
+ for(const s of r.shops??[]){
+   ctx.beginPath();ctx.arc(w/2+(s.p[0]-x)*scale,h/2+(s.p[1]-y)*scale,4,0,2*Math.PI)
+   ctx.fillStyle='#6dcdfb';ctx.fill();ctx.strokeStyle='#142831';ctx.lineWidth=1.5;ctx.stroke()
+ }
+ const size=[.5,1,2,5,10,20,50,100,200].filter(n=>n*scale<92).pop()||.5
  ctx.fillStyle='white';ctx.fillRect(17,h-17,scale*size,2);ctx.font='12px system-ui';ctx.fillText(size+' м',17,h-23);ctx.fillText('С ↑',w-38,25)
 }
 $('camera').onchange=show;$('q').oninput=search;$('filter').onchange=search

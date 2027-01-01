@@ -4,10 +4,10 @@
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 8953,
+  "readyMs": 13241,
   "drivenMetres": 5.004838537861787,
   "build": [
-    "/vsem-drive-moscow/assets/index-BIr8gG0g.js"
+    "/vsem-drive-moscow/assets/index-CTIUkYKd.js"
   ],
   "render": [
     1100,
@@ -31,13 +31,18 @@
     "kuus-7-2",
     "zhiv-medical",
     "len-77-3",
+    "vol-cheb",
+    "vasil-5",
+    "south-28",
+    "khor-88",
+    "vasil-mall",
     "arcade"
   ],
-  "survey": 115,
+  "survey": 183,
   "shopfronts": [
-    806,
+    680,
     24,
-    263
+    394
   ],
   "editUndo": true
 }

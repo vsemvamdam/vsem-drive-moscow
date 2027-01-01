@@ -12,6 +12,7 @@ const top=['vol-cheb','vasil-5','south-28','khor-88','vasil-mall','vasil-17','vo
 const rank=o=>top.indexOf(o.id)<0?100:top.indexOf(o.id)
 const game='https://vsemvamdam.github.io/vsem-drive-moscow/'
 const rows=[]
+const recent=new Set(['vol','south','khor','vasil'])
 for(const v of views){
  const id=v.id,street=id==='vasil-church'?'Авиационная':id.startsWith('vasil-')&&Object.keys(v.houses).some(k=>names.get(k)?.includes('Василевского'))?'Маршала Василевского':streets[id.split('-')[0]]
  if(!street||!id.includes('-'))continue
@@ -20,23 +21,37 @@ for(const v of views){
   assert(frames[key]?.err===0&&frames[key].tiles===0&&existsSync('reports/district/'+key+'.jpg'),key)
   return 'district/'+key+'.jpg'
  }
- const address=[...new Set(Object.keys(v.houses).map(k=>names.get(k)).filter(Boolean))].join(' · ')||street
+ const address=id==='vol-side'?'У Волоколамского шоссе, 14':id==='vol-arches'?'Волоколамское шоссе, 6 и 8':[...new Set(Object.keys(v.houses).map(k=>names.get(k)).filter(Boolean))].join(' · ')||street
  const night=!!frames[id+'-night']
- rows.push({id,street,address,year:v.year,notes:Object.values(v.houses),pano:angle(v),day:shot(id),night:night?shot(id+'-night'):null})
+ rows.push({id,street,address,recent:recent.has(id.split('-')[0]),year:v.year,notes:Object.values(v.houses),pano:angle(v),day:shot(id),night:night?shot(id+'-night'):null})
 }
 rows.sort((a,b)=>rank(a)-rank(b)||a.street.localeCompare(b.street,'ru')||a.address.localeCompare(b.address,'ru',{numeric:true}))
 assert(rows.length>=162)
+const added=rows.filter(r=>r.recent)
+assert.equal(added.length,84)
+const covered=new Map()
+for(const row of added){
+ const {p,houses,year}=views.find(v=>v.id===row.id)
+ const {pos}=frames[row.id]
+ assert(Math.hypot(pos.x-p[0],pos.z-p[1])<.01,row.id)
+ for(const id of Object.keys(houses)){
+  if(covered.has(id))assert.equal(covered.get(id),year,id)
+  covered.set(id,year)
+ }
+}
+assert.equal(covered.size,68)
+assert.equal([...covered.values()].filter(year=>year===2026).length,33)
 const html=`<!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VSEM Drive · Улицы Москвы</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111619;color:#f3f5f5;font:16px/1.5 'Segoe UI',Arial,sans-serif}main{max-width:1540px;padding:clamp(18px,4vw,60px);margin:auto}header,nav,.links,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}strong{letter-spacing:.04em}i{display:inline-grid;place-items:center;background:#ffd15e;color:#14191e;border-radius:7px;font:900 20px Arial;width:33px;height:33px;margin-right:10px}h1{font-size:clamp(30px,4vw,56px);letter-spacing:-.035em;line-height:1.05;margin:42px 0 15px}header,small,p,summary{color:#b6c2c5}small{font-size:14px}p{margin:0;max-width:820px}nav{margin:29px 0 18px}select,input,a,button{color:inherit;font:inherit;border:1px solid #445054;border-radius:9px;background:#20272b;min-width:0;cursor:pointer;padding:10px 14px}input{flex:1;cursor:text;min-width:min(100%,245px)}button:hover,a:hover,select:hover{border-color:#ffcf54}a{text-decoration:none}a.start{background:#ffcf54;color:#141a1c;border-color:#ffcf54;font-weight:600}a.start:hover{background:#ffe092}#results{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));align-items:start}article{overflow:hidden;background:#1b2226;border-radius:15px;border:1px solid #303b40;max-width:740px}figure{position:relative;margin:0}figure a{display:block;padding:0;border:0}img{width:100%;aspect-ratio:1500/765;display:block;object-fit:cover}figure button{position:absolute;bottom:11px;right:12px;background:#13191eeb;color:white;padding:6px 12px;font-size:14px}section{padding:18px 20px}.row{font-size:13px;letter-spacing:.024em;color:#b7c4ca}em{font-style:normal;color:#ffd15e}h2{font-size:21px;line-height:1.29;margin:6px 0 15px}details{font-size:15px}summary{cursor:pointer}details p{margin-top:9px}.links{margin-top:18px;font-size:14px}.links a{padding:8px 13px}#count{margin-bottom:18px;color:#b6c2c5;font-variant-numeric:tabular-nums}input::placeholder{color:#adbec3}select{max-width:100%}@media(max-width:570px){nav>*{width:100%}section{padding:15px}.links{gap:8px}.links a{font-size:13px;padding:9px}header a{font-size:14px}header small{display:none}}
+*{box-sizing:border-box}body{margin:0;background:#111619;color:#f3f5f5;font:16px/1.5 'Segoe UI',Arial,sans-serif}main{max-width:1540px;padding:clamp(18px,4vw,60px);margin:auto}header,nav,.links,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}strong{letter-spacing:.04em}i{display:inline-grid;place-items:center;background:#ffd15e;color:#14191e;border-radius:7px;font:900 20px Arial;width:33px;height:33px;margin-right:10px}h1{font-size:clamp(30px,4vw,56px);letter-spacing:-.035em;line-height:1.05;margin:42px 0 15px}header,small,p,summary{color:#b6c2c5}small{font-size:14px}p{margin:0;max-width:820px}nav{margin:29px 0 18px}select,input,a,button{color:inherit;font:inherit;border:1px solid #445054;border-radius:9px;background:#20272b;min-width:0;cursor:pointer;padding:10px 14px}input{flex:1;cursor:text;min-width:min(100%,245px)}button:hover,a:hover,select:hover{border-color:#ffcf54}a{text-decoration:none}a.start{background:#ffcf54;color:#141a1c;border-color:#ffcf54;font-weight:600}a.start:hover{background:#ffe092}button[aria-pressed=true]{background:#ffd15e;color:#151b1d;border-color:#ffd15e}#results{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));align-items:start}article{overflow:hidden;background:#1b2226;border-radius:15px;border:1px solid #303b40;max-width:740px}figure{position:relative;margin:0}figure a{display:block;padding:0;border:0}img{width:100%;aspect-ratio:1500/765;display:block;object-fit:cover}figure button{position:absolute;bottom:11px;right:12px;background:#13191eeb;color:white;padding:6px 12px;font-size:14px}section{padding:18px 20px}.row{font-size:13px;letter-spacing:.024em;color:#b7c4ca}em{font-style:normal;color:#ffd15e}h2{font-size:21px;line-height:1.29;margin:6px 0 15px}details{font-size:15px}summary{cursor:pointer}details p{margin-top:9px}.links{margin-top:18px;font-size:14px}.links a{padding:8px 13px}#count{margin-bottom:18px;color:#b6c2c5;font-variant-numeric:tabular-nums}input::placeholder{color:#adbec3}select{max-width:100%}@media(max-width:570px){nav>*{width:100%}section{padding:15px}.links{gap:8px}.links a{font-size:13px;padding:9px}header a{font-size:14px}header small{display:none}}
 </style>
 <main>
 <header><strong><i>V</i>VSEM DRIVE</strong><small>МОСКВА &nbsp; / &nbsp; 1.6.0</small><a href="${game}" target="_blank" rel="noopener">Начать поездку ↗</a></header>
 <h1>Улицы Москвы</h1>
 <p>Кадры из игры. Нажмите на снимок, чтобы рассмотреть детали. Год относится к панораме, по которой сверяли фасад. Яндекс Карты могут открыть другую дату или ближайшую точку.</p>
-<nav><input type="search" placeholder="Адрес, вывеска или деталь" aria-label="Поиск"><select id="street" aria-label="Улица"><option value="">Все улицы</option></select><select id="year" aria-label="Год панорамы"><option value="">Оба года</option><option>2026</option><option>2025</option></select><button id="clear">Сбросить</button></nav>
+<nav><input type="search" placeholder="Адрес, вывеска или деталь" aria-label="Поиск"><select id="street" aria-label="Улица"><option value="">Все улицы</option></select><select id="year" aria-label="Год панорамы"><option value="">Оба года</option><option>2026</option><option>2025</option></select><button id="recent" aria-pressed="false">Новое в 1.6 · ${added.length}</button><button id="clear">Сбросить</button></nav>
 <div id="count" role="status"></div><div id="results"></div>
 <template id="card"><article><figure><a target="_blank" rel="noopener"><img loading="lazy"></a><button>Вечером</button></figure><section>
 <div class="row"><span></span><em></em></div><h2></h2>
@@ -46,7 +61,7 @@ const html=`<!doctype html>
 </main>
 <script>
 const rows=${JSON.stringify(rows).replaceAll('<','\\u003c')};
-const get=s=>document.querySelector(s),street=get('#street'),year=get('#year'),q=get('input'),out=get('#results')
+const get=s=>document.querySelector(s),street=get('#street'),year=get('#year'),recent=get('#recent'),q=get('input'),out=get('#results')
 for(const name of [...new Set(rows.map(r=>r.street))].sort((a,b)=>a.localeCompare(b,'ru')))street.add(new Option(name,name))
 function card(r){
  const el=get('#card').content.firstElementChild.cloneNode(true),find=s=>el.querySelector(s)
@@ -65,12 +80,14 @@ function card(r){
 }
 const norm=x=>x.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]/g,'')
 function render(){
- const list=rows.filter(r=>(!street.value||street.value===r.street)&&(!year.value||year.value==r.year)&&norm([r.address,r.street,...r.notes].join(' ')).includes(norm(q.value)))
+ const onlyRecent=recent.getAttribute('aria-pressed')==='true'
+ const list=rows.filter(r=>(!onlyRecent||r.recent)&&(!street.value||street.value===r.street)&&(!year.value||year.value==r.year)&&norm([r.address,r.street,...r.notes].join(' ')).includes(norm(q.value)))
  get('#count').textContent=list.length?'Показано '+list.length+' из '+rows.length+' ракурсов':'Совпадений нет. Попробуйте другое название.'
  out.replaceChildren(...list.map(card))
 }
 q.oninput=street.onchange=year.onchange=render
-get('#clear').onclick=()=>{q.value=year.value=street.value='';render()}
+recent.onclick=()=>{recent.setAttribute('aria-pressed',String(recent.getAttribute('aria-pressed')!=='true'));render()}
+get('#clear').onclick=()=>{recent.setAttribute('aria-pressed','false');q.value=year.value=street.value='';render()}
 render()
 </script></html>`
 writeFileSync('reports/streets.html',html+'\n')
