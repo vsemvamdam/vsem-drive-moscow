@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17232b"><title>VSEM Drive · Хорошёво-Мнёвники</title>
+<meta name="theme-color" content="#17232b"><title>VSEM Drive · Москва — Хорошёво-Мнёвники, Щукино и Сокол</title>
 <link rel="icon" href="./v.svg">
-  <script type="module" crossorigin src="./assets/index-yGSktzD-.js"></script>
+  <script type="module" crossorigin src="./assets/index-ZeHl_jRi.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Chb91LMg.css">
 </head><body>
 <div id="stage"></div>
 <div id="hud">
-<header><div class="brand"><img src="./v.svg" width="32" height="32"><span>VSEM <i>DRIVE</i></span></div><span class="divider"></span><span class="district">Хорошёво-Мнёвники</span></header>
+<header><div class="brand"><img src="./v.svg" width="32" height="32"><span>VSEM <i>DRIVE</i></span></div><span class="divider"></span><span class="district" id="district">Хорошёво-Мнёвники</span></header>
 <nav><button id="access"><span class="lamp"></span><span id="rule">Свободный осмотр</span></button><button id="open"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>Карта <kbd>M</kbd></button><button id="gear" title="Настройки и управление"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.4"/><circle cx="14" cy="17" r="2.4"/></svg></button></nav>
 <div id="inset"><button id="radar" title="Открыть карту"><canvas id="mini"></canvas></button>
 <div id="location"><span id="street"></span><span id="number"></span><button id="fold" title="Свернуть мини-карту">⌄</button></div></div>
@@ -16,6 +16,10 @@
 <div id="credits">© OpenStreetMap contributors · ODbL &nbsp; / &nbsp; Copernicus DEM · WRI/Meta CHMv2 &nbsp; / &nbsp; 26.12.2026 · черновая модель</div>
 <div id="toast" hidden></div><div id="guide" hidden></div>
 <aside id="settings" hidden><h2>Настройки и поездки</h2>
+<button id="view-berzarina" class="quick">Берзарина, 30Б · фасады <kbd>B</kbd></button>
+<button id="view-mural" class="quick">Щукино · стена с росписью <kbd>G</kbd></button>
+<button id="view-sokol" class="quick">Сокол · Волоколамское шоссе <kbd>K</kbd></button>
+<button id="view-shchukino" class="quick">Щукинская · за руль</button>
 <button id="north" class="quick">Север · Маршала Тухачевского <kbd>N</kbd></button>
 <button id="cross" class="quick">Через проспект на Живописную</button>
 <button id="demo" class="quick">Заезд во двор 48 к2</button>
