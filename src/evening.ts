@@ -28,6 +28,8 @@ export function lighting(scene:T.Scene,data:any,ground:(x:number,z:number)=>numb
     for(let side of sides){
      const pt=at({x:mid[0],z:mid[1],y:0,a:dir},0,side*(r.width*.5+.88))
      const [x,z]=pt,y=ground(x,z)
+     // Keep estimated posts outside the two metro stairways at Oktyabrskoye Pole.
+     if((x-1718.37)**2+(z+2197.26)**2<16**2)continue
      if(placed.some(o=>dist(o,pt)<12)||Math.abs(y-ground(...mid))>.78||w.hit(x,z,y,.22,true,6))continue
      if(w.lines.get(x,z).some(e=>e.r.drive&&near(x,z,e.a,e.b)<e.r.width*.5+.32))continue
      const dirToLane=angle(pt,mid)

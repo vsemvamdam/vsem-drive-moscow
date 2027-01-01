@@ -1,6 +1,8 @@
 import * as T from 'three'
 import type {Street} from './street-kit.ts'
 import {streets,observedFacades,mallId} from './streets-2026.ts'
+import {sokolGlobe} from './sokol-globe.ts'
+import {cupMural} from './cup-mural.ts'
 import {fifthAvenue} from './avenue.ts'
 
 type Ground=(x:number,z:number)=>number
@@ -26,14 +28,55 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
  // Store glazing has a second, recessed plane of light. Use local aperture
  // coordinates so the interior stays attached to each shop as the camera turns.
  const dusk={value:0}
+ // Capture the block around a nearby surveyed shop only on a change of street
+ // or daylight. Keep this pass out of the fast preset and the estimated layer.
+ const probe=estimated?null:new T.WebGLCubeRenderTarget(256,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
+ const camera=probe?new T.CubeCamera(.65,1100,probe):null
+ if(probe)addEventListener('pagehide',e=>{if(!e.persisted)probe.dispose()})
+ const mixStreet={value:0},origin=new T.Vector3(),up=new T.Vector3()
+ let sampleDay=-1
+ const reflect=(renderer:T.WebGLRenderer,fast:boolean,late:boolean,x:number,z:number)=>{
+  mixStreet.value=0
+  if(fast||!camera||!probe)return
+  let d2=125**2
+  for(const c of cells.values())if(c.group.visible)for(const m of c.group.children){
+   if(!(m instanceof T.InstancedMesh)||m.material!==glass)continue
+   const sphere=m.boundingSphere
+   if(!sphere)continue
+   const d=Math.max(0,Math.hypot(sphere.center.x-x,sphere.center.z-z)-sphere.radius)
+   d2=Math.min(d2,d*d)
+  }
+  if(d2>=125**2)return
+  mixStreet.value=.48
+  if(sampleDay===+late&&(origin.x-x)**2+(origin.z-z)**2<95**2)return
+  up.set(x,ground(x,z)+6.8,z)
+  const shadow=renderer.shadowMap.autoUpdate
+  renderer.shadowMap.autoUpdate=false
+  glass.visible=false
+  try{
+   camera.position.copy(up);camera.update(renderer,scene)
+   sampleDay=+late;origin.copy(up)
+  }finally{glass.visible=true;renderer.shadowMap.autoUpdate=shadow}
+ }
+ glass.customProgramCacheKey=()=>estimated?'storefront':'surveyed-glass'
  glass.onBeforeCompile=s=>{
   s.uniforms.dusk=dusk
-  s.vertexShader='varying vec3 opening; varying vec2 faceSize;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+  if(probe){
+   s.uniforms.streetView={value:probe.texture}
+   s.uniforms.mixStreet=mixStreet
+   s.fragmentShader='uniform samplerCube streetView; uniform float mixStreet;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+    vec3 streetRay=inverseTransformDirection(reflect(-normalize(vViewPosition),normalize(normal)),viewMatrix);
+    vec3 reflected=textureCube(streetView,streetRay).rgb*vec3(.70,.83,.96);
+    outgoingLight=mix(outgoingLight,reflected,mixStreet*(1.-dusk*.55));
+    #include <opaque_fragment>`)
+  }
+  s.vertexShader='varying vec3 opening; varying float displayWindow; varying vec2 faceSize;\n'+s.vertexShader.replace('#include <begin_vertex>',`
    #include <begin_vertex>
    opening=position;
+   displayWindow=step(instanceMatrix[2][2]*instanceMatrix[2][2]+instanceMatrix[2][0]*instanceMatrix[2][0],.0141);
    faceSize=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));`)
-  s.fragmentShader='varying vec3 opening; varying vec2 faceSize; uniform float dusk;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
-   if (opening.z>.49 && faceSize.y>1.34 && faceSize.y<3.33 && faceSize.x>1.08) {
+  s.fragmentShader='varying vec3 opening; varying float displayWindow; varying vec2 faceSize; uniform float dusk;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+   if (displayWindow>.5 && opening.z>.49 && faceSize.y>1.34 && faceSize.y<4.65 && faceSize.x>1.08) {
     vec3 eye=normalize(vViewPosition);
     float slide=dot(eye,normalize(dFdx(vViewPosition)));
     vec2 q=opening.xy*faceSize+vec2(slide,eye.y)*.78;
@@ -45,9 +88,10 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
    }
    #include <opaque_fragment>`)
  }
- const cols=estimated?16:4,rows=Math.ceil(Math.max(1,estimated?data.retail.length:96)/cols)
- const W=estimated?256:512,H=estimated?52:106
- const {ctx,mat}=signBoard(cols*W,rows*H)
+ // Record labels during placement. Size the sheet to the actual number of signs,
+ // including those on buildings split into several OSM parts.
+ const labels:Parameters<typeof drawLabel>[]=[]
+ const plaque=(...args:Parameters<typeof drawLabel>)=>{labels.push(args)}
  const obj=new T.Object3D(),tmp=new T.Vector3()
  let slot=0
  function block(x:number,z:number,y:number,w:number,h:number,d:number,a:number,c:string,roll=0){
@@ -56,12 +100,12 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
   if(c==='glass')cell.panes.push(obj.matrix.clone())
   else cell.blocks.push([obj.matrix.clone(),new T.Color(c)])
  }
- function plaque(x:number,z:number,y:number,w:number,h:number,a:number,name:string,bg:string,fg:string){
+ function drawLabel(x:number,z:number,y:number,w:number,h:number,a:number,name:string,bg:string,fg:string){
   const i=slot%cols,j=Math.floor(slot++/cols)
   if(j>=rows)throw Error('Sign atlas overflow')
   const u=i*W,v=j*H
   ctx.fillStyle=bg;ctx.fillRect(u,v,W,H)
-  ctx.fillStyle=fg;ctx.font='bold '+Math.floor(H*.62)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle'
+  ctx.fillStyle=fg;ctx.font=name==='Чеми'?'italic bold '+Math.floor(H*.72)+'px Georgia':'bold '+Math.floor(H*.62)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle'
   const wide=Math.min(W-18,ctx.measureText(name).width*(W/w)/(H/h))
   ctx.save();ctx.translate(u+W/2,v+H*.525);ctx.scale(wide/Math.max(1,ctx.measureText(name).width),1)
   ctx.fillText(name,0,0);ctx.restore()
@@ -72,6 +116,8 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
    cell.uv.push((u+3+s*(W-6))/(cols*W),1-(v+3+(1-t)*(H-6))/(rows*H))
   }
  }
+ const names=new Map<string,Set<string>>()
+ if(!estimated)data.streetLabels=names
  const kit:Tools={
   box:(x,z,y,...args)=>block(x,z,ground(x,z)+y,...args),
   sign:(x,z,y,...args)=>plaque(x,z,ground(x,z)+y,...args),
@@ -83,7 +129,13 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
    const a=-Math.atan2(dz,dx),base=ground(b.origin[0],b.origin[1])
    const pos=(u:number,y:number,d:number):[number,number,number]=>[x+(dx*u-dz*d)/L,z+(dz*u+dx*d)/L,base+y]
    draw(L,b.height,(u,y,d,w,h,t,c,r,da=0)=>block(...pos(u,y,d),w,h,t,a+da,c,r),
-     (u,y,d,w,h,name,bg,fg)=>plaque(...pos(u,y,d),w,h,a,name,bg,fg))
+     (u,y,d,w,h,name,bg,fg)=>{
+      if(!estimated&&/[а-яa-zё]{2}/i.test(name)){
+       if(!names.has(b.parent))names.set(b.parent,new Set())
+       names.get(b.parent)!.add(name)
+      }
+      plaque(...pos(u,y,d),w,h,a,name,bg,fg)
+     })
   }
  }
  if(!estimated){
@@ -113,6 +165,12 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
   }
   data.retail=rendered
  }
+ const cols=estimated?16:8,rows=Math.max(1,Math.ceil(labels.length/cols))
+ const W=estimated?256:512,H=Math.min(estimated?52:106,Math.floor(4096/rows))
+ if(H<24)throw Error('Too many signs for the current sheet')
+ const {ctx,mat}=signBoard(cols*W,rows*H)
+ for(const args of labels)drawLabel(...args)
+ labels.length=0
  const cube=new T.BoxGeometry()
  for(const c of cells.values()){
   const add=(mesh:T.Mesh)=>{mesh.castShadow=mesh.receiveShadow=true;c.group.add(mesh)}
@@ -122,7 +180,7 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
   }
   if(c.panes.length){
    const m=new T.InstancedMesh(cube,glass,c.panes.length)
-   c.panes.forEach((a,i)=>m.setMatrixAt(i,a));add(m)
+   c.panes.forEach((a,i)=>m.setMatrixAt(i,a));m.computeBoundingSphere();add(m)
   }
   if(c.labels.length){
    const g=new T.BufferGeometry()
@@ -136,12 +194,13 @@ function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean
   c.blocks=[];c.panes=[];c.labels=[];c.uv=[]
  }
  scene.userData[estimated?'osmSigns':'streetSigns']=slot
- return (x:number,z:number,late:boolean,on=true)=>{
+ const update=(x:number,z:number,late:boolean,on=true)=>{
   mat.emissiveIntensity=late?1.16:.22
   dusk.value=Number(late)
   glass.emissive.setHex(late?0x312722:0)
   for(const c of cells.values())c.group.visible=on&&(c.center.x-x)**2+(c.center.z-z)**2<(c.r+(estimated?215:320))**2
  }
+ return Object.assign(update,{reflect})
 }
 function retailColor(name:string,type:string){
  if(/дикси/i.test(name))return '#dc6716'
@@ -172,8 +231,16 @@ export function streetRender(scene:T.Scene,data:any,ground:Ground){
   dome.traverse(t=>{t.receiveShadow=t.castShadow=true})
   scene.add(dome)
  }
+ const find=(id:string)=>data.buildings.find((b:any)=>b.id===id)
+ const hub=find('w115393886'),paint=find('w217146556')
+ const mirror=hub?sokolGlobe(scene,hub,ground):null
+ if(paint)cupMural(scene,paint,ground)
  const mall=fifthAvenue(scene,data.buildings.find((b:any)=>b.id===mallId),ground)
  return Object.assign((x:number,z:number,evening:boolean,enabled:boolean)=>{
   local(x,z,evening);retail(x,z,evening,enabled);mall(x,z,evening)
- },{reflect:mall.reflect})
+ },{reflect:(renderer:T.WebGLRenderer,fast:boolean,evening:boolean,x:number,z:number)=>{
+  local.reflect(renderer,fast,evening,x,z)
+  mirror?.(renderer,fast,evening,x,z)
+  mall.reflect(renderer,fast,evening,x,z)
+ }})
 }

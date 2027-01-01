@@ -43,6 +43,11 @@ try{
  assert.match(await p.locator('#results button').first().innerText(),/Бирюзова, 32/)
  await p.fill('#query','Ozon')
  assert((await p.locator('#results button').count())>2)
+ await p.fill('#query','Швейные машины')
+ assert.match(await p.locator('#results button').first().innerText(),/Куусинена/)
+ await p.fill('#query','Кубке УЕФА')
+ await p.locator('#results button').first().click()
+ assert.match(await p.locator('#sight p').innerText(),/ЦСКА/)
  await p.fill('#query','Маршала Василевского')
  assert(await p.locator('#results button').count()>1)
  await p.fill('#query','')
@@ -60,6 +65,9 @@ try{
  for(const id of ['school','towers','terraces','garages','crossing','arcade','gate','oriel','turn','panels','court','avenue',...await p.evaluate(()=>drive.data.survey.views.filter(v=>v.id.includes('-')).map(v=>v.id))]){
   await p.evaluate(id=>drive.observe(drive.data.survey.views.find(v=>v.id===id)),id)
   await take(id)
+  if(['opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','kuus-7-2'].includes(id)){
+   await key('l');await take(id+'-night');await key('l')
+  }
   if(id==='avenue'){
     await key('l');await take('avenue-night');await key('l')
     result.shopfronts=await p.evaluate(()=>{
@@ -69,7 +77,9 @@ try{
        years:d.survey.stats.byYear,retail:d.retail.length}
     })
     assert.equal(result.shopfronts.osmSigns,result.shopfronts.retail)
-    assert(result.shopfronts.avenue.signs>=20&&result.shopfronts.osmSigns>900)
+    assert(result.shopfronts.avenue.signs>=24&&result.shopfronts.osmSigns>=790)
+    assert(result.shopfronts.streetSigns>=260)
+    assert(result.shopfronts.streetSigns+result.shopfronts.osmSigns+result.shopfronts.avenue.signs>=1080)
     await p.evaluate(()=>document.querySelector('#retail').click())
     await p.waitForFunction(()=>drive.scene.children.every(o=>o.name!=='Витрины · OSM'||!o.visible))
     await p.evaluate(()=>document.querySelector('#retail').click())

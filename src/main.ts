@@ -41,6 +41,7 @@ async function main(){
  const land=landscape(scene,data,bin,skies),updateRoads=buildRoads(scene,visible,ground),updateBuildings=buildBuildings(scene,visible,ground),updateGreen=buildGreen(scene,visible,ground),updateParked=buildParked(scene,data,ground),updateCar=vehicle(scene,renderer)
  const updateShopfronts=streetRender(scene,visible,ground)
  data.retail=visible.retail
+ data.streetLabels=visible.streetLabels
  const retail=$('retail') as HTMLInputElement
  retail.checked=option('retail')!=='false'
  retail.onchange=()=>storeOption('retail',String(retail.checked))
@@ -102,7 +103,8 @@ async function main(){
   $('settings').hidden=true;toast('Маршрут до Живописной · WASD вернёт управление',3000)
  }
  function observe(v:any){
-   const [x,z]=v.p
+   const a=v.yaw*Math.PI/180,d=v.id==='zh-60-east'?4.7:0
+   const x=v.p[0]-Math.sin(a)*d,z=v.p[1]+Math.cos(a)*d
    const spot=w.spawn(v.p,'',v.yaw*Math.PI/180,160,true)
    if(spot)reset(spot)
    demo=null;before='drive';api.route=[];car.v=0
@@ -135,7 +137,7 @@ async function main(){
    toast(name+(camera?' · F за руль':''),2300)
  }
  for(const id of Object.keys(views) as (keyof typeof views)[])$('view-'+id).onclick=()=>visit(id)
- for(const id of ['arcade','avenue','field16-metro','field19-biryuzova','avi-67','bir-30-28'])$('view-'+id).onclick=()=>{
+ for(const id of ['arcade','avenue','opol-daria','zh-38','tukh-shops','park-20a','sokol-globe','park-mural','kuus-7-2','zhiv-medical','len-77-3','field16-metro','field19-biryuzova','avi-67','bir-30-28'])$('view-'+id).onclick=()=>{
    $('settings').hidden=true
    observe(survey.views.find((v:any)=>v.id===id))
  }

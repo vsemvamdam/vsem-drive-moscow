@@ -392,7 +392,7 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
   for(const b of data.buildings as Building[]){
     // The gatehouse keeps its road passages and is detailed separately.
     // The main 79A tower has a coincident OSM part. Use the explicit height.
-    if(b.parent==='r15878920'||b.id==='w1181094174'||b.id===mallId)continue
+    if(b.parent==='r15878920'||b.id==='w1181094174'||b.id===mallId||b.id==='w115393886'||b.id==='w217146556')continue
     const id=Math.floor(b.origin[0]/512)*1000+Math.floor(b.origin[1]/512)
     if(!groups.has(id))groups.set(id,[])
     groups.get(id)!.push(b)

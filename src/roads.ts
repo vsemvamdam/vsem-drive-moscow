@@ -327,7 +327,7 @@ function objects(s:any,b:Batch,f:Batch,gates:Batch[],ground:Ground,roads:Map<str
         }else if(kind==='chain'||kind==='guard_rail'||kind==='handrail'){
           b.bar(up(v,height-.12),up(y,height-.12),.085,.12,steel)
           b.post(v,.1,height,steel)
-        }else b.bar(v,y,s.radius*2,height,kind==='retaining_wall'?0x97918a:0xaba9a3)
+        }else b.bar(v,y,s.radius*2,height,s.style==='granite'?0x785d54:kind==='retaining_wall'?0x97918a:0xaba9a3)
         v=y
       }
     }

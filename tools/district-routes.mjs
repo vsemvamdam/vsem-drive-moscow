@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {World,terrainSampler,dist,inside,near} from '../src/world.ts'
+import {observedTrees} from '../src/streets-2026.ts'
 import {Car,startPose} from '../src/car.ts'
 import {navigate} from '../src/navigate.ts'
 import assert from 'node:assert/strict'
@@ -18,7 +19,14 @@ const destinations=[
  ['Авиационная улица',[-1082,-4029],'w27680440',1.77050],
  ['Ходынский бульвар',[4665,-1703],'w132517311',.62700]
 ]
-const report={origin:startPose(world),cases:[]}
+const report={origin:startPose(world),cases:[],streetTrees:observedTrees.length}
+for(const tree of observedTrees){
+ const [x,z]=tree.p
+ for(const {r,a,b} of world.lines.get(x,z)){
+  if(!r.drive||r.bridge||r.tunnel||r.layer)continue
+  assert(near(x,z,a,b)>r.width*.5+tree.radius,tree.id+' на проезде '+r.id)
+ }
+}
 for(const strict of [false,true]){
  world.strict=strict
  for(const [name,target,road,heading] of destinations){

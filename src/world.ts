@@ -15,6 +15,8 @@ export const roadside2026=[
 ]
 export function streetEdges(edges:any[]){
  return edges.map(b=>{
+   // Granite parapets around the metro stairs between the two shopping centres.
+   if(b.kind==='wall'&&/^w(46019636[689]|46019637[012]|14281663(6[5-9]|7[0-4]))$/.test(b.id))return {...b,height:.76,style:'granite'}
    if(b.id==='w1376132572')return {...b,height:5.4}
    if(['w1081401328','w1081401329','w114449204'].includes(b.id))return {...b,kind:'fence',height:1.45}
    return b
@@ -88,7 +90,7 @@ export class World {
   for(const b of data.buildings){
    if(b.id===disputed)continue
    const origin=b.origin||b.ring[0], y=ground(...origin as P)
-   this.walls.add(b.ring,{id:b.id,b,y,y0:b.base>0?y+b.base:-1e3,y1:y+(b.id===mallId?22.2:b.height)})
+   this.walls.add(b.ring,{id:b.id,b,y,y0:b.base>0?y+b.base:-1e3,y1:y+(b.id===mallId?22.2:b.id==='w217146556'?6.52:b.height)})
   }
   for(const b of data.barriers){
    let pts=b.pts,rad=b.radius||.1

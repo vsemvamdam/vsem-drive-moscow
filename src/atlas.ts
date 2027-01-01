@@ -56,6 +56,8 @@ export function atlas(api:any){
  const yearsSeen=(r:any)=>[...new Set(r.seen.map((key:string)=>yearOf(views.get(key))))].sort().join(', ')
  // Search verified observations separately from approximate OSM storefronts.
  const observations=new Map<string,string>()
+ const labels:Map<string,Set<string>>=d.streetLabels||new Map()
+ for(const [parent,names] of labels)observations.set(parent,[...names].join(' '))
  for(const v of views.values())for(const [id,note] of Object.entries(v.houses)){
   observations.set(id,(observations.get(id)||'')+' '+note)
  }
@@ -82,6 +84,9 @@ export function atlas(api:any){
     detail.textContent=v.id?v.houses[parent]+(v.approximate?' Ракурс приблизительный.':''):'Покрытие этой точки панорамами пока не подтверждено.'
     link.href='https://yandex.ru/maps/213/moscow/?'+new URLSearchParams({l:'stv,sta',z:'17','panorama[point]':[v.lon,v.lat].join(','),'panorama[direction]':[v.yaw,v.pitch].join(','),'panorama[span]':v.fov+',60','panorama[full]':'true'})
   }
+  const needle=norm(q.value)
+  const match=needle&&options.findIndex(v=>v.id&&norm(v.houses[parent]).includes(needle))
+  if(typeof match==='number'&&match>=0)picker.selectedIndex=match
   picker.onchange=select;select()
   row.append(go,link);sights.append(picker,detail,row,'В Яндекс Картах проверьте год и точку съёмки.')
  }
@@ -157,7 +162,7 @@ export function atlas(api:any){
   if(!matches.length)list.textContent='Совпадений нет'
   for(const m of matches.slice(0,field?85:surveying()?matches.length:yards.length)){
    const el=document.createElement('button')
-   const shop=field&&m.kind==='house'&&[...(retail.get(m.b.parent)||[])].find(name=>norm(name).includes(field))
+   const shop=field&&m.kind==='house'&&[...(labels.get(m.b.parent)||[]),...(retail.get(m.b.parent)||[])].find(name=>norm(name).includes(field))
    el.textContent=(surveying()&&records[m.b.parent]?.seen.length?'✓ ':'')+m.label+(shop?' · '+shop:'')
    el.onclick=()=>{inspect(m,true);list.replaceChildren()};list.append(el)
   }

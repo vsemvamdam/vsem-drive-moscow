@@ -1,3 +1,10 @@
+import {zhiv} from './zhiv.ts'
+import {leningrad} from './leningrad.ts'
+import {kuus} from './kuus.ts'
+import {tukh} from './tukh.ts'
+import {opolcheniya} from './opolcheniya.ts'
+import {zhukova} from './zhukova.ts'
+import {khpark} from './khpark.ts'
 import {field16} from './field16.ts'
 import {field19} from './field19.ts'
 import {square} from './square.ts'
@@ -8,7 +15,7 @@ import {bir} from './bir.ts'
 import type {Street} from './street-kit.ts'
 
 export const mallId='w27811019'
-export const streets:Street[]=[avi,ber,bir,archive,field16,field19,square]
+export const streets:Street[]=[avi,ber,bir,archive,field16,field19,square,khpark,zhukova,opolcheniya,tukh,zhiv,leningrad,kuus]
 export const observedFacades=Object.fromEntries(streets.flatMap(s=>Object.entries(s.facades??{})))
 export const observedTrees=streets.flatMap(s=>(s.trees||[]).map(([x,z,height,crown])=>({
  id:'survey-'+x+'_'+z,p:[x,z] as [number,number],height,crown,radius:Math.min(.23,.015*height),estimated:true
