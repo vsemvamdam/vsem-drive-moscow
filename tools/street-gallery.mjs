@@ -22,11 +22,12 @@ for(const v of views){
   return 'district/'+key+'.jpg'
  }
  const address=id==='boch-luka'?'Храм святителя Луки':id==='vol-side'?'У Волоколамского шоссе, 14':id==='vol-arches'?'Волоколамское шоссе, 6 и 8':[...new Set(Object.keys(v.houses).map(k=>names.get(k)).filter(Boolean))].join(' · ')||street
- const night=!!frames[id+'-night']
- rows.push({id,street,address,recent:recent.has(id.split('-')[0]),year:v.year,notes:[...Object.values(v.houses),...(v.cameraBack?[`Камера в игре смещена ${v.cameraBack<0?'вперёд':'назад'} на ${Math.abs(v.cameraBack)} м из-за расхождения контура здания с точкой съёмки.`]:[])],pano:angle(v),day:shot(id),night:night?shot(id+'-night'):null})
+ const night=!!frames[id+'-night'],detail=frames[id+'-detail']?shot(id+'-detail'):null
+ rows.push({id,street,address,recent:recent.has(id.split('-')[0]),year:v.year,notes:[...Object.values(v.houses),...(v.cameraBack?[`Камера в игре смещена ${v.cameraBack<0?'вперёд':'назад'} на ${Math.abs(v.cameraBack)} м из-за расхождения контура здания с точкой съёмки.`]:[])],pano:angle(v),day:shot(id),detail,zoom:detail?(id==='zhmore-55-mural'?5:2.4):null,night:night?shot(id+'-night'):null})
 }
 rows.sort((a,b)=>rank(a)-rank(b)||a.street.localeCompare(b.street,'ru')||a.address.localeCompare(b.address,'ru',{numeric:true}))
-assert(rows.length>=464)
+assert.equal(rows.length,464)
+assert.equal(rows.filter(r=>r.detail).length,5)
 const added=rows.filter(r=>r.recent)
 assert.equal(added.length,130)
 const covered=new Map()
@@ -45,7 +46,7 @@ const html=`<!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VSEM Drive · Улицы Москвы</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111619;color:#f3f5f5;font:16px/1.5 'Segoe UI',Arial,sans-serif}main{max-width:1540px;padding:clamp(18px,4vw,60px);margin:auto}header,nav,.links,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}strong{letter-spacing:.04em}i{display:inline-grid;place-items:center;background:#ffd15e;color:#14191e;border-radius:7px;font:900 20px Arial;width:33px;height:33px;margin-right:10px}h1{font-size:clamp(30px,4vw,56px);letter-spacing:-.035em;line-height:1.05;margin:42px 0 15px}header,small,p,summary{color:#b6c2c5}small{font-size:14px}p{margin:0;max-width:820px}nav{margin:29px 0 18px}select,input,a,button{color:inherit;font:inherit;border:1px solid #445054;border-radius:9px;background:#20272b;min-width:0;cursor:pointer;padding:10px 14px}input{flex:1;cursor:text;min-width:min(100%,245px)}button:hover,a:hover,select:hover{border-color:#ffcf54}a{text-decoration:none}a.start{background:#ffcf54;color:#141a1c;border-color:#ffcf54;font-weight:600}a.start:hover{background:#ffe092}button[aria-pressed=true]{background:#ffd15e;color:#151b1d;border-color:#ffd15e}#results{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));align-items:start}article{overflow:hidden;background:#1b2226;border-radius:15px;border:1px solid #303b40;max-width:740px}figure{position:relative;margin:0}figure a{display:block;padding:0;border:0}img{width:100%;aspect-ratio:1500/765;display:block;object-fit:cover}figure button{position:absolute;bottom:11px;right:12px;background:#13191eeb;color:white;padding:6px 12px;font-size:14px}section{padding:18px 20px}.row{font-size:13px;letter-spacing:.024em;color:#b7c4ca}em{font-style:normal;color:#ffd15e}h2{font-size:21px;line-height:1.29;margin:6px 0 15px}details{font-size:15px}summary{cursor:pointer}details p{margin-top:9px}.links{margin-top:18px;font-size:14px}.links a{padding:8px 13px}#count{margin-bottom:18px;color:#b6c2c5;font-variant-numeric:tabular-nums}input::placeholder{color:#adbec3}select{max-width:100%}@media(max-width:570px){nav>*{width:100%}section{padding:15px}.links{gap:8px}.links a{font-size:13px;padding:9px}header a{font-size:14px}header small{display:none}}
+*{box-sizing:border-box}body{margin:0;background:#111619;color:#f3f5f5;font:16px/1.5 'Segoe UI',Arial,sans-serif}main{max-width:1540px;padding:clamp(18px,4vw,60px);margin:auto}header,nav,.links,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}strong{letter-spacing:.04em}i{display:inline-grid;place-items:center;background:#ffd15e;color:#14191e;border-radius:7px;font:900 20px Arial;width:33px;height:33px;margin-right:10px}h1{font-size:clamp(30px,4vw,56px);letter-spacing:-.035em;line-height:1.05;margin:42px 0 15px}header,small,p,summary{color:#b6c2c5}small{font-size:14px}p{margin:0;max-width:820px}nav{margin:29px 0 18px}select,input,a,button{color:inherit;font:inherit;border:1px solid #445054;border-radius:9px;background:#20272b;min-width:0;cursor:pointer;padding:10px 14px}input{flex:1;cursor:text;min-width:min(100%,245px)}button:hover,a:hover,select:hover{border-color:#ffcf54}a{text-decoration:none}a.start{background:#ffcf54;color:#141a1c;border-color:#ffcf54;font-weight:600}a.start:hover{background:#ffe092}button[aria-pressed=true]{background:#ffd15e;color:#151b1d;border-color:#ffd15e}#results{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));align-items:start}article{overflow:hidden;background:#1b2226;border-radius:15px;border:1px solid #303b40;max-width:740px}figure{position:relative;margin:0}figure a{display:block;padding:0;border:0}img{width:100%;aspect-ratio:1500/765;display:block;object-fit:cover}figure button{position:absolute;bottom:11px;right:12px;background:#13191eeb;color:white;padding:6px 12px;font-size:14px}figure .closeup{left:12px;right:auto}figure button:focus-visible{outline:3px solid #ffd15e}section{padding:18px 20px}.row{font-size:13px;letter-spacing:.024em;color:#b7c4ca}em{font-style:normal;color:#ffd15e}h2{font-size:21px;line-height:1.29;margin:6px 0 15px}details{font-size:15px}summary{cursor:pointer}details p{margin-top:9px}.links{margin-top:18px;font-size:14px}.links a{padding:8px 13px}#count{margin-bottom:18px;color:#b6c2c5;font-variant-numeric:tabular-nums}input::placeholder{color:#adbec3}select{max-width:100%}@media(max-width:570px){nav>*{width:100%}section{padding:15px}.links{gap:8px}.links a{font-size:13px;padding:9px}header a{font-size:14px}header small{display:none}}
 </style>
 <main>
 <header><strong><i>V</i>VSEM DRIVE</strong><small>МОСКВА &nbsp; / &nbsp; 1.8.0</small><a href="${game}" target="_blank" rel="noopener">Начать поездку ↗</a></header>
@@ -53,7 +54,7 @@ const html=`<!doctype html>
 <p>Кадры из игры. Нажмите на снимок, чтобы рассмотреть детали. Год относится к панораме, по которой сверяли фасад. Яндекс Карты могут открыть другую дату или ближайшую точку.</p>
 <nav><input type="search" placeholder="Адрес, вывеска или деталь" aria-label="Поиск"><select id="street" aria-label="Улица"><option value="">Все улицы</option></select><select id="year" aria-label="Год панорамы"><option value="">Оба года</option><option>2026</option><option>2025</option></select><button id="recent" aria-pressed="false">Новое в 1.8 · ${added.length}</button><button id="clear">Сбросить</button></nav>
 <div id="count" role="status"></div><div id="results"></div>
-<template id="card"><article><figure><a target="_blank" rel="noopener"><img loading="lazy"></a><button>Вечером</button></figure><section>
+<template id="card"><article><figure><a target="_blank" rel="noopener"><img loading="lazy"></a><button class="light">Вечером</button><button class="closeup">Крупно</button></figure><section>
 <div class="row"><span></span><em></em></div><h2></h2>
 <details><summary>Что видно на панораме</summary></details>
 <div class="links"><a class="start" target="_blank" rel="noopener">В игре ↗</a><a class="source" target="_blank" rel="noopener noreferrer">Яндекс Карты ↗</a></div>
@@ -68,14 +69,20 @@ function card(r){
  find('h2').textContent=r.address;find('span').textContent=r.street;find('em').textContent='Съёмка '+r.year
  find('.source').href=r.pano
  for(const n of r.notes){let p=document.createElement('p');p.textContent=n;find('details').append(p)}
- const shot=dusk=>{
-  find('img').src=find('figure a').href=dusk?r.night:r.day
-  find('img').alt=r.address+(dusk?' вечером':' днём')
-  find('button').textContent=dusk?'Днём':'Вечером'
-  find('button').onclick=()=>shot(!dusk)
-  find('.start').href='${game}?'+(dusk?'dusk':'day')+'&survey='+r.id
+ const light=find('.light'),closeup=find('.closeup')
+ light.hidden=!r.night
+ closeup.hidden=!r.detail
+ const shot=mode=>{
+  const dusk=mode==='night',detail=mode==='detail'
+  find('img').src=find('figure a').href=r[mode]
+  find('img').alt=r.address+(dusk?' вечером':detail?' крупным планом':' днём')
+  light.textContent=dusk?'Днём':'Вечером'
+  closeup.textContent=detail?'Общий план':'Крупно'
+  light.onclick=()=>shot(dusk?'day':'night')
+  closeup.onclick=()=>shot(detail?'day':'detail')
+  find('.start').href='${game}?'+(dusk?'dusk':'day')+'&survey='+r.id+(detail?'&zoom='+r.zoom:'')
  }
- shot(false);find('button').hidden=!r.night
+ shot('day')
  return el
 }
 const norm=x=>x.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]/g,'')
@@ -91,4 +98,4 @@ get('#clear').onclick=()=>{recent.setAttribute('aria-pressed','false');q.value=y
 render()
 </script></html>`
 writeFileSync('reports/streets.html',html+'\n')
-console.log(rows.length,'street views and',rows.filter(r=>r.night).length,'evening shots')
+console.log(rows.length,'street views and',rows.filter(r=>r.night).length,'evening shots plus',rows.filter(r=>r.detail).length,'details')
