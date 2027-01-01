@@ -39,6 +39,10 @@ try{
  await take('drive')
  assert(await p.evaluate(()=>drive.car.v>1&&!drive.car.block))
  await key('h');await key('m');await take('map')
+ await p.fill('#query','Пятая Авеню')
+ assert.match(await p.locator('#results button').first().innerText(),/Бирюзова, 32/)
+ await p.fill('#query','Ozon')
+ assert((await p.locator('#results button').count())>2)
  await p.fill('#query','Маршала Василевского')
  assert(await p.locator('#results button').count()>1)
  await p.fill('#query','')
@@ -53,9 +57,23 @@ try{
  await key('h')
  await take('market')
  assert(Math.abs(result.frames.market.pos.x-623.326)<.02)
- for(const id of ['school','towers','terraces','garages','crossing','arcade','gate','oriel','turn','panels','court']){
+ for(const id of ['school','towers','terraces','garages','crossing','arcade','gate','oriel','turn','panels','court','avenue',...await p.evaluate(()=>drive.data.survey.views.filter(v=>v.id.includes('-')).map(v=>v.id))]){
   await p.evaluate(id=>drive.observe(drive.data.survey.views.find(v=>v.id===id)),id)
   await take(id)
+  if(id==='avenue'){
+    await key('l');await take('avenue-night');await key('l')
+    result.shopfronts=await p.evaluate(()=>{
+      const {avenue,osmSigns,streetSigns}=drive.scene.userData,d=drive.data
+      const parents=new Map(d.buildings.map(b=>[b.id,b.parent]))
+      return {avenue,osmSigns,streetSigns,buildings:new Set(d.retail.map(t=>parents.get(t.building))).size,
+       years:d.survey.stats.byYear,retail:d.retail.length}
+    })
+    assert.equal(result.shopfronts.osmSigns,result.shopfronts.retail)
+    assert(result.shopfronts.avenue.signs>=20&&result.shopfronts.osmSigns>900)
+    await p.evaluate(()=>document.querySelector('#retail').click())
+    await p.waitForFunction(()=>drive.scene.children.every(o=>o.name!=='Витрины · OSM'||!o.visible))
+    await p.evaluate(()=>document.querySelector('#retail').click())
+  }
  }
  for(const id of ['khodynka','grizodubova','begovaya','aviation']){
   await p.evaluate(id=>document.querySelector('#view-'+id).click(),id)

@@ -1,0 +1,138 @@
+import * as T from 'three'
+import type {Street} from './street-kit.ts'
+import {streets,observedFacades,mallId} from './streets-2026.ts'
+import {fifthAvenue} from './avenue.ts'
+
+type Ground=(x:number,z:number)=>number
+type Tools=Parameters<NonNullable<Street['detail']>>[0]
+type Cell={group:T.Group,blocks:[T.Matrix4,T.Color][],panes:T.Matrix4[],labels:number[],uv:number[],center:T.Vector3,r:number}
+const signBoard=(w:number,h:number)=>{
+ const canvas=document.createElement('canvas')
+ canvas.width=w;canvas.height=h
+ const tex=new T.CanvasTexture(canvas)
+ tex.anisotropy=8;tex.colorSpace=T.SRGBColorSpace
+ return {ctx:canvas.getContext('2d')!,mat:new T.MeshStandardMaterial({map:tex,emissiveMap:tex,emissive:0xffffff,roughness:.55})}
+}
+
+// One texture sheet for each layer. All distant buildings share the ordinary city LOD.
+function shopLayer(scene:T.Scene,buildings:any[],ground:Ground,estimated:boolean,data:any){
+ const cells=new Map<string,Cell>(),byId=new Map(buildings.map(b=>[b.id,b]))
+ const locate=(x:number,z:number)=>{
+  const k=Math.floor(x/128)+':'+Math.floor(z/128)
+  if(!cells.has(k))cells.set(k,{group:new T.Group(),blocks:[],panes:[],labels:[],uv:[],center:new T.Vector3(),r:0})
+  return cells.get(k)!
+ }
+ const wall=new T.MeshStandardMaterial({roughness:.7}),glass=new T.MeshStandardMaterial({color:0x536672,metalness:.57,roughness:.1,envMapIntensity:1.45})
+ const cols=estimated?16:4,rows=Math.ceil(Math.max(1,estimated?data.retail.length:96)/cols)
+ const W=estimated?256:512,H=estimated?52:106
+ const {ctx,mat}=signBoard(cols*W,rows*H)
+ const obj=new T.Object3D(),tmp=new T.Vector3()
+ let slot=0
+ function block(x:number,z:number,y:number,w:number,h:number,d:number,a:number,c:string,roll=0){
+  obj.position.set(x,y,z);obj.rotation.set(0,a,roll,'YXZ');obj.scale.set(w,h,d);obj.updateMatrix()
+  const cell=locate(x,z)
+  if(c==='glass')cell.panes.push(obj.matrix.clone())
+  else cell.blocks.push([obj.matrix.clone(),new T.Color(c)])
+ }
+ function plaque(x:number,z:number,y:number,w:number,h:number,a:number,name:string,bg:string,fg:string){
+  const i=slot%cols,j=Math.floor(slot++/cols)
+  if(j>=rows)throw Error('Sign atlas overflow')
+  const u=i*W,v=j*H
+  ctx.fillStyle=bg;ctx.fillRect(u,v,W,H)
+  ctx.fillStyle=fg;ctx.font='bold '+Math.floor(H*.62)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle'
+  const wide=Math.min(W-18,ctx.measureText(name).width*(W/w)/(H/h))
+  ctx.save();ctx.translate(u+W/2,v+H*.525);ctx.scale(wide/Math.max(1,ctx.measureText(name).width),1)
+  ctx.fillText(name,0,0);ctx.restore()
+  const cell=locate(x,z)
+  for(const [s,t] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){
+   const l=(s-.5)*w
+   cell.labels.push(x+l*Math.cos(a),y+(t-.5)*h,z-l*Math.sin(a))
+   cell.uv.push((u+3+s*(W-6))/(cols*W),1-(v+3+(1-t)*(H-6))/(rows*H))
+  }
+ }
+ const kit:Tools={
+  box:(x,z,y,...args)=>block(x,z,ground(x,z)+y,...args),
+  sign:(x,z,y,...args)=>plaque(x,z,ground(x,z)+y,...args),
+  span(id,start,end,draw){
+   const b=byId.get(id)
+   if(!b?.ring[start]||!b.ring[end])return
+   const [x,z]=b.ring[start],dx=b.ring[end][0]-x,dz=b.ring[end][1]-z,L=Math.hypot(dx,dz)
+   if(L<.05)return
+   const a=-Math.atan2(dz,dx),base=ground(b.origin[0],b.origin[1])
+   const pos=(u:number,y:number,d:number):[number,number,number]=>[x+(dx*u-dz*d)/L,z+(dz*u+dx*d)/L,base+y]
+   draw(L,b.height,(u,y,d,w,h,t,c,r,da=0)=>block(...pos(u,y,d),w,h,t,a+da,c,r),
+     (u,y,d,w,h,name,bg,fg)=>plaque(...pos(u,y,d),w,h,a,name,bg,fg))
+  }
+ }
+ if(!estimated){
+  for(const s of streets)s.detail?.(kit)
+ }else{
+  const reserved=new Set([mallId,...Object.keys(observedFacades),...data.survey.views.flatMap((v:any)=>Object.keys(v.houses))])
+  const rendered=[]
+  for(const t of data.retail){
+   const b=byId.get(t.building)
+   if(!b||reserved.has(b.parent)||reserved.has(b.id)||b.base>0)continue
+   const {u,width:w,edge:e}=t
+   kit.span(t.building,e,(e+b.ring.length-1)%b.ring.length,(l,height,put,label)=>{
+    const [x,z]=b.ring[e],q=b.ring[(e+b.ring.length-1)%b.ring.length]
+    const base=ground(x+(q[0]-x)*u/l,z+(q[1]-z)*u/l)-ground(b.origin[0],b.origin[1])
+    const h=Math.min(3.22,height-base-.12)
+    if(h<2.44||w<1.8||u-w/2<0||u+w/2>l)return
+    rendered.push(t)
+    const color=retailColor(t.name,t.type),signH=Math.min(.69,h*.22)
+    put(u,base+(h-.2)*.5,.13,w,h+.2,.27,'#41403d')
+    put(u,base+(h-signH)/2,.294,w-.17,h-signH-.24,.085,'glass')
+    const n=Math.max(2,Math.round(w/1.38))
+    for(let i=1;i<n;i++)put(u-w/2+w*i/n,base+(h-signH)/2,.35,.062,h-signH,.07,'#9a9893')
+    put(u-w/2+w/n-.15,base+1,.39,.034,.61,.042,'#d9dedf')
+    put(u,base+h-signH/2,.28,w,signH,.32,color)
+    label(u,base+h-signH/2,.448,w,signH,t.name,color,'#ffffff')
+   })
+  }
+  data.retail=rendered
+ }
+ const cube=new T.BoxGeometry()
+ for(const c of cells.values()){
+  const add=(mesh:T.Mesh)=>{mesh.castShadow=mesh.receiveShadow=true;c.group.add(mesh)}
+  if(c.blocks.length){
+   const m=new T.InstancedMesh(cube,wall,c.blocks.length)
+   c.blocks.forEach(([a,b],i)=>{m.setMatrixAt(i,a);m.setColorAt(i,b)});add(m)
+  }
+  if(c.panes.length){
+   const m=new T.InstancedMesh(cube,glass,c.panes.length)
+   c.panes.forEach((a,i)=>m.setMatrixAt(i,a));add(m)
+  }
+  if(c.labels.length){
+   const g=new T.BufferGeometry()
+   g.setAttribute('position',new T.Float32BufferAttribute(c.labels,3));g.setAttribute('uv',new T.Float32BufferAttribute(c.uv,2))
+   g.computeVertexNormals();const m=new T.Mesh(g,mat);m.receiveShadow=true;c.group.add(m)
+  }
+  c.group.name=estimated?'Витрины · OSM':'Уличные детали'
+  const bounds=new T.Box3().setFromObject(c.group)
+  bounds.getCenter(c.center);c.r=bounds.getSize(tmp).length()/2
+  scene.add(c.group)
+  c.blocks=[];c.panes=[];c.labels=[];c.uv=[]
+ }
+ scene.userData[estimated?'osmSigns':'streetSigns']=slot
+ return (x:number,z:number,late:boolean,on=true)=>{
+  mat.emissiveIntensity=late?1.16:.22
+  glass.emissive.setHex(late?0x64452c:0)
+  for(const c of cells.values())c.group.visible=on&&(c.center.x-x)**2+(c.center.z-z)**2<(c.r+(estimated?215:320))**2
+ }
+}
+function retailColor(name:string,type:string){
+ if(/дикси/i.test(name))return '#dc6716'
+ if(/пятёрочка|пятерочка|магнит|мтс|вкусно и точка/i.test(name))return '#ad2922'
+ if(/аптек|вкусвилл|перекр[её]сток|сбер|ригла/i.test(name)||type==='pharmacy')return '#116c49'
+ if(/ozon|озон|почта россии/i.test(name))return '#164adb'
+ if(/wildberries|вайлдберриз/i.test(name))return '#a32a88'
+ return ({cafe:'#493932',hairdresser:'#684656',beauty:'#824f55',bakery:'#86502e',convenience:'#246257'} as Record<string,string>)[type]||'#303642'
+}
+export function streetRender(scene:T.Scene,data:any,ground:Ground){
+ const local=shopLayer(scene,data.buildings,ground,false,data)
+ const retail=shopLayer(scene,data.buildings,ground,true,data)
+ const mall=fifthAvenue(scene,data.buildings.find((b:any)=>b.id===mallId),ground)
+ return Object.assign((x:number,z:number,evening:boolean,enabled:boolean)=>{
+  local(x,z,evening);retail(x,z,evening,enabled);mall(x,z,evening)
+ },{reflect:mall.reflect})
+}

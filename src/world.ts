@@ -1,3 +1,4 @@
+import {observedTrees,mallId} from './streets-2026.ts'
 import {prepareDecks,roadway} from './grading.ts'
 export type P=[number,number]
 export type Pose={x:number,z:number,y:number,a:number}
@@ -5,6 +6,7 @@ export type Pose={x:number,z:number,y:number,a:number}
 // grass at the site. Keep the source geometry available for a future recheck.
 export const disputed='w48673226'
 export const roadside2026=[
+ ...observedTrees,
  {id:'aviation-1',p:[-1036.6,-4004.2] as P,height:6.1,radius:.12,crown:2.64,estimated:true},
  {id:'aviation-2',p:[-1031.3,-4004.4] as P,height:6.6,radius:.12,crown:2.9,estimated:true},
  {id:'aviation-3',p:[-1025.7,-4004.8] as P,height:6.3,radius:.11,crown:2.5,estimated:true},
@@ -86,7 +88,7 @@ export class World {
   for(const b of data.buildings){
    if(b.id===disputed)continue
    const origin=b.origin||b.ring[0], y=ground(...origin as P)
-   this.walls.add(b.ring,{id:b.id,b,y,y0:b.base>0?y+b.base:-1e3,y1:y+b.height})
+   this.walls.add(b.ring,{id:b.id,b,y,y0:b.base>0?y+b.base:-1e3,y1:y+(b.id===mallId?22.2:b.height)})
   }
   for(const b of data.barriers){
    let pts=b.pts,rad=b.radius||.1

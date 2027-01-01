@@ -4,10 +4,10 @@
   "errors": [],
   "failed": [],
   "writes": [],
-  "readyMs": 11809,
+  "readyMs": 12089,
   "drivenMetres": 5.004838537861787,
   "build": [
-    "/vsem-drive-moscow/assets/index-k27JGyqC.js"
+    "/vsem-drive-moscow/assets/index-CG9lidAv.js"
   ],
   "render": [
     1100,
@@ -20,8 +20,13 @@
     "k",
     "khodynka",
     "begovaya",
+    "avenue",
     "arcade"
   ],
-  "survey": 26,
+  "survey": 47,
+  "shopfronts": [
+    986,
+    24
+  ],
   "editUndo": true
 }

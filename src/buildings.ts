@@ -1,3 +1,4 @@
+import {observedFacades,mallId} from './streets-2026.ts'
 import {streetDetails} from './frontages.ts'
 import {facadeMaterials} from './facade-material.ts'
 import * as T from 'three'
@@ -50,6 +51,11 @@ const tones:Record<string,string>={
   r18971596:'#6d5144;#f8f4ed',r18902758:'#36373c;#f7f5f1',
   w27528620:'#a9a9a7',w27528621:'#f0eeeb;#903932',w27541252:'#e19a78;#ab5338;#f7eedc',
   w27541251:'#e0d0b7',w425286979:'#e0dfda'
+}
+for(const [id,v] of Object.entries(observedFacades)){
+ if(!styles[v.style])throw Error('Unknown facade style '+v.style)
+ surveyed[id]=v.style
+ tones[id]=v.colors.join(';')
 }
 function style(b:Building,length:number,main:boolean){
   if(river.has(b.parent)&&b.levels>2&&length>.38&&length<=1.65)return 'bay'
@@ -386,7 +392,7 @@ export function buildBuildings(scene:T.Scene,data:any,ground:(x:number,z:number)
   for(const b of data.buildings as Building[]){
     // The gatehouse keeps its road passages and is detailed separately.
     // The main 79A tower has a coincident OSM part. Use the explicit height.
-    if(b.parent==='r15878920'||b.id==='w1181094174')continue
+    if(b.parent==='r15878920'||b.id==='w1181094174'||b.id===mallId)continue
     const id=Math.floor(b.origin[0]/512)*1000+Math.floor(b.origin[1]/512)
     if(!groups.has(id))groups.set(id,[])
     groups.get(id)!.push(b)

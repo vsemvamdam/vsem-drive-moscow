@@ -14,6 +14,9 @@
 <div id="credits">© OpenStreetMap contributors · ODbL &nbsp; / &nbsp; Copernicus DEM · WRI/Meta CHMv2 &nbsp; / &nbsp; 26.12.2026 · черновая модель</div>
 <div id="toast" hidden></div><div id="guide" hidden></div>
 <aside id="settings" hidden><h2>Настройки и поездки</h2>
+<button id="view-avenue" class="quick">Пятая Авеню · Бирюзова, 32</button>
+<button id="view-avi-67" class="quick">Авиационная · торговый ряд</button>
+<button id="view-bir-30-28" class="quick">Бирюзова · дома 28 и 30</button>
 <button id="view-berzarina" class="quick">Берзарина, 30Б · фасады <kbd>B</kbd></button>
 <button id="view-mural" class="quick">Щукино · стена с росписью <kbd>G</kbd></button>
 <button id="view-sokol" class="quick">Сокол · Волоколамское шоссе <kbd>K</kbd></button>
@@ -29,6 +32,7 @@
 <button id="restart" class="quick">Карамышевская набережная</button>
 <label>Графика <select id="quality"><option value="full">Качество</option><option value="fast">Быстро</option></select></label>
 <label class="option">Сумерки · L <input type="checkbox" id="dusk"></label>
+<label class="option">Витрины по OSM · примерно <input type="checkbox" id="retail" checked></label>
 <label class="option">Фонари по оценке <input type="checkbox" id="lamps" checked></label>
 <label class="option">Движение машин · модель <input type="checkbox" id="traffic" checked></label>
 <label class="option">Припаркованные машины <input type="checkbox" checked id="parked"></label>
@@ -39,7 +43,7 @@
 <aside id="searchbox"><div class="row"><img src="/v.svg" width="30" height="30"><h2>Карта района</h2><button id="close" aria-label="Закрыть">×</button></div>
 <input id="query" placeholder="Улица, дом, корпус или двор" autocomplete="off" spellcheck="false">
 <div id="results"></div>
-<div class="row check"><label><input id="audit" type="checkbox"> Проверка</label><select id="filter"><option value="all">Все объекты</option><option value="survey">Панорамы 2026</option><option value="house">Дома</option><option value="yard">Дворы</option><option value="tree">Зелень</option></select></div>
+<div class="row check"><label><input id="audit" type="checkbox"> Проверка</label><select id="filter"><option value="all">Все объекты</option><option value="survey">Панорамы 2025–2026</option><option value="house">Дома</option><option value="yard">Дворы</option><option value="tree">Зелень</option></select></div>
 <div id="info"></div><div id="sight"></div><div id="actions" hidden><button id="route">Путь</button><button id="jump">Переместиться</button></div>
 <div id="edit" hidden><button id="move">Позиция</button><button id="shape">Контур</button><button id="undo">Сброс</button></div>
 <div id="status"></div></aside>

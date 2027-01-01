@@ -1,9 +1,10 @@
+import {mallId} from './streets-2026.ts'
 import {onPC,saveEdits} from './preferences.ts'
 import {World,disputed,angle,near,at,dist,inside,covers,clamp,gate} from './world.ts'
 import type {Pose,P} from './world.ts'
 import {navigate} from './navigate.ts'
 const $=(s:string)=>document.getElementById(s)!
-const norm=(s:string)=>s.toLowerCase().replace(/ё/g,'е').replace(/корпус|корп\.?/g,'к').replace(/набережная/g,'наб').replace(/проспект/g,'пр').replace(/улица|ул\.|[\s.,·№-]/g,'')
+const norm=(s:string)=>s.toLowerCase().replace(/ё/g,'е').replace(/корпус|корп\.?/g,'к').replace(/набережная/g,'наб').replace(/проспект/g,'пр').replace(/улица|ул\.|[\s.,·№«»"-]/g,'')
 const point=(b:any):P=>b.p||b.origin||b.ring?.[0]||b.pts?.[0]
 type Item={id:string,label:string,kind:string,b:any,p:P}
 export function atlas(api:any){
@@ -15,7 +16,8 @@ export function atlas(api:any){
  const items:Item[]=[],houses:Item[]=[],gardens:Item[]=[],yards:Item[]=[]
  const bases=new Set(d.buildings.filter((b:any)=>!b.base).map((b:any)=>b.parent))
  for(const b of d.buildings)if(!b.base||!bases.has(b.parent)){
-  const label=b.address||b.name||'Строение '+b.id
+  const address=b.address||b.name||'Строение '+b.id
+  const label=b.parent===mallId?'ТЦ «Пятая Авеню» · '+address:address
   houses.push({id:b.id,label,kind:'house',b,p:point(b)})
  }
  for(const y of d.yards)yards.push({id:y.id,label:y.name,kind:'yard',b:y,p:y.p})
@@ -49,19 +51,35 @@ export function atlas(api:any){
  const surveying=()=>audit.checked&&filter.value==='survey'
  const records=d.survey.records
  const views=new Map<string,any>(d.survey.views.map((v:any)=>[v.id,v]))
+ const years=(d.survey.stats.years?.length?d.survey.stats.years:[d.survey.year]).join('–')
+ const yearOf=(v:any)=>v.year??d.survey.year
+ const yearsSeen=(r:any)=>[...new Set(r.seen.map((key:string)=>yearOf(views.get(key))))].sort().join(', ')
+ // Search verified observations separately from approximate OSM storefronts.
+ const observations=new Map<string,string>()
+ for(const v of views.values())for(const [id,note] of Object.entries(v.houses)){
+  observations.set(id,(observations.get(id)||'')+' '+note)
+ }
+ const section=new Map<string,any>(d.buildings.map((b:any)=>[b.id,b]))
+ const retail=new Map<string,Set<string>>()
+ for(const t of d.retail||[]){
+  const b=section.get(t.building)
+  if(!b||!t.name)continue
+  if(!retail.has(b.parent))retail.set(b.parent,new Set())
+  retail.get(b.parent)!.add(t.name)
+ }
  function showViews(parent:string,r:any){
   const sights=$('sight')
   const options=[...r.seen.map((key:string)=>views.get(key)),...r.points]
   if(!options.length)return
   const picker=document.createElement('select'),detail=document.createElement('p'),row=document.createElement('div')
   picker.ariaLabel='Ракурс'
-  options.forEach((v,i)=>picker.add(new Option((v.id?'Съёмка 2026':'Расчётная точка')+' · '+Math.round(v.yaw)+'°',String(i))))
+  options.forEach((v,i)=>picker.add(new Option((v.id?'Съёмка '+yearOf(v):'Расчётная точка')+' · '+Math.round(v.yaw)+'°',String(i))))
   const go=document.createElement('button'),link=document.createElement('a')
   go.textContent='Вид в 3D';go.onclick=()=>{toggle(false);api.observe(options[picker.selectedIndex])}
   link.target='_blank';link.rel='noopener noreferrer';link.textContent='Яндекс Карты ↗'
   const select=()=>{
     const v=options[picker.selectedIndex]
-    detail.textContent=v.id?v.houses[parent]+(v.approximate?' Ракурс приблизительный.':''):'Доступность съёмки за 2026 год неизвестна.'
+    detail.textContent=v.id?v.houses[parent]+(v.approximate?' Ракурс приблизительный.':''):'Покрытие этой точки панорамами пока не подтверждено.'
     link.href='https://yandex.ru/maps/213/moscow/?'+new URLSearchParams({l:'stv,sta',z:'17','panorama[point]':[v.lon,v.lat].join(','),'panorama[direction]':[v.yaw,v.pitch].join(','),'panorama[span]':v.fov+',60','panorama[full]':'true'})
   }
   picker.onchange=select;select()
@@ -71,8 +89,8 @@ export function atlas(api:any){
   selected=item;editing='';node=-1
   $('actions').hidden=!item||item.kind==='missing';$('edit').hidden=!item||!audit.checked||surveying()||item.kind==='missing'
   $('info').textContent='';$('sight').replaceChildren();status('')
-  if(!item&&surveying()){status('Частично сверено '+d.survey.stats.partial+' из '+d.survey.stats.buildings+' объектов. Зелёный — есть наблюдение, охра — расчётный ракурс, серый — ракурс не найден. Выберите дом на карте или в списке.');draw();return}
-  if(!item){if(audit.checked)status('Сетка 100 м. В фильтре «Панорамы 2026» доступны уличные ракурсы.'+(filter.value==='tree'?' Зелёные точки — вершины крон в мае и июне 2019 года. Светлые — точки OSM. Данных по кустам нет.':' Розовый пунктир — объекты Microsoft, которые стоит проверить. Оранжевые точки — дворы без успешного проезда.'));draw();return}
+  if(!item&&surveying()){status('Частично сверено '+d.survey.stats.partial+' из '+d.survey.stats.buildings+' объектов. Ракурсов за '+years+' — '+d.survey.stats.views+'. Зелёный — есть наблюдение, охра — расчётный ракурс, серый — ракурс не найден. Выберите дом на карте или в списке.');draw();return}
+  if(!item){if(audit.checked)status('Сетка 100 м. В фильтре «Панорамы» доступны уличные ракурсы.'+(filter.value==='tree'?' Зелёные точки — вершины крон в мае и июне 2019 года. Светлые — точки OSM. Данных по кустам нет.':' Розовый пунктир — объекты Microsoft, которые стоит проверить. Оранжевые точки — дворы без успешного проезда.'));draw();return}
   if(focus){center=[...item.p];zoom=Math.max(zoom,3.5)}
   const b=item.b,y=yardFor(item)
   let desc=item.label
@@ -86,19 +104,24 @@ export function atlas(api:any){
   }
   if(item.kind==='house'){
    const r=records[b.parent]
-   if(r?.seen.length)desc+='\nЧастично сверено · панорамы 2026'
+   if(r?.seen.length)desc+='\nЧастично сверено · панорамы '+yearsSeen(r)
    else if(b.color)desc+='\nПалитра стен по данным OpenStreetMap.'
    else desc+='\nЦвет отделки оценочный.'
+   const places=retail.get(b.parent)
+   if(places?.size)desc+='\nЗаведения по OSM · расположение приблизительное\n'+[...places].join(' · ')
   }
    if(item.kind==='house'&&records[b.parent]){
     const r=records[b.parent]
-    if(audit.checked)desc+='\nРасчётный обзор с дорожек · '+r.open+' из '+r.total+' участков стен.'+(r.seen.length?'':' Сверки за 2026 год нет.')
+    if(audit.checked)desc+='\nРасчётный обзор с дорожек · '+r.open+' из '+r.total+' участков стен.'+(r.seen.length?'':' Подтверждённых наблюдений нет.')
     if(r.seen.length||audit.checked)showViews(b.parent,r)
    }
-  if(b.parent===disputed)desc+='\nПо трём уличным видам 2026 года здесь газон. Контур OSM сохранён для проверки. В 3D строение скрыто.'
+  if(b.parent===disputed){
+    const conflict=d.survey.disputed?.find((v:any)=>v.id===disputed)
+    if(conflict)desc+='\nСъёмка '+yearOf(conflict)+' · '+conflict.reason
+  }
   if(audit.checked&&!surveying()){
    desc+='\n\n'+item.id+'  ·  '+(b.date?.slice(0,10)||b.sourceTime?.slice(0,10)||(b.estimated?'16.05.2019':'26.12.2026'))
-   if(item.kind==='house')desc+='\nOSM · '+(b.levels?b.levels+' эт.':'этажность неизвестна')+' · '+b.height.toFixed(1)+' м\nФасад и высоты требуют проверки. Контур на местности не измерен.'
+   if(item.kind==='house')desc+='\nOSM · '+(b.levels?b.levels+' эт.':'этажность неизвестна')+' · '+(b.parent===mallId?'≈22.2':b.height.toFixed(1))+' м\nФасад и высоты требуют проверки. Контур на местности не измерен.'
    if(item.kind==='missing')desc+='\nMicrosoft Global ML · слабое пересечение с моделью. Возможны снос, смещение и ложное распознавание. Дата съёмки неизвестна.'
    if(item.kind==='house'&&b.parent in d.planCheck.overlap)desc+='\nПерекрытие плана с лучшим контуром Microsoft (IoU) '+Math.round(d.planCheck.overlap[b.parent]*100)+'%.'
    if(item.kind==='house'&&d.facades[b.parent]){
@@ -115,13 +138,28 @@ export function atlas(api:any){
   $('info').textContent=desc
   draw()
  }
- const keywords=items.map(o=>norm(o.label+' '+(o.b.parent||'')+' '+o.id+' '+(o.b.name||'')+' '+(o.b.addresses||[]).join(' ')))
+ const keywords=items.map(o=>norm([o.label,o.b.parent,o.id,o.b.name,...(o.b.addresses||[])].join(' ')))
+ const places=new Map<string,string>()
+ for(const id of new Set([...observations.keys(),...retail.keys()])){
+  places.set(id,norm([observations.get(id),...(retail.get(id)||[])].join(' ')))
+ }
  function results(){
-  const field=norm(q.value),matches=surveying()?items.filter((o,i)=>o.kind==='house'&&records[o.b.parent]&&(field?keywords[i].includes(field):records[o.b.parent].seen.length)):field?items.filter((o,i)=>(audit.checked||o.kind!=='missing')&&keywords[i].includes(field)):yards
+  const field=norm(q.value)
+  const byPlace=(o:Item)=>o.kind==='house'&&!!places.get(o.b.parent)?.includes(field)
+  const matches=field?items.filter((o,i)=>{
+   const allowed=surveying()?o.kind==='house'&&records[o.b.parent]:audit.checked||o.kind!=='missing'
+   return allowed&&(keywords[i].includes(field)||byPlace(o))
+  }):surveying()?items.filter(o=>o.kind==='house'&&records[o.b.parent]?.seen.length):yards
+  // The punctuation in names such as «36,6» is ignored just as in address searches.
+  // Keep the named place ahead of incidental matches in long OSM numbers.
+  if(field.length>=3&&/[^0-9\s]/.test(q.value))matches.sort((a:Item,b:Item)=>Number(byPlace(b))-Number(byPlace(a)))
   const list=$('results');list.replaceChildren()
   if(!matches.length)list.textContent='Совпадений нет'
-  for(const m of matches.slice(0,field?85:yards.length)){
-   let el=document.createElement('button');el.textContent=(surveying()&&records[m.b.parent]?.seen.length?'✓ ':'')+m.label;el.onclick=()=>{inspect(m,true);list.replaceChildren()};list.append(el)
+  for(const m of matches.slice(0,field?85:surveying()?matches.length:yards.length)){
+   const el=document.createElement('button')
+   const shop=field&&m.kind==='house'&&[...(retail.get(m.b.parent)||[])].find(name=>norm(name).includes(field))
+   el.textContent=(surveying()&&records[m.b.parent]?.seen.length?'✓ ':'')+m.label+(shop?' · '+shop:'')
+   el.onclick=()=>{inspect(m,true);list.replaceChildren()};list.append(el)
   }
  }
  function size(canvas:HTMLCanvasElement,ww:number,hh:number){

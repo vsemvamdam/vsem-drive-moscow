@@ -460,7 +460,10 @@ function roadTiles(data:any,roads:Map<string,Road>){
     // Berzarina 30V has a separate transparent screen. Its original barrier
     // remains in data.barriers for collisions, navigation and the map.
     if(s.id==='w1376132572'&&s.kind==='wall')continue
-    cell(s.pts[0]).barriers.push(s)
+    // The gated driveway and the first span at No. 32 have modeled ironwork.
+    if(s.id==='w128979007')continue
+    const line=s.id==='w94711901'?{...s,pts:s.pts.slice(1)}:s
+    cell(line.pts[0]).barriers.push(line)
   }
   return cells.values()
 }

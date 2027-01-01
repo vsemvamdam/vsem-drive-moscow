@@ -1,3 +1,4 @@
+import {streetRender} from './street-render.ts'
 import {option,storeOption,readEdits,onPC} from './preferences.ts'
 import * as T from 'three'
 import {terrainSampler,World,at,dist,clamp,inside,disputed,streetEdges,roadside2026} from './world.ts'
@@ -25,8 +26,8 @@ function toast(msg:string,ms=2600){
 }
 async function main(){
  const get=async(n:string)=>fetch('./data/'+n+'.json').then(r=>r.json())
- const [t,bin,roads,blocks,yards,trials,green,parkingLayer,faces,planCheck,carGeometry,edits,skies,survey]=await Promise.all([get('terrain'),fetch('./data/terrain.bin').then(r=>r.arrayBuffer()),get('roads'),get('buildings'),get('yards'),get('trials'),get('green'),get('parked'),get('facades'),get('check'),loadParked(),readEdits(),daylight(),get('survey')])
- const data:any={t,...roads,...blocks,...yards,...green,...parkingLayer,survey,planCheck,carGeometry,facades:faces.facades,trials,edits}
+ const [t,bin,roads,blocks,yards,trials,green,parkingLayer,faces,planCheck,carGeometry,edits,skies,survey,retailData]=await Promise.all([get('terrain'),fetch('./data/terrain.bin').then(r=>r.arrayBuffer()),get('roads'),get('buildings'),get('yards'),get('trials'),get('green'),get('parked'),get('facades'),get('check'),loadParked(),readEdits(),daylight(),get('survey'),get('retail')])
+ const data:any={t,...roads,...blocks,...yards,...green,...parkingLayer,survey,retail:retailData,planCheck,carGeometry,facades:faces.facades,trials,edits}
  for(const b of data.buildings)if(edits[b.id]?.ring)Object.assign(b,edits[b.id])
  for(const y of data.yards)if(edits[y.id]?.p)y.p=edits[y.id].p
  for(const g of [...data.trees,...data.woods])if(edits[g.id])Object.assign(g,edits[g.id])
@@ -38,6 +39,11 @@ async function main(){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
  const visible={...data,buildings:data.buildings.filter((b:any)=>b.id!==disputed),barriers:streetEdges(data.barriers),trees:[...data.trees,...roadside2026]}
  const land=landscape(scene,data,bin,skies),updateRoads=buildRoads(scene,visible,ground),updateBuildings=buildBuildings(scene,visible,ground),updateGreen=buildGreen(scene,visible,ground),updateParked=buildParked(scene,data,ground),updateCar=vehicle(scene,renderer)
+ const updateShopfronts=streetRender(scene,visible,ground)
+ data.retail=visible.retail
+ const retail=$('retail') as HTMLInputElement
+ retail.checked=option('retail')!=='false'
+ retail.onchange=()=>storeOption('retail',String(retail.checked))
  const updateCells=buildCells(scene,data,ground)
  const params=new URLSearchParams(location.search)
  const dusk=$('dusk') as HTMLInputElement
@@ -102,7 +108,7 @@ async function main(){
    demo=null;before='drive';api.route=[];car.v=0
    api.look({x,z,y:w.sample(x,z,ground(x,z)).y+2.54,a:v.yaw*Math.PI/180},v.pitch*Math.PI/180)
    field(v.fov)
-   toast((v.id?'Уличный вид · 2026':'Расчётный обзор')+' · F за руль',2100)
+   toast((v.id?'Уличный вид · '+(v.year||2026):'Расчётный обзор')+' · F за руль',2100)
  }
  const views={
    khodynka:{p:[4665,-1703] as P,way:'w132517311',name:'Ходынский бульвар',camera:null},
@@ -129,9 +135,9 @@ async function main(){
    toast(name+(camera?' · F за руль':''),2300)
  }
  for(const id of Object.keys(views) as (keyof typeof views)[])$('view-'+id).onclick=()=>visit(id)
- $('view-arcade').onclick=()=>{
+ for(const id of ['arcade','avenue','avi-67','bir-30-28'])$('view-'+id).onclick=()=>{
    $('settings').hidden=true
-   observe(survey.views.find((v:any)=>v.id==='arcade'))
+   observe(survey.views.find((v:any)=>v.id===id))
  }
  $('cross').onclick=cross
  $('north').onclick=north
@@ -241,9 +247,10 @@ async function main(){
    if(cam.near!==near){cam.near=near;cam.updateProjectionMatrix()}
    if(scene.fog instanceof T.FogExp2)scene.fog.density=(evening?.00198:.00138)*(1.-.84*clamp((height-130)/320,0,1))
    positionCamera(cam,car,mode==='drive'?cp:p,mode,view,yaw,pitch)
-   updateCells(p.x,p.z,fast,p.a);land.update(cam,fast,now,evening);updateLights(evening,cp,cam,($('lamps') as HTMLInputElement).checked);updateRoads(p.x,p.z,fast,w.strict,evening);updateBuildings(p.x,p.z,fast,evening);updateGreen(p.x,p.z,fast);updateParked(p.x,p.z,fast,w.parked);updateTraffic(cp,cam,api.manual?0:Math.min(.15,elapsed*.001),evening,traffic.checked);updateCar(car,cp,mode,view,fast)
+   updateCells(p.x,p.z,fast,p.a);land.update(cam,fast,now,evening);updateLights(evening,cp,cam,($('lamps') as HTMLInputElement).checked);updateRoads(p.x,p.z,fast,w.strict,evening);updateBuildings(p.x,p.z,fast,evening);updateShopfronts(p.x,p.z,evening,retail.checked);updateGreen(p.x,p.z,fast);updateParked(p.x,p.z,fast,w.parked);updateTraffic(cp,cam,api.manual?0:Math.min(.15,elapsed*.001),evening,traffic.checked);updateCar(car,cp,mode,view,fast)
    land.reflect(renderer,cam,fast,evening,now)
    updateBuildings.reflect(renderer,cam,fast,evening,now)
+   updateShopfronts.reflect(renderer,fast,evening,p.x,p.z)
    draw(evening,fast)
    if(!first){first=performance.now();$('loading').hidden=true;(window as any).drive=api}
    if(api.times.length>=4000)api.times.splice(0,2000)
